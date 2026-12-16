@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>薪事通宇宙 · 34 省级行政区星图</title>
+    <script>
+      /* ---------- 薪事通接入配置 ---------- */
+      window.XST = {
+        MAIN_URL: "./index.html?seen=1", /* 同域薪事通主页（seen=1 防止门禁回环） */
+        KEY: "xst_intro_v1",   /* 首次观看标记 */
+        FORCE: "intro",        /* ?intro=1 强制重看 */
+        RESET: "reset"         /* ?reset=1 清除标记 */
+      };
+      /* ---------- 每次进入都播开场；已看过的不自动跳过，只提供「跳过」入口 ---------- */
+    </script>
+    <script src="three.min.js"></script>
+    <style>
+      @font-face { font-family: "PingFang SC"; src: local("PingFang SC"); }
+      @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"); }
+      @font-face { font-family: "Noto Sans SC"; src: local("Noto Sans SC"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --bg: #04050a;
+        --text: #e8eef8;
+        --muted: rgba(232, 238, 248, 0.52);
+        --line: rgba(255, 255, 255, 0.16);
+        --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      }
+      html, body {
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      #app { position: fixed; inset: 0; }
+      canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+      body.gal-drag, body.gal-drag canvas#scene { cursor: grabbing; }
+
+      .neb { position: absolute; inset: 0; pointer-events: none; }
+      #neb-blue {
+        background:
+          radial-gradient(ellipse 64% 24% at 50% 53%, rgba(40, 130, 255, 0.26), rgba(18, 52, 170, 0.09) 48%, rgba(4, 5, 10, 0) 78%),
+          radial-gradient(ellipse 24% 11% at 50% 53%, rgba(120, 240, 255, 0.1), rgba(4, 5, 10, 0) 72%);
+      }
+      #neb-violet {
+        background:
+          radial-gradient(ellipse 30% 17% at 24% 52%, rgba(150, 70, 255, 0.15), rgba(4, 5, 10, 0) 74%),
+          radial-gradient(ellipse 30% 17% at 76% 56%, rgba(255, 70, 210, 0.11), rgba(4, 5, 10, 0) 74%);
+      }
+      #grain {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>");
+        background-size: 160px 160px;
+      }
+      #vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 76% 62% at 50% 50%, rgba(0, 0, 0, 0) 30%, rgba(2, 3, 6, 0.52) 78%, rgba(1, 1, 3, 0.94) 100%);
+      }
+      /* slight dim of the star background while the detail panel is open */
+      #dim {
+        position: absolute; inset: 0; z-index: 15; background: #000;
+        opacity: 0; pointer-events: none; transition: opacity 0.75s ease;
+      }
+      body.panel-open #dim { opacity: 0.34; }
+
+      /* ---------- opening: black veil + persistent question ---------- */
+      #veil {
+        position: absolute; inset: 0; z-index: 70; background: #000;
+        pointer-events: none; opacity: 1; transition: opacity 8.5s cubic-bezier(0.16, 0.13, 0.18, 1);
+      }
+      #veil.lift { opacity: 0; }
+
+      #question {
+        position: absolute; left: 50%; top: 42px; transform: translateX(-50%);
+        z-index: 35; width: min(640px, calc(100vw - 44px));
+        text-align: center; pointer-events: none;
+        opacity: 0; transition: opacity 7.5s cubic-bezier(0.16, 0.13, 0.18, 1);
+      }
+      #question.show { opacity: 1; }
+      #question .eyebrow { font-size: 10px; letter-spacing: 0.34em; color: rgba(232, 238, 248, 0.42); }
+      #question h2 {
+        margin-top: 14px; font-size: clamp(21px, 2.4vw, 32px); font-weight: 500;
+        letter-spacing: 0.12em; line-height: 1.5; color: #eef3fb;
+        text-shadow: 0 2px 26px rgba(2, 4, 10, 0.9);
+      }
+      #question .lead { margin-top: 12px; font-size: 12px; letter-spacing: 0.1em; color: rgba(232, 238, 248, 0.46); }
+
+      #status, #legend, #hint { opacity: 0; }
+      #legend { pointer-events: none; }
+      body.entered #status,
+      body.entered #legend,
+      body.entered #hint { opacity: 1; }
+      body.entered #legend { pointer-events: auto; }
+
+      /* ---------- header ---------- */
+      #status {
+        position: absolute; right: 40px; top: 40px; z-index: 30;
+        font-size: 11px; letter-spacing: 0.12em; color: var(--muted);
+        text-align: right; pointer-events: none;
+      }
+      #status b { color: var(--text); font-weight: 500; }
+
+      /* ---------- province stars ---------- */
+      #stars { position: absolute; inset: 0; z-index: 12; }
+      .pstar {
+        position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+        border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+        will-change: transform, opacity;
+      }
+      .pstar .dot {
+        position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+        border-radius: 50%; background: #ffffff;
+        box-shadow: 0 0 14px #fff, 0 0 34px rgba(255, 255, 255, 0.9), 0 0 70px rgba(200, 230, 255, 0.4);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .pstar .dot::after {
+        content: ""; position: absolute; inset: 1.4px; border-radius: 50%; background: #fff; opacity: 0.9;
+      }
+      .pstar.flip .name { left: auto; right: 40px; text-align: right; }
+      .pstar .name {
+        position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
+        white-space: nowrap; font-size: 11px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.94);
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 0, 0, 0.7);
+        opacity: 0; transition: opacity 0.22s ease; pointer-events: none;
+      }
+      .pstar:hover { opacity: 1 !important; }
+      .pstar:hover .dot,
+      .pstar:focus-visible .dot { transform: scale(1.9); }
+      /* 缓入（星空揭幕）完成前不弹出省名标签，避免破坏揭幕过程 */
+      body.revealed .pstar:hover .name,
+      body.revealed .pstar:focus-visible .name,
+      body.revealed .pstar.on .name { opacity: 1; }
+      .pstar.on .dot {
+        transform: scale(2.1);
+        box-shadow: 0 0 18px #fff, 0 0 52px rgba(255, 255, 255, 0.95), 0 0 110px rgba(200, 230, 255, 0.6);
+      }
+      .pstar.on::before {
+        content: ""; position: absolute; inset: 6px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.9); opacity: 0.7; animation: ring 2.2s ease-out infinite;
+      }
+      @keyframes ring {
+        0% { transform: scale(0.55); opacity: 0.75; }
+        100% { transform: scale(1.55); opacity: 0; }
+      }
+      .pstar.dim { opacity: 0.3 !important; }
+      .pstar:focus { outline: none; }
+      .pstar:focus-visible::after {
+        content: ""; position: absolute; inset: 3px; border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.55);
+      }
+
+      /* ---------- legend ---------- */
+      #legend { display: none !important; }
+      /* #legend {
+        position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 30;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        max-width: min(760px, calc(100vw - 64px)); padding: 0 12px;
+      } */
+      .chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: rgba(8, 11, 20, 0.42); backdrop-filter: blur(8px);
+        padding: 7px 13px 6px; font-family: var(--font); font-size: 11px;
+        letter-spacing: 0.1em; color: rgba(232, 238, 248, 0.66); cursor: pointer;
+        transition: border-color 0.25s, color 0.25s, background 0.25s;
+      }
+      .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+      .chip em { font-style: normal; font-size: 9px; letter-spacing: 0.02em; color: rgba(232, 238, 248, 0.4); }
+      .chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+      .chip.on { color: #fff; border-color: var(--c); background: rgba(255, 255, 255, 0.07); box-shadow: 0 0 22px -6px var(--c); }
+
+      /* ---------- detail panel ---------- */
+      #panel {
+        position: absolute; right: 32px; top: 50%; width: 366px;
+        transform: translateY(-50%) translateX(26px); z-index: 40;
+        padding: 30px 30px 26px; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 20px;
+        background: rgba(7, 9, 17, 0.86); backdrop-filter: blur(20px) saturate(1.2);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+        opacity: 0; pointer-events: none; overflow: hidden;
+        transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #panel.open { opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0); }
+      #panel::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: 0.9;
+      }
+      #ghost {
+        position: absolute; right: -4px; top: -26px; font-size: 168px; line-height: 1;
+        font-weight: 700; color: var(--c); opacity: 0.055; pointer-events: none;
+      }
+      .panel-eyebrow { font-size: 9px; letter-spacing: 0.32em; color: rgba(232, 238, 248, 0.42); margin-bottom: 14px; }
+      .panel-region {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 11px;
+        letter-spacing: 0.2em; color: var(--c); margin-bottom: 12px;
+      }
+      .panel-region::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+      #p-name { font-size: 30px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.3; }
+      #panel dl { margin-top: 22px; display: grid; gap: 13px; }
+      #panel dl > div {
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07); padding-bottom: 11px;
+      }
+      #panel dt { font-size: 11px; letter-spacing: 0.16em; color: rgba(232, 238, 248, 0.42); }
+      #panel dd { font-size: 13px; letter-spacing: 0.06em; color: rgba(232, 238, 248, 0.9); }
+      #panel .foot { margin-top: 20px; font-size: 10px; letter-spacing: 0.14em; color: rgba(232, 238, 248, 0.34); }
+
+      /* ---------- representative photo ---------- */
+      #panel .photo {
+        position: relative; margin: 0 0 20px; aspect-ratio: 16 / 9;
+        border-radius: 12px; overflow: hidden; background: #080b14;
+      }
+      #panel .photo img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        opacity: 0; transform: scale(1.05);
+        transition: opacity 0.55s ease, transform 1.8s cubic-bezier(0.2, 0.7, 0.25, 1);
+      }
+      #panel .photo img.ready { opacity: 1; transform: scale(1); }
+      #panel .photo .mark {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: 62px; font-weight: 700; letter-spacing: 0.12em; color: var(--c);
+        opacity: 0.12; pointer-events: none;
+      }
+      #panel .photo::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 12px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        background: linear-gradient(180deg, rgba(4, 6, 12, 0) 52%, rgba(4, 6, 12, 0.7) 100%);
+      }
+      #panel .photo .cap {
+        position: absolute; left: 13px; right: 13px; bottom: 11px; z-index: 2;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      }
+      #panel .photo .cap b {
+        font-size: 12px; font-weight: 500; letter-spacing: 0.1em; color: #fff;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+      }
+      #panel .photo .cap span { font-size: 9px; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.5); }
+      #close {
+        position: absolute; right: 16px; top: 16px; width: 26px; height: 26px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.18); background: transparent;
+        color: rgba(255, 255, 255, 0.6); font-size: 14px; line-height: 1; cursor: pointer;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      #close:hover { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+      #hint { position: absolute; left: 40px; bottom: 34px; z-index: 30; font-size: 10px; letter-spacing: 0.2em; color: rgba(232, 238, 248, 0.32); pointer-events: none; }
+
+      /* ---------- 星点提问卡 ---------- */
+      #ask {
+        position: absolute; left: 0; top: 0; width: min(300px, calc(100vw - 32px)); z-index: 48;
+        padding: 13px 15px 15px; border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(7, 9, 17, 0.9);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        opacity: 0; pointer-events: none;
+        transform: translate(-50%, -100%) translateY(-12px);
+        transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #ask.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -100%) translateY(-18px); }
+      #ask.flip { transform: translate(-50%, 0) translateY(12px); }
+      #ask.flip.open { transform: translate(-50%, 0) translateY(18px); }
+      #ask::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--c, #63e7ff), transparent);
+      }
+      #ask-close {
+        position: absolute; right: 10px; top: 10px; z-index: 3; width: 24px; height: 24px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(7, 9, 17, 0.5);
+        color: rgba(255, 255, 255, 0.6); font-size: 13px; line-height: 1; cursor: pointer;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      #ask-close:hover { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+      #ask .ask-photo {
+        position: relative; height: 92px; margin: 0 0 12px; border-radius: 10px; overflow: hidden;
+        background:
+          radial-gradient(56% 90% at 78% 16%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 62%),
+          repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 9px),
+          radial-gradient(132% 142% at 12% 0%, var(--c, #63e7ff), rgba(6, 8, 15, 0.96) 66%);
+      }
+      #ask .ask-photo img {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+        opacity: 0;
+      }
+      #ask .ask-photo img.ready { opacity: 1; }
+      #ask .ask-photo img.ready ~ .mark { opacity: 0; }
+      #ask .ask-photo .mark {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: 54px; font-weight: 700; letter-spacing: 0.12em; color: #fff; opacity: 0.16; pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      #ask .ask-photo::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 10px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        background: linear-gradient(180deg, rgba(4, 6, 12, 0) 48%, rgba(4, 6, 12, 0.74) 100%);
+      }
+      #ask .ask-photo .cap {
+        position: absolute; left: 11px; right: 11px; bottom: 9px; z-index: 2;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      }
+      #ask .ask-photo .cap b {
+        font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: #fff;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+      }
+      #ask .ask-photo .cap span { font-size: 9px; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.55); }
+      .ask-eyebrow { font-size: 9px; letter-spacing: 0.3em; color: rgba(232, 238, 248, 0.42); }
+      #ask-name { margin-top: 7px; font-size: 20px; font-weight: 500; letter-spacing: 0.08em; }
+      .ask-q { margin-top: 8px; font-size: 14px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.94); }
+      .ask-sub { margin-top: 5px; font-size: 11px; letter-spacing: 0.06em; color: rgba(232, 238, 248, 0.5); }
+      .ask-actions { display: flex; gap: 8px; margin-top: 13px; }
+      #ask-go {
+        flex: 1; padding: 10px 12px; border-radius: 999px; border: 0; cursor: pointer;
+        background: #fff; color: #0a0d14; font-family: var(--font); font-size: 12px; letter-spacing: 0.12em;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      #ask-go:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 255, 255, 0.16); }
+      #ask-later {
+        padding: 10px 13px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.18); background: transparent;
+        color: rgba(255, 255, 255, 0.72); font-family: var(--font); font-size: 12px; letter-spacing: 0.12em;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      #ask-later:hover { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+      @media (max-width: 900px) {
+        #ask {
+          left: 50% !important; top: auto !important;
+          bottom: calc(118px + env(safe-area-inset-bottom));
+          transform: translate(-50%, 0) translateY(12px);
+        }
+        #ask.flip { transform: translate(-50%, 0) translateY(12px); }
+        #ask.open, #ask.flip.open { transform: translate(-50%, 0) translateY(0); }
+        body.ask-open #enter-app { opacity: 0; pointer-events: none; }
+      }
+
+      /* ---------- 进入薪事通 CTA ---------- */
+      #enter-app {
+        position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(10px);
+        z-index: 45; padding: 13px 30px; border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        background: rgba(7, 9, 17, 0.78); backdrop-filter: blur(14px) saturate(1.2);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        color: #fff; font-family: var(--font); font-size: 13px; letter-spacing: 0.18em;
+        cursor: pointer; opacity: 0; pointer-events: none; will-change: opacity, transform;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, background 0.25s;
+      }
+      body.entered #enter-app { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      #enter-app:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(12, 16, 28, 0.9); }
+
+      /* ---------- 宇宙 → 薪事通：34 省插画螺旋过渡 ---------- */
+      #transit {
+        position: absolute; inset: 0; z-index: 80;
+        background:
+          radial-gradient(ellipse 70% 52% at 50% 50%, rgba(24, 58, 130, 0.5), rgba(6, 8, 16, 0.97) 68%),
+          #04050a;
+        opacity: 0; pointer-events: none; transition: opacity 0.38s ease;
+      }
+      #transit.show { opacity: 1; pointer-events: auto; }
+      /* 转场遮罩完全铺满后：隐藏底下的星空与氛围层，只保留照片螺旋的合成开销 */
+      body.transit-on #scene,
+      body.transit-on #grain,
+      body.transit-on #vignette,
+      body.transit-on .neb { display: none; }
+      /* 转场期间关闭毛玻璃：backdrop-filter 每帧都要重算背后的动画内容，代价极高 */
+      body.transit-on #enter-app,
+      body.transit-on #province-list,
+      body.transit-on #list-toggle,
+      body.transit-on #ask,
+      body.transit-on #panel {
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      #transit .transit-head {
+        position: absolute; left: 0; right: 0; top: max(26px, 5vh);
+        text-align: center; pointer-events: none; z-index: 5;
+      }
+      #transit .transit-eyebrow { font-size: 10px; letter-spacing: 0.34em; color: rgba(232, 238, 248, 0.4); }
+      #transit h2 {
+        margin-top: 12px; font-size: clamp(16px, 1.7vw, 22px); font-weight: 500;
+        letter-spacing: 0.16em; color: #eef3fb; text-shadow: 0 2px 24px rgba(2, 4, 10, 0.9);
+      }
+      #spiral {
+        position: absolute; inset: 0; overflow: hidden; z-index: 0;
+        cursor: grab; touch-action: none; user-select: none;
+      }
+      #spiral.dragging { cursor: grabbing; }
+      #spiral .spiral-stage { position: absolute; inset: 0; }
+      #spiral .card {
+        position: absolute; top: 50%; left: 50%; display: block; padding: 0;
+        overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 10px;
+        /* 不使用 box-shadow：投影会让移动中的卡片每帧重新栅格化，实测掉一半帧率 */
+        contain: layout style; will-change: transform, opacity; cursor: pointer;
+      }
+      #spiral .card img,
+      #spiral .card .ph {
+        position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+        object-fit: cover; object-position: center; user-select: none; pointer-events: none;
+      }
+      #spiral .card .ph {
+        background-repeat: no-repeat; background-size: 200% 200%;
+      }
+      #spiral .card .ph.q0 { background-position: 0% 0%; }
+      #spiral .card .ph.q1 { background-position: 100% 0%; }
+      #spiral .card .ph.q2 { background-position: 0% 100%; }
+      #spiral .card .ph.q3 { background-position: 100% 100%; }
+      #spiral .card::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      #spiral-caption {
+        position: absolute; left: 50%; bottom: max(88px, 12vh); transform: translateX(-50%);
+        z-index: 5; font-size: 12px; letter-spacing: 0.2em; color: rgba(232, 238, 248, 0.72);
+        white-space: nowrap; pointer-events: none; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+      }
+      #transit .transit-tip {
+        position: absolute; right: 22px; bottom: max(34px, 4.5vh); z-index: 5;
+        font-size: 10px; letter-spacing: 0.14em; color: rgba(232, 238, 248, 0.3); pointer-events: none;
+      }
+      @media (max-width: 900px) {
+        #transit .transit-head { top: 22px; }
+        #spiral-caption { bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 11px; letter-spacing: 0.14em; }
+        #transit .transit-tip { display: none; }
+      }
+
+      /* ---------- left province list ---------- */
+      #province-list {
+        position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+        z-index: 25; width: 120px; max-height: 72vh; overflow-y: auto;
+        padding: 8px 8px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px;
+        background: rgba(7, 9, 17, 0.34); backdrop-filter: blur(10px) saturate(1.2);
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        opacity: 0; transition: opacity 0.6s ease;
+      }
+      body.entered #province-list { opacity: 1; }
+      #province-list::-webkit-scrollbar { width: 4px; }
+      #province-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
+      .prov-item {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px 8px; border-radius: 8px;
+        border: 1px solid transparent;
+        font-family: var(--font); font-size: 12px; letter-spacing: 0.04em;
+        color: rgba(232, 238, 248, 0.7);
+        background: none; cursor: pointer; text-align: left; width: 100%;
+        transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+      }
+      .prov-item .d { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.6); flex-shrink: 0; }
+      .prov-item .s { font-size: 10px; letter-spacing: 0.02em; color: rgba(232, 238, 248, 0.36); margin-left: auto; }
+      .prov-item:hover { color: #fff; border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.03); }
+      .prov-item.on { color: #fff; border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); box-shadow: 0 0 22px -6px rgba(255, 255, 255, 0.5); }
+      .prov-item.on .d { box-shadow: 0 0 10px #fff, 0 0 22px #fff; }
+
+      @media (max-width: 1180px) {
+        #status { top: 128px; }
+        #province-list { width: 104px; left: 10px; font-size: 11px; }
+      }
+
+      @media (max-width: 900px) {
+        #question { top: 24px; }
+        #question h2 { font-size: 21px; letter-spacing: 0.08em; }
+        #status { right: 24px; top: 126px; font-size: 10px; }
+        #panel {
+          left: 16px; right: 16px; top: auto; bottom: 86px; width: auto;
+          transform: translateY(22px); border-radius: 20px;
+          background: rgba(7, 9, 17, 0.95);
+        }
+        #panel.open { transform: translateY(0); }
+        body.panel-open #legend { opacity: 0; pointer-events: none; }
+        #hint { display: none; }
+        #enter-app { bottom: calc(18px + env(safe-area-inset-bottom)); padding: 12px 24px; font-size: 12px; }
+        #legend { bottom: 22px; gap: 6px; max-width: calc(100vw - 32px); }
+        .chip { padding: 6px 10px 5px; font-size: 10px; }
+        .pstar .name { font-size: 10px; left: 18px; }
+        /* mobile list: collapsed drawer from left */
+        #province-list {
+          left: 0; top: 0; bottom: 0; transform: translateX(-100%);
+          width: 156px; max-height: none; height: 100%;
+          border-radius: 0; border: none; border-right: 1px solid rgba(255,255,255,0.1);
+          padding: 72px 12px 20px;
+          background: rgba(4, 6, 14, 0.96);
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #province-list.open { transform: translateX(0); }
+        .prov-item { padding: 8px 10px; font-size: 13px; }
+        .prov-item .s { display: none; }
+        #list-toggle {
+          position: absolute; left: 10px; top: 16px; z-index: 26;
+          width: 34px; height: 34px; border-radius: 10px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(7, 9, 17, 0.7); backdrop-filter: blur(8px);
+          color: rgba(232, 238, 248, 0.82); cursor: pointer;
+          display: flex; align-items: center; justify-content: center;
+          transition: opacity 0.5s ease;
+        }
+        body:not(.entered) #list-toggle { opacity: 0; pointer-events: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="neb" id="neb-blue"></div>
+      <div class="neb" id="neb-violet"></div>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+      <div id="dim"></div>
+
+      <div id="question">
+        <div class="eyebrow">XINSHITONG · UNIVERSE</div>
+        <h2>你想开启哪个区域的薪事征程呢？</h2>
+        <p class="lead">轻触任意一颗星，开启你的征程</p>
+      </div>
+
+      <div id="stars"></div>
+
+      <div id="status">34 颗星 · <b>点击探索</b></div>
+
+      <div id="legend"></div>
+
+      <section id="panel" aria-live="polite">
+        <button id="close" aria-label="关闭">×</button>
+        <div id="ghost">京</div>
+        <div class="panel-eyebrow" id="p-index">STAR 01 / 34</div>
+        <figure class="photo">
+          <span class="mark" id="p-mark">京</span>
+          <img id="p-img" alt="" decoding="async" />
+          <figcaption class="cap">
+            <b id="p-place">故宫 · 中轴线</b>
+            <span id="p-photo-region">北京</span>
+          </figcaption>
+        </figure>
+        <div class="panel-region" id="p-region">华北</div>
+        <h2 id="p-name">北京市</h2>
+        <dl>
+          <div><dt>简称</dt><dd id="p-short">京</dd></div>
+          <div><dt>政府驻地</dt><dd id="p-cap">北京</dd></div>
+          <div><dt>类型</dt><dd id="p-type">直辖市</dd></div>
+          <div><dt>地理分区</dt><dd id="p-region2">华北</dd></div>
+        </dl>
+        <div class="foot">点击空白处或按 ESC 收起</div>
+      </section>
+
+      <!-- 星点提问卡：先问再走 -->
+      <section id="ask" aria-live="polite">
+        <button id="ask-close" aria-label="关闭">×</button>
+        <figure class="ask-photo">
+          <img id="ask-img" alt="" decoding="async" />
+          <span class="mark" id="ask-mark">京</span>
+          <figcaption class="cap">
+            <b id="ask-cap">省会 · 中轴线</b>
+            <span id="ask-region">北京</span>
+          </figcaption>
+        </figure>
+        <div class="ask-body">
+          <p class="ask-eyebrow" id="ask-index">STAR 01 / 34</p>
+          <h3 id="ask-name">北京市</h3>
+          <p class="ask-q">想了解这个区域的薪资水平吗？</p>
+          <p class="ask-sub" id="ask-sub">将按「北京」口径查询</p>
+          <div class="ask-actions">
+            <button id="ask-go" class="primary">前往该区域 →</button>
+            <button id="ask-later" class="ghost">再看看</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="hint">点击空白处收起 · ESC · Enter 进入</div>
+      <button id="list-toggle" aria-label="切换省份列表">☰</button>
+      <div id="province-list"></div>
+      <button id="enter-app">直接进入薪事通 →</button>
+      <!-- 宇宙 → 薪事通：34 省插画螺旋过渡 -->
+      <section id="transit" aria-hidden="true">
+        <div class="transit-head">
+          <p class="transit-eyebrow">XINSHITONG · 34 PROVINCES</p>
+          <h2 id="transit-title">正在进入薪事通…</h2>
+        </div>
+        <div id="spiral">
+          <div class="spiral-stage" id="spiral-stage"></div>
+        </div>
+        <p id="spiral-caption">北京 · 故宫 · 中轴线</p>
+        <p class="transit-tip">拖动浏览 · 点击卡片直达该区域</p>
+      </section>
+      <div id="veil"></div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var TAU = Math.PI * 2;
+
+        var REGIONS = {
+          "华北": "#63e7ff",
+          "东北": "#6f8dff",
+          "华东": "#a78bfa",
+          "华中": "#ff7ad9",
+          "华南": "#ff3ec8",
+          "西南": "#ffb066",
+          "西北": "#5ef2c0",
+          "港澳台": "#ffd76b"
+        };
+
+        var PROVINCES = [
+          { n: "北京市", s: "北京", a: "京", c: "北京", t: "直辖市", r: "华北" },
+          { n: "天津市", s: "天津", a: "津", c: "天津", t: "直辖市", r: "华北" },
+          { n: "河北省", s: "河北", a: "冀", c: "石家庄", t: "省", r: "华北" },
+          { n: "山西省", s: "山西", a: "晋", c: "太原", t: "省", r: "华北" },
+          { n: "内蒙古自治区", s: "内蒙古", a: "蒙", c: "呼和浩特", t: "自治区", r: "华北" },
+          { n: "辽宁省", s: "辽宁", a: "辽", c: "沈阳", t: "省", r: "东北" },
+          { n: "吉林省", s: "吉林", a: "吉", c: "长春", t: "省", r: "东北" },
+          { n: "黑龙江省", s: "黑龙江", a: "黑", c: "哈尔滨", t: "省", r: "东北" },
+          { n: "上海市", s: "上海", a: "沪", c: "上海", t: "直辖市", r: "华东" },
+          { n: "江苏省", s: "江苏", a: "苏", c: "南京", t: "省", r: "华东" },
+          { n: "浙江省", s: "浙江", a: "浙", c: "杭州", t: "省", r: "华东" },
+          { n: "安徽省", s: "安徽", a: "皖", c: "合肥", t: "省", r: "华东" },
+          { n: "福建省", s: "福建", a: "闽", c: "福州", t: "省", r: "华东" },
+          { n: "江西省", s: "江西", a: "赣", c: "南昌", t: "省", r: "华东" },
+          { n: "山东省", s: "山东", a: "鲁", c: "济南", t: "省", r: "华东" },
+          { n: "河南省", s: "河南", a: "豫", c: "郑州", t: "省", r: "华中" },
+          { n: "湖北省", s: "湖北", a: "鄂", c: "武汉", t: "省", r: "华中" },
+          { n: "湖南省", s: "湖南", a: "湘", c: "长沙", t: "省", r: "华中" },
+          { n: "广东省", s: "广东", a: "粤", c: "广州", t: "省", r: "华南" },
+          { n: "广西壮族自治区", s: "广西", a: "桂", c: "南宁", t: "自治区", r: "华南" },
+          { n: "海南省", s: "海南", a: "琼", c: "海口", t: "省", r: "华南" },
+          { n: "重庆市", s: "重庆", a: "渝", c: "重庆", t: "直辖市", r: "西南" },
+          { n: "四川省", s: "四川", a: "川 / 蜀", c: "成都", t: "省", r: "西南" },
+          { n: "贵州省", s: "贵州", a: "黔 / 贵", c: "贵阳", t: "省", r: "西南" },
+          { n: "云南省", s: "云南", a: "云 / 滇", c: "昆明", t: "省", r: "西南" },
+          { n: "西藏自治区", s: "西藏", a: "藏", c: "拉萨", t: "自治区", r: "西南" },
+          { n: "陕西省", s: "陕西", a: "陕 / 秦", c: "西安", t: "省", r: "西北" },
+          { n: "甘肃省", s: "甘肃", a: "甘 / 陇", c: "兰州", t: "省", r: "西北" },
+          { n: "青海省", s: "青海", a: "青", c: "西宁", t: "省", r: "西北" },
+          { n: "宁夏回族自治区", s: "宁夏", a: "宁", c: "银川", t: "自治区", r: "西北" },
+          { n: "新疆维吾尔自治区", s: "新疆", a: "新", c: "乌鲁木齐", t: "自治区", r: "西北" },
+          { n: "香港特别行政区", s: "香港", a: "港", c: "香港", t: "特别行政区", r: "港澳台" },
+          { n: "澳门特别行政区", s: "澳门", a: "澳", c: "澳门", t: "特别行政区", r: "港澳台" },
+          { n: "台湾省", s: "台湾", a: "台", c: "台北", t: "省", r: "港澳台" }
+        ];
+
+        /* ---------- representative photos (unified dusk-cinematic series) ---------- */
+        var PHOTO_DIR = "assets/prov/";
+        var PHOTOS = {
+          "北京": { f: "01-beijing", n: ["故宫 · 中轴线", "国贸 CBD · 天际线", "故宫角楼", "天坛", "颐和园", "鸟巢", "慕田峪长城"] },
+          "天津": { f: "02-tianjin", n: ["天津之眼 · 海河", "于家堡 · 滨海天际线", "天津之眼夜景", "五大道", "瓷房子", "海河夜景", "意式风情区"] },
+          "河北": { f: "03-hebei", n: ["金山岭长城", "承德避暑山庄", "金山岭长城", "白洋淀", "赵州桥", "秦皇岛海岸", "承德普宁寺"] },
+          "山西": { f: "04-shanxi", n: ["平遥古城", "壶口瀑布", "云冈石窟", "五台山", "乔家大院", "黄河壶口", "悬空寺"] },
+          "内蒙古": { f: "05-neimenggu", n: ["呼伦贝尔草原", "响沙湾 · 沙漠", "阿尔山", "额济纳胡杨林", "满洲里国门", "希拉穆仁草原", "呼伦湖"] },
+          "辽宁": { f: "06-liaoning", n: ["星海湾大桥 · 大连", "浑河 · 沈阳天际线", "沈阳故宫", "大连金石滩", "本溪水洞", "盘锦红海滩", "鸭绿江断桥"] },
+          "吉林": { f: "07-jilin", n: ["长白山天池", "雾凇 · 松花江", "雾凇岛", "松花湖", "向海湿地", "净月潭", "长白瀑布"] },
+          "黑龙江": { f: "08-heilongjiang", n: ["冰雪大世界 · 哈尔滨", "五大连池", "圣索菲亚教堂", "北极村", "镜泊湖", "亚布力滑雪场", "扎龙湿地"] },
+          "上海": { f: "09-shanghai", n: ["陆家嘴 · 外滩", "陆家嘴 · 三件套夜景", "东方明珠", "豫园", "武康路", "上海中心大厦", "外白渡桥"] },
+          "江苏": { f: "10-jiangsu", n: ["苏州园林", "南京 · 河西天际线", "中山陵", "瘦西湖", "鼋头渚", "周庄", "夫子庙夜景"] },
+          "浙江": { f: "11-zhejiang", n: ["西湖 · 雷峰塔", "钱江新城 · 夜景", "乌镇", "千岛湖", "普陀山", "雁荡山", "楠溪江"] },
+          "安徽": { f: "12-anhui", n: ["黄山云海", "宏村", "九华山", "天柱山", "徽州古城", "新安江", "黄山日出"] },
+          "福建": { f: "13-fujian", n: ["福建土楼", "厦门 · 双子塔", "鼓浪屿", "武夷山", "平潭岛", "三坊七巷", "泉州开元寺"] },
+          "江西": { f: "14-jiangxi", n: ["婺源油菜花", "庐山云海", "三清山", "滕王阁", "鄱阳湖", "景德镇", "井冈山"] },
+          "山东": { f: "15-shandong", n: ["泰山 · 南天门", "浮山湾 · 青岛夜景", "青岛栈桥", "曲阜三孔", "蓬莱阁", "刘公岛", "趵突泉"] },
+          "河南": { f: "16-henan", n: ["龙门石窟", "郑东新区 · 天际线", "少林寺", "清明上河园", "云台山", "二七塔", "老君山"] },
+          "湖北": { f: "17-hubei", n: ["黄鹤楼 · 长江", "武汉长江大桥 · 夜景", "三峡大坝", "武当山", "武汉东湖", "恩施大峡谷", "神农架"] },
+          "湖南": { f: "18-hunan", n: ["张家界", "凤凰古城", "岳麓山", "洞庭湖", "橘子洲", "天门山", "芙蓉镇"] },
+          "广东": { f: "19-guangdong", n: ["广州塔 · 珠江新城", "深圳 · 平安金融中心", "珠海情侣路", "开平碉楼", "丹霞山", "陈家祠", "深圳湾"] },
+          "广西": { f: "20-guangxi", n: ["漓江 · 桂林", "德天瀑布", "阳朔西街", "龙脊梯田", "涠洲岛", "遇龙河", "青秀山"] },
+          "海南": { f: "21-hainan", n: ["亚龙湾 · 三亚", "海口 · 世纪大桥", "蜈支洲岛", "骑楼老街", "天涯海角", "分界洲岛", "南山"] },
+          "重庆": { f: "22-chongqing", n: ["洪崖洞", "来福士 · 天际线", "解放碑", "长江索道", "武隆天坑", "磁器口", "南山夜景"] },
+          "四川": { f: "23-sichuan", n: ["九寨沟", "成都 · 天府熊猫塔", "峨眉山", "都江堰", "宽窄巷子", "稻城亚丁", "乐山大佛"] },
+          "贵州": { f: "24-guizhou", n: ["黄果树瀑布", "西江千户苗寨", "荔波小七孔", "梵净山", "镇远古镇", "赤水丹霞", "甲秀楼"] },
+          "云南": { f: "25-yunnan", n: ["玉龙雪山 · 丽江", "大理 · 洱海", "丽江古城", "香格里拉", "元阳梯田", "泸沽湖", "腾冲火山"] },
+          "西藏": { f: "26-xizang", n: ["布达拉宫", "珠穆朗玛峰", "纳木错", "羊卓雍措", "大昭寺", "珠峰大本营", "林芝桃花"] },
+          "陕西": { f: "27-shaanxi", n: ["城墙 · 钟楼", "大唐不夜城 · 夜景", "兵马俑", "华山", "大唐不夜城", "宝塔山", "壶口瀑布"] },
+          "甘肃": { f: "28-gansu", n: ["鸣沙山 · 月牙泉", "张掖丹霞", "莫高窟", "嘉峪关", "拉卜楞寺", "崆峒山", "敦煌雅丹"] },
+          "青海": { f: "29-qinghai", n: ["青海湖", "茶卡盐湖", "塔尔寺", "祁连山", "可可西里", "门源油菜花", "翡翠湖"] },
+          "宁夏": { f: "30-ningxia", n: ["沙坡头 · 黄河", "镇北堡西部影城", "西夏王陵", "贺兰山岩画", "水洞沟", "沙湖", "六盘山"] },
+          "新疆": { f: "31-xinjiang", n: ["喀纳斯湖", "天山天池", "火焰山", "赛里木湖", "喀什古城", "禾木村", "巴音布鲁克"] },
+          "香港": { f: "32-hongkong", n: ["维多利亚港", "太平山顶 · 夜景", "天坛大佛", "庙街夜市", "香港迪士尼", "赤柱", "南丫岛"] },
+          "澳门": { f: "33-macau", n: ["大三巴牌坊", "澳门旅游塔 · 夜景", "威尼斯人", "官也街", "妈阁庙", "澳门巴黎人", "黑沙海滩"] },
+          "台湾": { f: "34-taiwan", n: ["台北 101", "日月潭", "阿里山", "垦丁", "九份老街", "太鲁阁", "澎湖"] }
+        };
+        /* 第 k 张照片：0 -> base.jpg，其余 -> base-2.jpg、base-3.jpg ... */
+        function photoSrc(meta, k) {
+          return PHOTO_DIR + meta.f + (k === 0 ? "" : "-" + (k + 1)) + ".jpg";
+        }
+        /* 第 3 张起打包进 2×2 图集（部署平台限制单次最多 200 张图片） */
+        function photoAtlas(provIndex, k) {
+          var e = provIndex * 5 + (k - 2);
+          var a = Math.floor(e / 4) + 1;
+          return { src: PHOTO_DIR + "atlas-" + (a < 10 ? "0" : "") + a + ".jpg", q: e % 4 };
+        }
+        function setPhoto(p) {
+          var meta = PHOTOS[p.s] || { f: "", n: [""] };
+          pMark.textContent = p.a.charAt(0);
+          pPlace.textContent = meta.n[0] || "";
+          pPhotoRegion.textContent = p.s;
+          pImg.alt = p.n + "代表景观：" + (meta.n[0] || "");
+          var src = photoSrc(meta, 0);
+          if (pImg.getAttribute("src") !== src) {
+            pImg.classList.remove("ready");
+            pImg.setAttribute("src", src);
+          }
+        }
+
+        /* ---------- deterministic PRNG ---------- */
+        function mulberry32(a) {
+          return function () {
+            a |= 0; a = (a + 0x6d2b79f5) | 0;
+            var t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        var rand = mulberry32(340034);
+        function gauss() {
+          var u = 1 - rand();
+          var v = rand();
+          return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v);
+        }
+
+        var PALETTE = ["#4f7cff", "#63e7ff", "#8b5cf6", "#d055ff", "#eaf6ff"];
+        var PALETTE_WEIGHTS = [0.3, 0.2, 0.28, 0.14, 0.08];
+        function pickColor() {
+          var x = rand(), acc = 0;
+          for (var i = 0; i < PALETTE.length; i++) {
+            acc += PALETTE_WEIGHTS[i];
+            if (x <= acc) return PALETTE[i];
+          }
+          return PALETTE[0];
+        }
+        function hexVec(h) {
+          var n = parseInt(h.slice(1), 16);
+          return new THREE.Color(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+        }
+
+        /* ---------- three.js setup ---------- */
+        var canvas = document.getElementById("scene");
+        var renderer;
+        try {
+          if (!window.WebGLRenderingContext) throw new Error("no-webgl");
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
+        } catch (err) {
+          /* no WebGL / three failed to load — never trap the visitor, go straight to 薪事通 */
+          setTimeout(function () { location.replace(window.XST.MAIN_URL); }, 800);
+          return;
+        }
+        var LOW = window.innerWidth < 760;
+        var DPR = Math.min(window.devicePixelRatio || 1, LOW ? 1.25 : 1.5);
+        renderer.setPixelRatio(DPR);
+        renderer.setClearColor(0x04050a, 1);
+        // additive point clouds with depthTest disabled: draw order never matters, skip per-frame sorting
+        renderer.sortObjects = false;
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 1200);
+
+        function fitZ() {
+          var aspect = Math.max(0.35, window.innerWidth / Math.max(1, window.innerHeight));
+          var t = 2 * Math.tan((camera.fov * Math.PI) / 360) * aspect;
+          return Math.max(54, 70 / t);
+        }
+
+        camera.position.set(0, 60, 120);
+        camera.lookAt(0, 0, 0);
+
+        var galaxyGroup = new THREE.Group();
+        galaxyGroup.rotation.x = 0.03;
+        galaxyGroup.rotation.z = 0.05;
+        scene.add(galaxyGroup);
+
+        var W = 1, H = 1;
+        function resize() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          renderer.setSize(W, H, false);
+          camera.aspect = W / H;
+          camera.updateProjectionMatrix();
+          if (typeof entered !== "undefined" && entered) camTargetZ = fitZ();
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        /* ---------- soft round particle shader ---------- */
+        var vert = [
+          "uniform float uTime;",
+          "uniform float uPixel;",
+          "attribute float aSize;",
+          "attribute float aAlpha;",
+          "attribute float aPhase;",
+          "attribute vec3 aColor;",
+          "varying vec3 vColor;",
+          "varying float vTwinkle;",
+          "void main() {",
+          "  vColor = aColor;",
+          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+          "  gl_PointSize = aSize * uPixel * (264.0 / max(1.0, -mv.z));",
+          "  gl_Position = projectionMatrix * mv;",
+          "  vTwinkle = mix(0.72, 1.0, 0.5 + 0.5 * sin(uTime * 1.7 + aPhase));",
+          "  vTwinkle *= aAlpha;",
+          "}"
+        ].join("\n");
+
+        var frag = [
+          "varying vec3 vColor;",
+          "varying float vTwinkle;",
+          "void main() {",
+          "  vec2 uv = gl_PointCoord - vec2(0.5);",
+          "  float d = length(uv) * 2.0;",
+          "  if (d > 1.0) discard;",
+          "  float a = pow(1.0 - d, 2.6);",
+          "  gl_FragColor = vec4(vColor * a * vTwinkle, 1.0);",
+          "}"
+        ].join("\n");
+
+        var uniforms = { uTime: { value: 0 }, uPixel: { value: DPR } };
+
+        /* ---------- adaptive resolution (keeps the frame rate smooth) ---------- */
+        var DPR_STEPS = LOW ? [1.25, 1.1, 1.0, 0.85] : [1.5, 1.35, 1.2, 1.0];
+        var dprStep = 0;
+        var frameAcc = 0, frameCount = 0, lastDprAdjust = 0;
+        function applyDPR() {
+          var d = DPR_STEPS[dprStep];
+          DPR = d;
+          renderer.setPixelRatio(d);
+          renderer.setSize(window.innerWidth, window.innerHeight, false);
+          uniforms.uPixel.value = d;
+        }
+        function sampleFPS(dt) {
+          frameAcc += dt;
+          frameCount++;
+          if (frameAcc < 1.2) return;
+          var avg = frameAcc / frameCount; /* seconds per frame */
+          var now = performance.now();
+          if (now - lastDprAdjust > 2500) {
+            if (avg > 0.024 && dprStep < DPR_STEPS.length - 1) {
+              dprStep++; applyDPR(); lastDprAdjust = now;      /* below ~42fps: lower resolution */
+            } else if (avg < 0.0172 && dprStep > 0) {
+              dprStep--; applyDPR(); lastDprAdjust = now;      /* comfortably 60fps: restore quality */
+            }
+          }
+          frameAcc = 0; frameCount = 0;
+        }
+        function makeMaterial() {
+          return new THREE.ShaderMaterial({
+            uniforms: uniforms,
+            vertexShader: vert,
+            fragmentShader: frag,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            depthTest: false
+          });
+        }
+
+        function buildPoints(count, layout, sizeRange, alphaRange) {
+          var pos = new Float32Array(count * 3);
+          var col = new Float32Array(count * 3);
+          var size = new Float32Array(count);
+          var alpha = new Float32Array(count);
+          var phase = new Float32Array(count);
+          for (var i = 0; i < count; i++) {
+            var p = layout(i);
+            pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
+            var c = hexVec(p.color);
+            col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+            size[i] = sizeRange[0] + rand() * (sizeRange[1] - sizeRange[0]);
+            alpha[i] = (alphaRange[0] + rand() * (alphaRange[1] - alphaRange[0])) * (p.alpha || 1);
+            phase[i] = rand() * TAU;
+          }
+          var g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          g.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+          g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+          g.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
+          g.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+          var pts = new THREE.Points(g, makeMaterial());
+          pts.frustumCulled = false;
+          return pts;
+        }
+
+        var GAL_R = 46;
+
+        /* ---------- galaxy data ---------- */
+        function colorByRadius(r) {
+          var t = Math.min(1, Math.max(0, (r - 5) / (GAL_R - 5)));
+          if (t < 0.3) return rand() < 0.55 ? "#d8f4ff" : "#8fe0ff";
+          if (t < 0.58) return rand() < 0.6 ? "#5fc8ff" : "#4f8cff";
+          if (t < 0.82) return rand() < 0.55 ? "#6f8dff" : "#8b5cf6";
+          return rand() < 0.5 ? "#a06bff" : "#c86bff";
+        }
+
+        /* broad flocculent disk with a two-arm density wave */
+        function diskLayout() {
+          var q = Math.pow(rand(), 0.56);
+          var r = 5 + q * (GAL_R - 2);
+          var arm = rand() < 0.5 ? 0 : 1;
+          var base = arm * Math.PI + Math.log(r / 5) * 2.3;
+          var spread = (0.45 + 1.0 * q) * gauss();
+          var ang = base + spread;
+          return {
+            x: Math.cos(ang) * r,
+            z: Math.sin(ang) * r,
+            y: gauss() * (0.3 + 1.9 * Math.pow(q, 1.7)),
+            color: colorByRadius(r),
+            alpha: (1 - 0.5 * Math.pow(q, 1.2)) * (0.5 + 0.5 * Math.sin(ang * 2 + 1.1))
+          };
+        }
+        var DISK_COUNT = LOW ? 11000 : 26000;
+        var disk = buildPoints(DISK_COUNT, diskLayout, [0.5, 1.4], [0.5, 1.0]);
+
+        /* bright inner ring */
+        var RING_COUNT = LOW ? 3000 : 6500;
+        var ring = buildPoints(RING_COUNT, function () {
+          var a = rand() * TAU;
+          var r = 12.8 + gauss() * 1.9;
+          return {
+            x: Math.cos(a) * r,
+            z: Math.sin(a) * r,
+            y: gauss() * 0.6,
+            color: rand() < 0.5 ? "#e6fbff" : rand() < 0.5 ? "#8fe9ff" : "#4fb8ff"
+          };
+        }, [0.45, 1.1], [0.7, 1.0]);
+
+        /* outer dust clouds: magenta / violet */
+        var DUST_COUNT = LOW ? 1600 : 3600;
+        var dust = buildPoints(DUST_COUNT, function () {
+          var clump = Math.floor(rand() * 7);
+          var ca = (clump / 7) * TAU + 0.8;
+          var r = 19 + rand() * 26;
+          var a = ca + gauss() * 0.4;
+          return {
+            x: Math.cos(a) * r,
+            z: Math.sin(a) * r,
+            y: gauss() * 2.2,
+            color: rand() < 0.4 ? "#ff3ec8" : rand() < 0.6 ? "#b43cff" : "#7a3cff"
+          };
+        }, [2.2, 5.6], [0.03, 0.085]);
+
+        /* soft blue haze hugging the disk */
+        var HAZE_COUNT = LOW ? 1000 : 2000;
+        var haze = buildPoints(HAZE_COUNT, function () {
+          var p = diskLayout();
+          p.color = rand() < 0.6 ? "#3f8dff" : "#8b5cf6";
+          return p;
+        }, [2.2, 5.4], [0.02, 0.055]);
+
+        /* bright nucleus */
+        var CORE_COUNT = LOW ? 1400 : 2800;
+        var core = buildPoints(CORE_COUNT, function () {
+          var a = rand() * TAU;
+          var r = Math.abs(gauss()) * 4.4;
+          return {
+            x: Math.cos(a) * r,
+            z: Math.sin(a) * r,
+            y: gauss() * 0.8,
+            color: rand() < 0.55 ? "#eaf9ff" : rand() < 0.5 ? "#9fd8ff" : "#63e7ff"
+          };
+        }, [0.55, 1.45], [0.5, 0.95]);
+
+        /* faint outer halo */
+        var HALO_COUNT = LOW ? 800 : 1300;
+        var halo = buildPoints(HALO_COUNT, function () {
+          var a = rand() * TAU;
+          var r = 30 + rand() * 28;
+          return {
+            x: Math.cos(a) * r,
+            z: Math.sin(a) * r,
+            y: gauss() * 4.5,
+            color: rand() < 0.5 ? "#4f7cff" : rand() < 0.6 ? "#8b5cf6" : "#d055ff"
+          };
+        }, [0.4, 1.0], [0.04, 0.16]);
+
+        /* bright star-forming speckles */
+        var SPARK_COUNT = LOW ? 70 : 140;
+        var sparks = buildPoints(SPARK_COUNT, function () {
+          var p = diskLayout();
+          p.color = rand() < 0.5 ? "#ffffff" : rand() < 0.6 ? "#bff6ff" : "#ff9ee0";
+          return p;
+        }, [1.6, 3.6], [0.55, 0.95]);
+
+        galaxyGroup.add(halo, haze, dust, disk, ring, core, sparks);
+
+        /* static background star field */
+        var SKY_COUNT = LOW ? 380 : 520;
+        var sky = buildPoints(SKY_COUNT, function () {
+          var t = rand();
+          return {
+            x: (rand() - 0.5) * 300,
+            y: (rand() - 0.5) * 220,
+            z: -20 - rand() * 230,
+            color: t < 0.62 ? "#eaf3ff" : t < 0.82 ? "#9fd8ff" : t < 0.94 ? "#d6a4ff" : "#ff9ee0"
+          };
+        }, [1.4, 3.8], [0.1, 0.42]);
+        scene.add(sky);
+
+        /* ---------- soft sprites: core glow + nebula clouds ---------- */
+        function glowTexture() {
+          var s = 128;
+          var cv = document.createElement("canvas");
+          cv.width = cv.height = s;
+          var g = cv.getContext("2d");
+          var grd = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+          grd.addColorStop(0, "rgba(255,255,255,1)");
+          grd.addColorStop(0.2, "rgba(255,255,255,0.55)");
+          grd.addColorStop(0.5, "rgba(255,255,255,0.12)");
+          grd.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = grd;
+          g.fillRect(0, 0, s, s);
+          return new THREE.CanvasTexture(cv);
+        }
+        var TEX = glowTexture();
+
+        function addGlow(color, size, opacity, x, y, z) {
+          var mat = new THREE.SpriteMaterial({
+            map: TEX,
+            color: new THREE.Color(color),
+            transparent: true,
+            opacity: opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            depthTest: false
+          });
+          var sp = new THREE.Sprite(mat);
+          sp.position.set(x, y, z);
+          sp.scale.set(size, size, 1);
+          galaxyGroup.add(sp);
+          return sp;
+        }
+
+        /* flat glow planes lying in the disk plane, so the ring stays elliptical */
+        function ringTexture() {
+          var s = 256;
+          var cv = document.createElement("canvas");
+          cv.width = cv.height = s;
+          var g = cv.getContext("2d");
+          var grd = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+          grd.addColorStop(0, "rgba(120,220,255,0)");
+          grd.addColorStop(0.42, "rgba(120,220,255,0)");
+          grd.addColorStop(0.54, "rgba(190,248,255,0.5)");
+          grd.addColorStop(0.62, "rgba(90,200,255,0.3)");
+          grd.addColorStop(0.82, "rgba(60,120,255,0.05)");
+          grd.addColorStop(1, "rgba(60,120,255,0)");
+          g.fillStyle = grd;
+          g.fillRect(0, 0, s, s);
+          return new THREE.CanvasTexture(cv);
+        }
+        var ringPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(46, 46),
+          new THREE.MeshBasicMaterial({
+            map: ringTexture(), transparent: true, opacity: 0.55,
+            blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide
+          })
+        );
+        ringPlane.rotation.x = -Math.PI / 2;
+        galaxyGroup.add(ringPlane);
+
+        var outerRing = new THREE.Mesh(
+          new THREE.PlaneGeometry(70, 70),
+          new THREE.MeshBasicMaterial({
+            map: ringTexture(), transparent: true, opacity: 0.16,
+            blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide
+          })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        galaxyGroup.add(outerRing);
+
+        var diskPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(118, 118),
+          new THREE.MeshBasicMaterial({
+            map: TEX, color: 0x2f5bff, transparent: true, opacity: 0.18,
+            blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide
+          })
+        );
+        diskPlane.rotation.x = -Math.PI / 2;
+        galaxyGroup.add(diskPlane);
+
+        addGlow(0xbff4ff, 34, 0.44, 0, 0, 0);
+        addGlow(0x4f9cff, 92, 0.19, 0, 0, 0);
+        addGlow(0x2f5bff, 130, 0.08, 0, 0, 0);
+        for (var gi = 0; gi < 9; gi++) {
+          var ga = rand() * TAU;
+          var gr = 10 + rand() * 34;
+          var gcol = rand() < 0.5 ? 0x3f6dff : rand() < 0.55 ? 0x8b5cf6 : 0xd055ff;
+          addGlow(gcol, 22 + rand() * 26, 0.04 + rand() * 0.05, Math.cos(ga) * gr, gauss() * 1.6, Math.sin(ga) * gr);
+        }
+
+        /* ---------- 34 province stars in 3D ---------- */
+        var GOLD = 2.399963229728653;
+        PROVINCES.forEach(function (p, i) {
+          p.angle = i * GOLD + 0.6;
+          p.rad = 0.3 + 0.44 * Math.sqrt((i + 0.5) / PROVINCES.length);
+          p.local = new THREE.Vector3(
+            Math.cos(p.angle) * p.rad * GAL_R,
+            gauss() * 2.4,
+            Math.sin(p.angle) * p.rad * GAL_R
+          );
+          p.regionColor = REGIONS[p.r];
+        });
+
+        function buildProvincePoints(sizeMul, alphaMul) {
+          var g = new THREE.BufferGeometry();
+          var pos = new Float32Array(34 * 3);
+          var col = new Float32Array(34 * 3);
+          var size = new Float32Array(34);
+          var alpha = new Float32Array(34);
+          var phase = new Float32Array(34);
+          var white = hexVec("#ffffff");
+          PROVINCES.forEach(function (p, i) {
+            pos[i * 3] = p.local.x; pos[i * 3 + 1] = p.local.y; pos[i * 3 + 2] = p.local.z;
+            col[i * 3] = white.r; col[i * 3 + 1] = white.g; col[i * 3 + 2] = white.b;
+            size[i] = 2.8 * sizeMul;
+            alpha[i] = 0.9 * alphaMul;
+            phase[i] = i * 1.7;
+          });
+          g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          g.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+          g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+          g.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
+          g.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+          var pts = new THREE.Points(g, makeMaterial());
+          pts.frustumCulled = false;
+          return pts;
+        }
+        var provinceCore = buildProvincePoints(1, 1);
+        var provinceGlow = buildProvincePoints(5.2, 0.16);
+        galaxyGroup.add(provinceGlow, provinceCore);
+
+        /* ---------- clockwise highlight order ---------- */
+        // sort provinces by angle on XZ plane (camera-side viewpoint: smallest -> largest = clockwise on screen)
+        var cwOrder = (function () {
+          var arr = PROVINCES.map(function (p, i) { return { i: i, a: ((p.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) }; });
+          arr.sort(function (x, y) { return x.a - y.a; });
+          return arr.map(function (x) { return x.i; });
+        })();
+
+        /* ---------- province name labels (Sprites with CanvasTexture) ---------- */
+        function makeLabelTexture(text) {
+          var cv = document.createElement("canvas");
+          var padX = 18, padY = 10;
+          cv.width = 256; cv.height = 80;
+          var ctx = cv.getContext("2d");
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.font = "500 34px -apple-system, PingFang SC, 'Helvetica Neue', sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          var w = ctx.measureText(text).width;
+          var tw = Math.max(72, Math.min(180, w + padX * 2));
+          // rounded pill bg
+          var h = 60, x = (cv.width - tw) / 2, y = (cv.height - h) / 2, r = 16;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + tw - r, y); ctx.quadraticCurveTo(x + tw, y, x + tw, y + r);
+          ctx.lineTo(x + tw, y + h - r); ctx.quadraticCurveTo(x + tw, y + h, x + tw - r, y + h);
+          ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(7, 9, 17, 0.88)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.28)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          // text with shadow glow
+          ctx.shadowColor = "rgba(255,255,255,0.55)";
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(text, cv.width / 2, cv.height / 2);
+          ctx.shadowBlur = 0;
+          var tex = new THREE.CanvasTexture(cv);
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          tex.needsUpdate = true;
+          return tex;
+        }
+        var provLabels = PROVINCES.map(function (p) {
+          var tex = makeLabelTexture(p.n);
+          var mat = new THREE.SpriteMaterial({
+            map: tex, color: 0xffffff, transparent: true, opacity: 0,
+            depthWrite: false, depthTest: false, blending: THREE.NormalBlending
+          });
+          var sp = new THREE.Sprite(mat);
+          sp.scale.set(9, 2.8, 1);
+          galaxyGroup.add(sp);
+          return sp;
+        });
+
+        var provinceBaseSize = [];
+        var PROV_BASE_ALPHA = [];
+        var PROV_GLOW_ALPHA = [];
+        (function () {
+          var s = provinceCore.geometry.getAttribute("aSize").array;
+          var a = provinceCore.geometry.getAttribute("aAlpha").array;
+          var ga = provinceGlow.geometry.getAttribute("aAlpha").array;
+          for (var i = 0; i < 34; i++) {
+            provinceBaseSize[i] = s[i];
+            PROV_BASE_ALPHA[i] = a[i];
+            PROV_GLOW_ALPHA[i] = ga[i];
+          }
+        })();
+
+        /* constellation line for active region */
+        var regionLine = null;
+        function rebuildLine(region) {
+          if (regionLine) {
+            galaxyGroup.remove(regionLine);
+            regionLine.geometry.dispose();
+            regionLine.material.dispose();
+            regionLine = null;
+          }
+          if (!region) return;
+          var list = PROVINCES.filter(function (p) { return p.r === region; });
+          if (list.length < 2) return;
+          var pts = [];
+          list.forEach(function (p) { pts.push(p.local.clone()); });
+          var g = new THREE.BufferGeometry().setFromPoints(pts);
+          var m = new THREE.LineDashedMaterial({
+            color: new THREE.Color(REGIONS[region]),
+            transparent: true,
+            opacity: 0.42,
+            dashSize: 0.9,
+            gapSize: 0.8,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            depthTest: false
+          });
+          regionLine = new THREE.Line(g, m);
+          regionLine.computeLineDistances();
+          regionLine.frustumCulled = false;
+          galaxyGroup.add(regionLine);
+        }
+
+        /* dim / restore province points */
+        function applyProvinceAlpha(region) {
+          var a = provinceCore.geometry.getAttribute("aAlpha");
+          var gAlpha = provinceGlow.geometry.getAttribute("aAlpha");
+          PROVINCES.forEach(function (p, i) {
+            var on = !region || p.r === region;
+            a.array[i] = on ? 0.9 : 0.18;
+            gAlpha.array[i] = on ? 0.16 : 0.03;
+          });
+          a.needsUpdate = true;
+          gAlpha.needsUpdate = true;
+        }
+
+        /* ---------- DOM stars ---------- */
+        var starsEl = document.getElementById("stars");
+        var revealedNames = {}; /* 本次访问内，鼠标碰过的省名常驻 */
+        var revealDone = false; /* 星空缓入完成前不显示任何浮动省名 */
+        function revealName(i) {
+          if (!revealDone) return;
+          if (!revealedNames[i]) revealedNames[i] = 1;
+        }
+        PROVINCES.forEach(function (p, i) {
+          var b = document.createElement("button");
+          b.className = "pstar";
+          b.dataset.i = i;
+          b.setAttribute("aria-label", p.n + "，" + p.t);
+          b.style.setProperty("--c", p.regionColor);
+          var dot = document.createElement("i");
+          dot.className = "dot";
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = p.s;
+          b.appendChild(dot);
+          b.appendChild(name);
+          b.addEventListener("mouseenter", function () { revealName(i); });
+          starsEl.appendChild(b);
+          p.el = b;
+        });
+        /* 鼠标掠过辉光（未正中按钮）也点亮省名 —— rAF 节流，避免高频 mousemove 重复计算 */
+        var _hoverRaf = 0, _hoverX = 0, _hoverY = 0;
+        starsEl.addEventListener("mousemove", function (e) {
+          _hoverX = e.clientX; _hoverY = e.clientY;
+          if (_hoverRaf) return;
+          _hoverRaf = requestAnimationFrame(function () {
+            _hoverRaf = 0;
+            var best = -1, bd = 46 * 46;
+            for (var si = 0; si < PROVINCES.length; si++) {
+              var pp = PROVINCES[si];
+              if (pp.px == null) continue;
+              var dx = pp.px - _hoverX, dy = pp.py - _hoverY;
+              var dd = dx * dx + dy * dy;
+              if (dd < bd) { bd = dd; best = si; }
+            }
+            if (best >= 0) revealName(best);
+          });
+        });
+
+        var selected = -1;
+        var activeRegion = null;
+
+        var panel = document.getElementById("panel");
+        var ghost = document.getElementById("ghost");
+        var pIndex = document.getElementById("p-index");
+        var pRegion = document.getElementById("p-region");
+        var pName = document.getElementById("p-name");
+        var pShort = document.getElementById("p-short");
+        var pCap = document.getElementById("p-cap");
+        var pType = document.getElementById("p-type");
+        var pRegion2 = document.getElementById("p-region2");
+        var pImg = document.getElementById("p-img");
+        var pMark = document.getElementById("p-mark");
+        var pPlace = document.getElementById("p-place");
+        var pPhotoRegion = document.getElementById("p-photo-region");
+        var statusEl = document.getElementById("status");
+
+        pImg.addEventListener("load", function () { pImg.classList.add("ready"); });
+        pImg.addEventListener("error", function () { pImg.classList.remove("ready"); });
+
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+        function openProvince(i) {
+          var p = PROVINCES[i];
+          selected = i;
+          lockedIdx = i;
+          panel.style.setProperty("--c", p.regionColor);
+          ghost.textContent = p.a.charAt(0);
+          setPhoto(p);
+          pIndex.textContent = "STAR " + pad2(i + 1) + " / 34";
+          pRegion.textContent = p.r;
+          pName.textContent = p.n;
+          pShort.textContent = p.a;
+          pCap.textContent = p.c;
+          pType.textContent = p.t;
+          pRegion2.textContent = p.r;
+          panel.classList.add("open");
+          document.body.classList.add("panel-open");
+
+          PROVINCES.forEach(function (q, j) { q.el.classList.toggle("on", j === i); });
+          document.querySelectorAll(".prov-item").forEach(function (el, j) { el.classList.toggle("on", j === i); });
+
+          setRegion(p.r, false);
+          statusEl.innerHTML = "已选 · <b>" + p.s + "</b>";
+          targetSpin = REDUCED ? 0 : 0.008;
+        }
+
+        function closeProvince() {
+          selected = -1;
+          lockedIdx = -1;
+          camTarget = null;
+          _camCurLook.set(0, 0, 0);
+          panel.classList.remove("open");
+          document.body.classList.remove("panel-open");
+          PROVINCES.forEach(function (q) { q.el.classList.remove("on"); });
+          document.querySelectorAll(".prov-item").forEach(function (el) { el.classList.remove("on"); });
+          statusEl.innerHTML = "34 颗星 · <b>点击探索</b>";
+          targetSpin = REDUCED ? 0 : 0.02;
+        }
+
+        /* ---------- 宇宙 → 薪事通：34 省插画螺旋过渡 ---------- */
+        var TRANSIT_HOLD = 7000; /* 无操作时的自动进入时长 */
+        var transitEl = document.getElementById("transit");
+        var transitTitle = document.getElementById("transit-title");
+        var transitTimer = 0;
+        var transitUrl = "";
+        var transitOn = false;
+        var transitHideTimer = 0;
+
+        function provinceUrl(i) {
+          var p = PROVINCES[i];
+          return "./index.html?seen=1&province=" + encodeURIComponent(p.s) + "&city=" + encodeURIComponent(p.c);
+        }
+
+        var spiral = (function () {
+          var root = document.getElementById("spiral");
+          var stage = document.getElementById("spiral-stage");
+          var capEl = document.getElementById("spiral-caption");
+          var items = [];
+          var cards = [];
+          var builtKey = "";
+          var visible = false;
+          var raf = 0;
+          var last = 0;
+          var progress = 0;
+          var target = 0;
+          var autoSpeed = 0;
+          var dragging = false;
+          var moved = false;
+          var lastPointerY = 0;
+          var CW = 120, CH = 68;
+          var width = 0, height = 0;
+          var lastCap = "";
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var onCardPick = null;
+          var onInteract = null;
+
+          function smoothstep(min, max, value) {
+            var x = Math.min(Math.max((value - min) / (max - min || 1), 0), 1);
+            return x * x * (3 - 2 * x);
+          }
+
+          /* 两种照片集：全部省份（默认进入）/ 单个行政区（点星后转场） */
+          function itemsFor(focus) {
+            var arr = [];
+            if (focus == null || focus < 0) {
+              for (var i = 0; i < PROVINCES.length; i++) {
+                var p = PROVINCES[i];
+                var meta = PHOTOS[p.s];
+                if (!meta) continue;
+                for (var k = 0; k < meta.n.length; k++) {
+                  var cap = p.s + " · " + meta.n[k];
+                  var alt = p.n + "代表景观：" + meta.n[k];
+                  if (k < 2) {
+                    arr.push({ i: i, src: photoSrc(meta, k), cap: cap, alt: alt });
+                  } else {
+                    var ax = photoAtlas(i, k);
+                    arr.push({ i: i, src: ax.src, q: ax.q, cap: cap, alt: alt });
+                  }
+                }
+              }
+              return arr;
+            }
+            /* 单省转场：全部卡片都换成该行政区的照片，循环铺满螺旋 */
+            var fp = PROVINCES[focus];
+            var fm = PHOTOS[fp.s];
+            if (!fm) return arr;
+            for (var n2 = 0; n2 < 18; n2++) {
+              var kk = n2 % fm.n.length;
+              var cap2 = fp.s + " · " + fm.n[kk];
+              var alt2 = fp.n + "代表景观：" + fm.n[kk];
+              if (kk < 2) {
+                arr.push({ i: focus, src: photoSrc(fm, kk), cap: cap2, alt: alt2 });
+              } else {
+                var ax2 = photoAtlas(focus, kk);
+                arr.push({ i: focus, src: ax2.src, q: ax2.q, cap: cap2, alt: alt2 });
+              }
+            }
+            return arr;
+          }
+
+          /* 卡片池：DOM 常驻节点固定（约 26 张），照片随螺旋滑入窗口时才替换。
+             之前 238 张卡片一次性挂载会让图层/纹理膨胀，转场帧率随时间持续下降。 */
+          var POOL_MAX = 30;
+
+          function fillCard(card, item) {
+            card.setAttribute("aria-label", item.alt);
+            card.innerHTML = "";
+            if (item.q != null) {
+              /* 图集裁切：2×2 大图中的一个象限 */
+              var ph = document.createElement("div");
+              ph.className = "ph q" + item.q;
+              ph.style.backgroundImage = "url('" + item.src + "')";
+              card.appendChild(ph);
+            } else {
+              var img = document.createElement("img");
+              img.src = item.src;
+              img.alt = item.alt;
+              img.decoding = "async";
+              img.loading = "eager";
+              img.draggable = false;
+              card.appendChild(img);
+            }
+            card._item = item;
+          }
+
+          function build(list) {
+            items = list;
+            cards = [];
+            stage.innerHTML = "";
+            var n = Math.min(items.length, POOL_MAX);
+            for (var k = 0; k < n; k++) {
+              (function () {
+                var el = document.createElement("button");
+                el.type = "button";
+                el.className = "card";
+                el._li = null;
+                el._vis = 0;
+                el.style.opacity = "0";
+                el.style.pointerEvents = "none";
+                el.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                  if (moved) return; /* 拖拽结束的那次 click 不当作点击 */
+                  if (onCardPick && el._item) onCardPick(el._item.i);
+                });
+                stage.appendChild(el);
+                cards.push(el);
+              })();
+            }
+          }
+
+          function measure() {
+            var vw = window.innerWidth;
+            CW = Math.round(Math.min(150, Math.max(84, vw * 0.125)));
+            CH = Math.round(CW * 0.5625);
+            width = root.clientWidth || vw;
+            height = root.clientHeight || window.innerHeight;
+            for (var i = 0; i < cards.length; i++) {
+              cards[i].style.width = CW + "px";
+              cards[i].style.height = CH + "px";
+            }
+          }
+
+          function render(time) {
+            if (!visible) { raf = 0; return; }
+            var delta = Math.min((time - last) / 1000, 0.05);
+            last = time;
+
+            var desired = (!dragging && !reduced) ? 0.14 : 0;
+            autoSpeed += (desired - autoSpeed) * (1 - Math.exp(-delta * 7));
+            target += autoSpeed * delta;
+            progress += (target - progress) * (1 - Math.exp(-delta * (dragging ? 22 : 11)));
+
+            var count = items.length;
+            var pool = cards.length;
+            if (!count || !pool) { raf = requestAnimationFrame(render); return; }
+            var fit = Math.min(1, width / 900);
+            var radius = Math.min(300, width * 0.32);
+            var turnSize = 7;
+            var vSpace = CH * 0.62 * fit;
+
+            /* 只处理当前滑过视野的一段逻辑序号，其余卡片留在池里不动 */
+            var span = Math.min(19, count);
+            var lo = Math.round(progress) - Math.floor(span / 2);
+            var hi = lo + span - 1;
+            var used = {};
+
+            /* 1. 回收滑出窗口的卡片（内容在真正进入视野时才换，避免频繁解码） */
+            for (var r = 0; r < pool; r++) {
+              var rc = cards[r];
+              if (rc._li == null) continue;
+              if (rc._li < lo || rc._li > hi) {
+                rc._li = null;
+                if (rc._vis !== 0) {
+                  rc._vis = 0;
+                  rc.style.opacity = "0";
+                  rc.style.pointerEvents = "none";
+                }
+              } else {
+                used[rc._li] = rc;
+              }
+            }
+
+            /* 2. 把空闲卡片分配给新进入窗口的位置 */
+            var free = 0;
+            for (var li = lo; li <= hi; li++) {
+              if (used[li]) continue;
+              while (free < pool && cards[free]._li != null) free++;
+              if (free >= pool) break;
+              var fc = cards[free];
+              fillCard(fc, items[((li % count) + count) % count]);
+              fc._li = li;
+              used[li] = fc;
+              free++;
+            }
+
+            /* 3. 逐卡更新位置与透明度 */
+            for (var i = 0; i < pool; i++) {
+              var card = cards[i];
+              if (card._li == null) continue;
+              var offset = card._li - progress;
+              /* 固定淡出窗口：卡片数量翻倍后仍保持同样的可读密度 */
+              var edge = Math.min(Math.abs(offset) / 9, 1);
+              var opacity = 1 - smoothstep(0.55, 1, edge);
+              if (opacity <= 0.004) {
+                if (card._vis !== 0) {
+                  card._vis = 0;
+                  card.style.opacity = "0";
+                  card.style.pointerEvents = "none";
+                  card.style.willChange = "auto";
+                }
+                continue;
+              }
+              if (card._vis !== 1) {
+                card._vis = 1;
+              }
+              var focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
+              var scale = (1 + 0.18 * focus) * fit;
+              var rad = (offset * (360 / turnSize) * Math.PI) / 180;
+              var x = Math.sin(rad) * radius;
+              var z = Math.cos(rad) * radius;
+              var depthScale = Math.min(Math.max(1000 / Math.max(1000 - z, 1), 0.72), 1.45);
+              var depth = (z / Math.max(radius, 1) + 1) / 2;
+              /* 注意：不要给移动中的卡片加 filter/blur。
+                 实测（Intel Arc）加 filter 后图层每帧都要重新栅格化，帧率明显下降，
+                 因此边缘只靠 opacity 淡出。 */
+              /* 位移 + 缩放必须每帧更新；其余属性只在值变化时写入 */
+              card.style.transform = "translate(-50%, -50%) translate3d(" + x.toFixed(1) + "px," +
+                (offset * vSpace).toFixed(1) + "px,0) scale(" + (scale * depthScale).toFixed(3) + ")";
+              var opStr = opacity.toFixed(3);
+              if (card._op !== opStr) { card._op = opStr; card.style.opacity = opStr; }
+              var zs = String(Math.round(depth * 200) + i * 0.001);
+              if (card._z !== zs) { card._z = zs; card.style.zIndex = zs; }
+              var pe = opacity > 0.25 ? "auto" : "none";
+              if (card._pe !== pe) { card._pe = pe; card.style.pointerEvents = pe; }
+            }
+
+            var near = ((Math.round(progress) % count) + count) % count;
+            var cap = items[near] ? items[near].cap : "";
+            if (cap && cap !== lastCap) { lastCap = cap; capEl.textContent = cap; }
+
+            raf = requestAnimationFrame(render);
+          }
+
+          function start(centerIndex, focus) {
+            var key = (focus == null || focus < 0) ? "all" : ("p" + focus);
+            if (builtKey !== key) {
+              build(itemsFor(focus));
+              builtKey = key;
+            }
+            measure();
+            progress = target = centerIndex || 0;
+            autoSpeed = 0;
+            lastCap = "";
+            /* 重置卡片池：重新按新的起始位置填充照片 */
+            for (var ci = 0; ci < cards.length; ci++) {
+              var cc = cards[ci];
+              cc._li = null;
+              cc._vis = -1;
+              cc._op = null;
+              cc._z = null;
+              cc._pe = null;
+            }
+            visible = true;
+            transitEl.classList.add("show");
+            if (!raf) { last = performance.now(); raf = requestAnimationFrame(render); }
+          }
+
+          function stop() {
+            visible = false;
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          }
+
+          function endDrag(e) {
+            if (!dragging) return;
+            dragging = false;
+            root.classList.remove("dragging");
+            if (e && e.pointerId != null && root.hasPointerCapture && root.hasPointerCapture(e.pointerId)) {
+              root.releasePointerCapture(e.pointerId);
+            }
+          }
+
+          root.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            dragging = true;
+            moved = false;
+            lastPointerY = e.clientY;
+            target = progress;
+            root.classList.add("dragging");
+            if (onInteract) onInteract();
+            try { if (root.setPointerCapture) root.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+          root.addEventListener("pointermove", function (e) {
+            if (!dragging) return;
+            var dy = e.clientY - lastPointerY;
+            lastPointerY = e.clientY;
+            if (Math.abs(dy) > 0.5) moved = true;
+            target -= dy / Math.max(CH * 0.62, 1);
+          });
+          root.addEventListener("pointerup", endDrag);
+          root.addEventListener("pointercancel", endDrag);
+          window.addEventListener("resize", function () { if (builtKey) measure(); });
+
+          return {
+            start: start,
+            stop: stop,
+            setCardPick: function (fn) { onCardPick = fn; },
+            setInteract: function (fn) { onInteract = fn; }
+          };
+        })();
+
+        function commitTransit() {
+          if (!transitUrl) return;
+          var url = transitUrl;
+          transitUrl = "";
+          clearTimeout(transitTimer);
+          spiral.stop();
+          location.href = url;
+        }
+
+        function goSpiral(url, centerIndex, title, focus) {
+          if (transitUrl) return; /* 已在过渡中，防重复触发 */
+          transitUrl = url;
+          transitOn = true;
+          /* 遮罩铺满（0.38s）后再关掉底层星空层，避免开始时露黑 */
+          clearTimeout(transitHideTimer);
+          transitHideTimer = setTimeout(function () { document.body.classList.add("transit-on"); }, 460);
+          transitTitle.textContent = title || "正在进入薪事通…";
+          spiral.start(centerIndex, focus);
+          clearTimeout(transitTimer);
+          transitTimer = setTimeout(commitTransit, TRANSIT_HOLD);
+        }
+
+        spiral.setCardPick(function (i) {
+          transitUrl = provinceUrl(i);
+          commitTransit();
+        });
+        spiral.setInteract(function () {
+          clearTimeout(transitTimer); /* 用户开始浏览后不再自动跳转 */
+        });
+
+        /* 选择省份 → 经螺旋过渡进入该区域的薪水查询 */
+        var provHandoff = false;
+        function enterProvince(i) {
+          if (provHandoff) return;
+          var p = PROVINCES[i];
+          provHandoff = true;
+          lockedIdx = i;
+          highlightIdx = i;
+          try { localStorage.setItem(window.XST.KEY, "1"); } catch (e) {}
+          goSpiral(provinceUrl(i), 0, "正在前往「" + p.s + "」的薪水查询…", i);
+        }
+
+        /* 预热省份插画：错峰加载，点星时基本已缓存 */
+        (function preloadProvincePhotos() {
+          var list = [];
+          for (var pi = 0; pi < PROVINCES.length; pi++) {
+            var meta = PHOTOS[PROVINCES[pi].s];
+            if (!meta) continue;
+            /* 只预载每省前两张，其余在转场时按需加载，避免首屏吞掉整批流量 */
+            list.push(photoSrc(meta, 0));
+            if (meta.n.length > 1) list.push(photoSrc(meta, 1));
+          }
+          var idx = 0;
+          function next() {
+            if (idx >= list.length) return;
+            var im = new Image();
+            im.decoding = "async";
+            im.onload = im.onerror = function () { setTimeout(next, 80); };
+            im.src = list[idx++];
+          }
+          setTimeout(next, 800);
+        })();
+
+        /* ---------- 星点提问卡 ---------- */
+        var PROV_CITY = {
+          "北京": "北京", "天津": "天津", "上海": "上海", "重庆": "重庆",
+          "广东": "广州", "浙江": "杭州", "江苏": "南京", "四川": "成都",
+          "安徽": "合肥", "山东": "青岛", "河南": "郑州", "湖北": "武汉",
+          "湖南": "长沙", "福建": "福州", "辽宁": "大连", "陕西": "西安",
+          "河北": "北京", "山西": "北京", "内蒙古": "北京",
+          "吉林": "大连", "黑龙江": "大连",
+          "江西": "杭州",
+          "广西": "广州", "海南": "广州",
+          "贵州": "重庆", "云南": "成都", "西藏": "成都",
+          "甘肃": "西安", "青海": "西安", "宁夏": "西安", "新疆": "西安",
+          "香港": "深圳", "澳门": "珠海", "台湾": "厦门"
+        };
+        var DIRECT_PROV = {
+          "北京": 1, "天津": 1, "上海": 1, "重庆": 1, "广东": 1, "浙江": 1, "江苏": 1, "四川": 1,
+          "安徽": 1, "山东": 1, "河南": 1, "湖北": 1, "湖南": 1, "福建": 1, "辽宁": 1, "陕西": 1
+        };
+
+        var askEl = document.getElementById("ask");
+        var askImg = document.getElementById("ask-img");
+        var askIdx = -1;
+
+        function positionAsk(p) {
+          if (window.innerWidth <= 900) return; /* 移动端固定底部卡片 */
+          var w = Math.min(300, window.innerWidth - 32);
+          var px = (p.px == null) ? window.innerWidth / 2 : p.px;
+          var py = (p.py == null) ? window.innerHeight / 2 : p.py;
+          var x = Math.min(Math.max(px, 12 + w / 2), window.innerWidth - 12 - w / 2);
+          var flip = py < 300;
+          askEl.classList.toggle("flip", flip);
+          askEl.style.left = x + "px";
+          askEl.style.top = (flip ? py + 8 : py - 8) + "px";
+        }
+
+        function askOpen(i) {
+          if (askIdx === i && askEl.classList.contains("open")) return; /* 同一颗星重复点击不重排，避免抖动 */
+          var p = PROVINCES[i];
+          revealName(i);
+          askIdx = i;
+          selected = i;
+          lockedIdx = i;
+          highlightIdx = i;
+          askEl.style.setProperty("--c", p.regionColor);
+          document.getElementById("ask-mark").textContent = p.a.charAt(0);
+          document.getElementById("ask-region").textContent = p.r;
+          document.getElementById("ask-name").textContent = p.n;
+          document.getElementById("ask-index").textContent = "STAR " + pad2(i + 1) + " / 34";
+          /* 插画：真实省份照片，加载前用渐变 + 首字兜底 */
+          var meta = PHOTOS[p.s];
+          if (meta) {
+            document.getElementById("ask-cap").textContent = meta.n[0] || "";
+            askImg.alt = p.n + "代表景观：" + (meta.n[0] || "");
+            var src = photoSrc(meta, 0);
+            if (askImg.getAttribute("src") !== src) {
+              askImg.classList.remove("ready");
+              askImg.onload = function () { askImg.classList.add("ready"); };
+              askImg.onerror = function () { askImg.classList.remove("ready"); };
+              askImg.setAttribute("src", src);
+            }
+          } else {
+            document.getElementById("ask-cap").textContent = p.c;
+            askImg.classList.remove("ready");
+            askImg.removeAttribute("src");
+          }
+          var city = PROV_CITY[p.s];
+          var sub = document.getElementById("ask-sub");
+          if (city) {
+            sub.textContent = DIRECT_PROV[p.s]
+              ? "将按「" + city + "」口径查询"
+              : "暂无独立参数，将按「" + city + "」口径参考";
+          } else {
+            sub.textContent = "前往查看该区域的薪资水平";
+          }
+          positionAsk(p);
+          askEl.classList.add("open");
+          document.body.classList.add("ask-open");
+        }
+
+        function askClose() {
+          if (askIdx < 0) return;
+          askIdx = -1;
+          lockedIdx = -1;
+          askEl.classList.remove("open");
+          askEl.classList.remove("flip");
+          document.body.classList.remove("ask-open");
+        }
+
+        function focusProvince(i) {
+          askOpen(i);
+        }
+
+        function setRegion(region, fromChip) {
+          activeRegion = region;
+          PROVINCES.forEach(function (q) {
+            q.el.classList.toggle("dim", !!region && q.r !== region);
+          });
+          document.querySelectorAll(".chip").forEach(function (ch) {
+            if (ch.dataset.region === "") ch.classList.toggle("on", !region);
+            else ch.classList.toggle("on", ch.dataset.region === region);
+          });
+          applyProvinceAlpha(region);
+          rebuildLine(region);
+          if (!region) {
+            if (selected < 0) statusEl.innerHTML = "34 颗星 · <b>点击探索</b>";
+          } else if (fromChip) {
+            var count = PROVINCES.filter(function (q) { return q.r === region; }).length;
+            statusEl.innerHTML = "<b>" + region + "</b> · " + count + " 个省级行政区";
+          }
+        }
+
+        starsEl.addEventListener("click", function (e) {
+          var b = e.target.closest(".pstar");
+          if (!b) return;
+          var i = Number(b.dataset.i);
+          if (!entered) enter(PROVINCES[i].r);
+          focusProvince(i);
+        });
+
+        document.getElementById("close").addEventListener("click", closeProvince);
+
+        window.addEventListener("resize", function () {
+          if (askIdx >= 0) positionAsk(PROVINCES[askIdx]);
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { askClose(); closeProvince(); }
+        });
+
+        /* legend */
+        var legendEl = document.getElementById("legend");
+        var allChip = document.createElement("button");
+        allChip.className = "chip";
+        allChip.dataset.region = "";
+        allChip.style.setProperty("--c", "#9fb3d1");
+        allChip.innerHTML = "<i></i>全部 <em>34</em>";
+        allChip.addEventListener("click", function () {
+          closeProvince();
+          setRegion(null, false);
+        });
+        legendEl.appendChild(allChip);
+
+        Object.keys(REGIONS).forEach(function (name) {
+          var count = PROVINCES.filter(function (p) { return p.r === name; }).length;
+          var chip = document.createElement("button");
+          chip.className = "chip";
+          chip.dataset.region = name;
+          chip.style.setProperty("--c", REGIONS[name]);
+          chip.innerHTML = "<i></i>" + name + " <em>" + count + "</em>";
+          chip.addEventListener("click", function () {
+            if (activeRegion === name) {
+              setRegion(null, false);
+              closeProvince();
+              statusEl.innerHTML = "34 颗星 · <b>点击探索</b>";
+            } else {
+              closeProvince();
+              setRegion(name, true);
+              statusEl.innerHTML = "<b>" + name + "</b> · " + count + " 个省级行政区";
+            }
+          });
+          legendEl.appendChild(chip);
+        });
+
+        document.getElementById("app").addEventListener("click", function (e) {
+          if (e.target.closest(".pstar, #panel, #ask, #legend, #close, .prov-item, #list-toggle, #enter-app, #transit")) return;
+          /* 空处点击：先命中最近的省星（扩大点击半径，避免点辉光没反应） */
+          var best = -1, bd = 46 * 46;
+          for (var si = 0; si < PROVINCES.length; si++) {
+            var pp = PROVINCES[si];
+            if (pp.px == null) continue;
+            var ddx = pp.px - e.clientX, ddy = pp.py - e.clientY;
+            var dd = ddx * ddx + ddy * ddy;
+            if (dd < bd) { bd = dd; best = si; }
+          }
+          if (best >= 0) {
+            if (!entered) enter(PROVINCES[best].r);
+            focusProvince(best);
+            return;
+          }
+          closeProvince();
+          askClose();
+          setRegion(null, false);
+          document.getElementById("province-list").classList.remove("open");
+        });
+
+        /* ---------- left province list ---------- */
+        var provListEl = document.getElementById("province-list");
+        PROVINCES.forEach(function (p, i) {
+          var btn = document.createElement("button");
+          btn.className = "prov-item";
+          btn.dataset.i = i;
+          btn.setAttribute("aria-label", p.n);
+          btn.innerHTML = '<i class="d"></i><span class="name">' + p.n + '</span><span class="s">' + p.a + "</span>";
+          btn.addEventListener("click", function () {
+            if (!entered) enter(PROVINCES[i].r);
+            provListEl.classList.remove("open");
+            focusProvince(i);
+          });
+          provListEl.appendChild(btn);
+          p.listEl = btn;
+        });
+
+        document.getElementById("list-toggle").addEventListener("click", function () {
+          provListEl.classList.toggle("open");
+        });
+
+        /* 提问卡按钮 */
+        document.getElementById("ask-go").addEventListener("click", function () {
+          var i = askIdx;
+          if (i < 0) return;
+          askClose();
+          enterProvince(i);
+        });
+        document.getElementById("ask-later").addEventListener("click", askClose);
+        document.getElementById("ask-close").addEventListener("click", askClose);
+
+        /* ---------- 进入薪事通 ---------- */
+        function enterXinshitong() {
+          try { localStorage.setItem(window.XST.KEY, "1"); } catch (e) {}
+          goSpiral(window.XST.MAIN_URL, 0, "正在进入薪事通…");
+        }
+        document.getElementById("enter-app").addEventListener("click", enterXinshitong);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && document.body.classList.contains("entered")) enterXinshitong();
+        });
+
+        /* ---------- opening veil ---------- */
+        var veilEl = document.getElementById("veil");
+
+        var entered = false;
+        var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function enter(region) {
+          if (entered) return;
+          entered = true;
+          document.body.classList.add("entered");
+          camTargetZ = fitZ();
+          targetSpin = REDUCED ? 0 : 0.02;
+          if (region) {
+            setRegion(region, true);
+            var n = PROVINCES.filter(function (q) { return q.r === region; }).length;
+            statusEl.innerHTML = "<b>" + region + "</b> · " + n + " 个省级行政区";
+          } else {
+            setRegion(null, false);
+            statusEl.innerHTML = "34 颗星 · <b>点击探索</b>";
+          }
+        }
+
+        /* fire immediately — no hold */
+        veilEl.classList.add("lift");
+        document.getElementById("question").classList.add("show");
+        if (!REDUCED) spin = 0.1;
+        // reveal UI when fade nears completion
+        setTimeout(function () { if (!entered) enter(null); }, 7000);
+        setTimeout(function () { veilEl.style.display = "none"; }, 9800);
+
+        /* 缓入完全揭幕后，才允许省名浮动标签出现 */
+        function markRevealed() {
+          if (revealDone) return;
+          revealDone = true;
+          document.body.classList.add("revealed");
+        }
+        veilEl.addEventListener("transitionend", function (e) {
+          if (e.target === veilEl && e.propertyName === "opacity") markRevealed();
+        });
+        setTimeout(markRevealed, 8700);
+
+        /* rAF-based fade for headless / compositor-less environments */
+        ;(function headlessFade() {
+          var duration = 8500;
+          var baseTime = 0;
+          var tick = function () {
+            var t = performance.now();
+            var p = Math.max(0, Math.min(1, (t - baseTime) / duration));
+            var veil = veilEl;
+            if (veil && veil.style.display !== "none") veil.style.opacity = (1 - p).toFixed(4);
+            var q = document.getElementById("question");
+            if (q && q.style) q.style.opacity = p.toFixed(4);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        })();
+
+        /* ---------- motion state ---------- */
+        var spin = 0.016;
+        var targetSpin = REDUCED ? 0 : 0.016;
+        var camTargetZ = fitZ() * 1.18;
+        var camZ = camTargetZ;
+        var pointerX = 0, pointerY = 0;
+        var parX = 0, parY = 0;
+        var clock = new THREE.Clock();
+
+        /* ---------- highlight cycle + locked state ---------- */
+        var HIGHLIGHT_CYCLE = 3500; /* ms per star */
+        var HIGHLIGHT_START_MS = 7500; /* wait for the fade-in to settle, then a short pause */
+        var highlightStarted = false;
+        var highlightPos = 0; /* index into cwOrder */
+        var highlightIdx = cwOrder[0];
+        var highlightElapsed = 0;
+        var lockedIdx = -1;
+        var camTarget = null; /* {pos: Vector3, lookAt: Vector3} */
+        var _labelFade = new Array(34).fill(0);
+        var _provDirty = true; /* province attribute buffers need an upload */
+
+        /* ---------- camera lerp helper ---------- */
+        var _camCurPos = new THREE.Vector3();
+        var _camCurLook = new THREE.Vector3(0, 0, 0);
+
+        window.addEventListener("pointermove", function (e) {
+          pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+          pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+        }, { passive: true });
+        window.addEventListener("pointerleave", function () {
+          pointerX = 0;
+          pointerY = 0;
+        });
+
+        /* ---------- 整体 360° 拖拽旋转（水平无限旋转 + 垂直小幅俯仰 + 惯性） ---------- */
+        var spinAngle = 0;          /* 自动旋转累计角 */
+        var galYaw = 0, galPitch = 0;
+        var galYawVel = 0, galPitchVel = 0;
+        var galDragging = false, galPointerId = null, galLastX = 0, galLastY = 0;
+        var GAL_UI_SEL = ".pstar, #panel, #ask, #legend, #close, .prov-item, #list-toggle, #enter-app, #transit, #province-list, #question, #status, #hint";
+
+        function galCanGrab(target) {
+          if (transitOn) return false;
+          if (!target || !target.closest) return true;
+          return !target.closest(GAL_UI_SEL);
+        }
+
+        window.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (!galCanGrab(e.target)) return;
+          galDragging = true;
+          galPointerId = e.pointerId;
+          galLastX = e.clientX;
+          galLastY = e.clientY;
+          galYawVel = 0;
+          galPitchVel = 0;
+          document.body.classList.add("gal-drag");
+        }, { passive: true });
+
+        window.addEventListener("pointermove", function (e) {
+          if (!galDragging) return;
+          if (galPointerId != null && e.pointerId !== galPointerId) return;
+          var dx = e.clientX - galLastX;
+          var dy = e.clientY - galLastY;
+          galLastX = e.clientX;
+          galLastY = e.clientY;
+          galYaw += dx * 0.006;
+          galPitch = Math.max(-0.95, Math.min(0.95, galPitch + dy * 0.0035));
+          /* 依据拖动速度记录惯性（约按 60fps 归一） */
+          galYawVel = dx * 0.006 * 60;
+          galPitchVel = dy * 0.0035 * 60;
+        }, { passive: true });
+
+        function galEndDrag(e) {
+          if (!galDragging) return;
+          if (e && galPointerId != null && e.pointerId !== galPointerId) return;
+          galDragging = false;
+          galPointerId = null;
+          document.body.classList.remove("gal-drag");
+        }
+        window.addEventListener("pointerup", galEndDrag);
+        window.addEventListener("pointercancel", galEndDrag);
+
+        /* ---------- projection for DOM stars ---------- */
+        var v3 = new THREE.Vector3();
+        var _domStarCache = PROVINCES.map(function () { return { x: -1e4, y: -1e4, o: -1, z: -1, flip: false }; });
+        var _frameTick = 0;
+        var _writeEvery = LOW ? 2 : 1; /* 移动端隔帧写样式，位置渐进不明显，省一半样式计算 */
+        function updateDomStars() {
+          _frameTick++;
+          var halfW = W / 2;              /* 用缓存的视口尺寸，避免每帧读 innerWidth 触发布局 */
+          var halfH = H / 2;
+          var flipEdge = W - 96;
+          var writeNow = (_frameTick % _writeEvery) === 0;
+          for (var i = 0; i < PROVINCES.length; i++) {
+            var p = PROVINCES[i];
+            var c = _domStarCache[i];
+            v3.copy(p.local).applyMatrix4(galaxyGroup.matrixWorld).project(camera);
+            var x = v3.x * halfW + halfW;
+            var y = -v3.y * halfH + halfH;
+            var depth = 1 - (v3.z + 1) / 2;
+            var op = 0.42 + 0.58 * depth;
+            var z = 10 + Math.round(depth * 80);
+            var flip = x > flipEdge;
+            p.px = x; p.py = y; /* 供点击命中检测使用 */
+            if (!writeNow) continue;
+            /* only touch the DOM when a value actually changed */
+            if (Math.abs(x - c.x) > 0.35 || Math.abs(y - c.y) > 0.35) {
+              p.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+              c.x = x; c.y = y;
+            }
+            if (Math.abs(op - c.o) > 0.02) { p.el.style.opacity = op.toFixed(3); c.o = op; }
+            if (Math.abs(z - c.z) >= 3) { p.el.style.zIndex = String(z); c.z = z; }
+            if (flip !== c.flip) { p.el.classList.toggle("flip", flip); c.flip = flip; }
+          }
+        }
+
+        /* ---------- render loop ---------- */
+        var running = true;
+        var _lastNowMs = 0;
+        // headless chrome reports document.hidden=true even when windowed — skip that gate
+        document.addEventListener("visibilitychange", function () {
+          if (!/HeadlessChrome/.test(navigator.userAgent)) {
+            running = !document.hidden;
+            if (running) { clock.getDelta(); loop(); }
+          }
+        });
+
+        function loop() {
+          if (!running) return;
+          /* 转场遮罩打开时暂停三维星场渲染，把算力让给照片螺旋 */
+          if (transitOn) { requestAnimationFrame(loop); return; }
+          var dt = Math.min(clock.getDelta(), 0.05);
+          uniforms.uTime.value += dt;
+
+          /* adaptive resolution sampling (uses real wall-clock frame time) */
+          var nowMs = performance.now();
+          if (_lastNowMs) sampleFPS(Math.min(0.2, (nowMs - _lastNowMs) / 1000));
+          _lastNowMs = nowMs;
+
+          if (!REDUCED) {
+            spin += (targetSpin - spin) * Math.min(1, dt * 2);
+            spinAngle += spin * dt;
+            parX += (pointerX * 5 - parX) * Math.min(1, dt * 1.6);
+            parY += (pointerY * 3.2 - parY) * Math.min(1, dt * 1.6);
+            camZ += (camTargetZ - camZ) * Math.min(1, dt * 2.2);
+          } else {
+            camZ = camTargetZ;
+            parX = 0;
+            parY = 0;
+          }
+          /* 拖拽松手后的惯性衰减 */
+          if (!galDragging) {
+            if (Math.abs(galYawVel) > 0.0002) {
+              galYaw += galYawVel * dt;
+              galYawVel *= Math.exp(-dt * 3.4);
+            } else galYawVel = 0;
+            if (Math.abs(galPitchVel) > 0.0002) {
+              galPitch = Math.max(-0.95, Math.min(0.95, galPitch + galPitchVel * dt));
+              galPitchVel *= Math.exp(-dt * 3.4);
+            } else galPitchVel = 0;
+          }
+          /* 水平旋转按 2π 归一：转满一圈严格回到原位，避免角度无限累计 */
+          var TWO_PI = Math.PI * 2;
+          var yawTotal = spinAngle + galYaw;
+          yawTotal = yawTotal - TWO_PI * Math.floor(yawTotal / TWO_PI);
+          galaxyGroup.rotation.y = yawTotal;
+          galaxyGroup.rotation.x = 0.03 + galPitch;
+
+          galaxyGroup.updateMatrixWorld();
+
+          /* camera orbit when a province is focused */
+          if (camTarget) {
+            var k = Math.min(1, dt * 1.6);
+            _camCurPos.copy(camera.position).lerp(camTarget.pos, k);
+            camera.position.copy(_camCurPos);
+            _camCurLook.copy(camera.getWorldDirection(_camCurLook)).multiplyScalar(-1).add(camera.position).lerp(camTarget.lookAt, k);
+            camera.lookAt(_camCurLook);
+          } else {
+            camera.position.set(parX, camZ * 0.44 - parY, camZ);
+            camera.lookAt(0, 0, 0);
+          }
+
+          /* alternate highlight (clockwise order) — starts only after the fade-in settles */
+          if (!REDUCED) {
+            if (!highlightStarted && performance.now() >= HIGHLIGHT_START_MS) highlightStarted = true;
+            var active = highlightStarted || lockedIdx >= 0;
+
+            var coreSizeArr = provinceCore.geometry.getAttribute("aSize").array;
+            var coreAlphaArr = provinceCore.geometry.getAttribute("aAlpha").array;
+            var glowSizeArr = provinceGlow.geometry.getAttribute("aSize").array;
+            var glowAlphaArr = provinceGlow.geometry.getAttribute("aAlpha").array;
+
+            if (active) {
+              highlightElapsed += dt * 1000;
+              if (lockedIdx >= 0) {
+                highlightIdx = lockedIdx;
+                highlightElapsed = 0;
+              } else if (highlightElapsed >= HIGHLIGHT_CYCLE) {
+                highlightPos = (highlightPos + 1) % cwOrder.length;
+                highlightIdx = cwOrder[highlightPos];
+                highlightElapsed = 0;
+              }
+              var pulse = 0.5 + 0.5 * Math.sin((highlightElapsed / HIGHLIGHT_CYCLE) * Math.PI * 2);
+              /* ease the first highlight in so it doesn't pop when the cycle begins */
+              var ramp = Math.min(1, highlightElapsed / 900);
+              for (var k = 0; k < PROVINCES.length; k++) {
+                if (k === highlightIdx || k === lockedIdx) {
+                  var boost = lockedIdx >= 0 ? 1 : (0.5 + 0.5 * pulse) * ramp;
+                  coreSizeArr[k] = provinceBaseSize[k] * (1.35 + boost * 1.15);
+                  coreAlphaArr[k] = Math.min(1, PROV_BASE_ALPHA[k] * (1.15 + boost * 0.85));
+                  glowSizeArr[k] = provinceBaseSize[k] * 5.2 * (1.1 + boost * 0.7);
+                  glowAlphaArr[k] = Math.min(0.35, PROV_GLOW_ALPHA[k] * (1.1 + boost * 1.1));
+                } else {
+                  coreSizeArr[k] = provinceBaseSize[k];
+                  coreAlphaArr[k] = PROV_BASE_ALPHA[k];
+                  glowSizeArr[k] = provinceBaseSize[k] * 5.2;
+                  glowAlphaArr[k] = PROV_GLOW_ALPHA[k];
+                }
+              }
+            } else if (_provDirty) {
+              /* during the fade-in: hold every star at its base brightness, no cycling */
+              for (var k2 = 0; k2 < PROVINCES.length; k2++) {
+                coreSizeArr[k2] = provinceBaseSize[k2];
+                coreAlphaArr[k2] = PROV_BASE_ALPHA[k2];
+                glowSizeArr[k2] = provinceBaseSize[k2] * 5.2;
+                glowAlphaArr[k2] = PROV_GLOW_ALPHA[k2];
+              }
+            }
+            /* upload only when something actually changed */
+            if (active || _provDirty) {
+              provinceCore.geometry.getAttribute("aSize").needsUpdate = true;
+              provinceCore.geometry.getAttribute("aAlpha").needsUpdate = true;
+              provinceGlow.geometry.getAttribute("aSize").needsUpdate = true;
+              provinceGlow.geometry.getAttribute("aAlpha").needsUpdate = true;
+              _provDirty = false;
+            }
+
+            /* labels: 高亮星最亮；本次鼠标碰过的省名常驻半亮；缓入期间一律不显示 */
+            var labelTarget = (revealDone && active) ? (lockedIdx >= 0 ? lockedIdx : highlightIdx) : -1;
+            for (var li = 0; li < 34; li++) {
+              var target = (li === labelTarget) ? 1 : (revealDone && revealedNames[li] ? 0.6 : 0);
+              _labelFade[li] += (target - _labelFade[li]) * Math.min(1, dt * 3);
+              var op = _labelFade[li] * 0.95;
+              provLabels[li].material.opacity = op;
+              /* hidden labels are skipped entirely instead of drawn at opacity 0 */
+              provLabels[li].visible = op > 0.02;
+              if (op > 0.02) {
+                var lp = PROVINCES[li].local;
+                provLabels[li].position.set(lp.x, lp.y + 4.2, lp.z);
+              }
+            }
+          }
+
+          updateDomStars();
+          renderer.render(scene, camera);
+          requestAnimationFrame(loop);
+        }
+
+        updateDomStars();
+        /* 预编译着色器/上传纹理，避免首帧卡顿 */
+        try { renderer.compile(scene, camera); } catch (e) {}
+        requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
