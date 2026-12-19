@@ -1,0 +1,78 @@
+{
+  "cityKey": "shanghai",
+  "name": "上海",
+  "province": "直辖市",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-18",
+      "bases": {
+        "pension": {
+          "min": 7546,
+          "max": 37731
+        },
+        "medical": {
+          "min": 7546,
+          "max": 37731
+        },
+        "unemployment": {
+          "min": 7546,
+          "max": 37731
+        },
+        "injury": {
+          "min": 7546,
+          "max": 37731
+        },
+        "maternity": {
+          "min": 7546,
+          "max": 37731
+        },
+        "housingFund": {
+          "min": 2740,
+          "max": 37731
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.005,
+          "employer": 0.005
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.0026
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.07,
+      "minWage": 2740,
+      "avgWage": 12577,
+      "sources": [
+        {
+          "publisher": "上海市人力资源和社会保障局",
+          "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+          "retrievedAt": "2026-12-13",
+          "note": "2026 年 7 月 1 日起 7546-37731，2025 年度全口径月均工资 12577 元"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

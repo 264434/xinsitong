@@ -1,0 +1,133 @@
+{
+  "cityKey": "suzhou",
+  "name": "苏州",
+  "province": "江苏",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-10-08",
+      "bases": {
+        "pension": {
+          "min": 5025,
+          "max": 25127
+        },
+        "medical": {
+          "min": 5025,
+          "max": 25127
+        },
+        "unemployment": {
+          "min": 5025,
+          "max": 25127
+        },
+        "injury": {
+          "min": 5025,
+          "max": null
+        },
+        "maternity": {
+          "min": 5025,
+          "max": 25127
+        },
+        "housingFund": {
+          "min": 2630,
+          "max": 40600
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.005,
+          "employer": 0.005
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2630,
+      "avgWage": 8893,
+      "sources": [
+        {
+          "publisher": "苏州市人民政府（转发省四部门通知）",
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202610/66f00381bed6498b9fbb9493287bd6fb.shtml",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "执行省统一 5025-25127，执行期 2026-01-01 至 12-31"
+        },
+        {
+          "publisher": "苏州市人民政府（市公积金中心）",
+          "url": "https://www.suzhou.gov.cn/szsrmzf/zwgg/202607/501539493f89439aa33768e34a069914.shtml",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": "下限按最低工资标准，通告未给数字"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 4494,
+            "max": 22470
+          },
+          "medical": {
+            "min": 4494,
+            "max": 22470
+          },
+          "unemployment": {
+            "min": 4494,
+            "max": 22470
+          },
+          "injury": {
+            "min": 4494,
+            "max": 22470
+          },
+          "maternity": {
+            "min": 4494,
+            "max": 22470
+          },
+          "housingFund": {
+            "min": 2630,
+            "max": 31700
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 5025,
+          "max": 25127,
+          "effectiveFrom": "2026-01-01",
+          "publishedAt": "2026-10-08",
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202610/66f00381bed6498b9fbb9493287bd6fb.shtml",
+          "publisher": "苏州市人民政府（转发省四部门通知）",
+          "checkedAt": "2026-12-13",
+          "note": "执行省统一 5025-25127，执行期 2026-01-01 至 12-31"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "hfMinDerived": true,
+      "fieldNotes": {
+        "housingFund": "公积金下限按「最低工资标准」执行，通告未给数字，此处用本地最低工资 2630 元"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "cityKey": "cn411300",
+  "name": "南阳市",
+  "province": "河南省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 3912,
+          "max": 19560
+        },
+        "unemployment": {
+          "min": 3912,
+          "max": 19560
+        },
+        "injury": {
+          "min": 3912,
+          "max": null
+        },
+        "maternity": {
+          "min": 3912,
+          "max": 19560
+        },
+        "medical": {
+          "min": 3912,
+          "max": 19560
+        },
+        "housingFund": {
+          "min": 2350,
+          "max": 18553.5
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.095
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.1,
+      "minWage": 2100,
+      "avgWage": 5884,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "河南省人力资源和社会保障厅",
+          "url": "https://shbx.hrss.henan.gov.cn/hnsi/zhengce/fagui/webinfo/1794202557855397.htm",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "南阳市医保局",
+          "url": "https://www.xixia.gov.cn/2026/10-23/1449110.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "南阳市公积金中心",
+          "url": "https://zfgjj.nanyang.gov.cn/2026/08-14/1426656.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "郑州",
+      "fieldNotes": {},
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

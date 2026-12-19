@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn640500",
+  "name": "中卫市",
+  "province": "宁夏回族自治区",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-08-28",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 5023,
+          "max": 25113
+        },
+        "unemployment": {
+          "min": 5023,
+          "max": 25113
+        },
+        "injury": {
+          "min": 5023,
+          "max": null
+        },
+        "maternity": {
+          "min": 5023,
+          "max": 25113
+        },
+        "medical": {
+          "min": 5023,
+          "max": 25113
+        },
+        "housingFund": {
+          "min": 2235,
+          "max": 27636
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2235,
+      "avgWage": 8371,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "宁夏回族自治区人社厅、财政厅、医保局、税务局",
+          "url": "https://hrss.nx.gov.cn/xxgk/zcj/zcfg/shbz/202608/t20260828_5325572.html",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "中卫市医保局",
+          "url": "https://hrss.nx.gov.cn/xxgk/zcj/zcfg/shbz/202608/t20260828_5325572.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "中卫市公积金中心",
+          "url": "https://nxzfgjj.com/zwgjj/info/1003/19819.htm",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

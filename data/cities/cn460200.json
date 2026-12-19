@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn460200",
+  "name": "三亚市",
+  "province": "海南省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4952.4,
+          "max": 24762
+        },
+        "unemployment": {
+          "min": 4952.4,
+          "max": 24762
+        },
+        "injury": {
+          "min": 4952.4,
+          "max": null
+        },
+        "maternity": {
+          "min": 4952.4,
+          "max": 24762
+        },
+        "medical": {
+          "min": 4952.4,
+          "max": 24762
+        },
+        "housingFund": {
+          "min": 2250,
+          "max": 30099.27
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2250,
+      "avgWage": 8254,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "海南省人社厅、财政厅、医保局、税务局",
+          "url": "http://hrss.hainan.gov.cn/hrss/0503/202610/efba4207598e47908b632e2d6bc4577c.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "三亚市医保局",
+          "url": "http://hrss.hainan.gov.cn/hrss/0503/202610/efba4207598e47908b632e2d6bc4577c.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "三亚市公积金中心",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

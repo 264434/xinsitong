@@ -1,0 +1,78 @@
+{
+  "cityKey": "zhongshan",
+  "name": "中山",
+  "province": "广东",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-10-08",
+      "bases": {
+        "pension": {
+          "min": 5521,
+          "max": 27603
+        },
+        "medical": {
+          "min": 4669,
+          "max": 9660
+        },
+        "unemployment": {
+          "min": 2100,
+          "max": 31395
+        },
+        "injury": {
+          "min": 5521,
+          "max": null
+        },
+        "maternity": {
+          "min": 5521,
+          "max": 27603
+        },
+        "housingFund": {
+          "min": 2100,
+          "max": 31395
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.055
+        },
+        "unemployment": {
+          "personal": 0.002,
+          "employer": 0.008
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.05,
+      "minWage": 2100,
+      "avgWage": 10465,
+      "sources": [
+        {
+          "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+          "retrievedAt": "2026-12-13",
+          "note": "无中山市单独通告，按省统一 5521-27603 自 2026-07-01"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

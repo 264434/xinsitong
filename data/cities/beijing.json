@@ -1,0 +1,78 @@
+{
+  "cityKey": "beijing",
+  "name": "北京",
+  "province": "直辖市",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-21",
+      "bases": {
+        "pension": {
+          "min": 7270,
+          "max": 36348
+        },
+        "medical": {
+          "min": 7270,
+          "max": 36348
+        },
+        "unemployment": {
+          "min": 7270,
+          "max": 36348
+        },
+        "injury": {
+          "min": 7270,
+          "max": 36348
+        },
+        "maternity": {
+          "min": 7270,
+          "max": 36348
+        },
+        "housingFund": {
+          "min": 2540,
+          "max": 36348
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.098
+        },
+        "unemployment": {
+          "personal": 0.005,
+          "employer": 0.005
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.004
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2540,
+      "avgWage": 12116,
+      "sources": [
+        {
+          "publisher": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+          "url": "https://rsj.beijing.gov.cn/xxgk/tzgg/202608/t20260821_4831468.html",
+          "retrievedAt": "2026-12-13",
+          "note": "五险统一 7270-36348，自 2026 年 7 月起执行"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

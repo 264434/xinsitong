@@ -1,0 +1,102 @@
+{
+  "cityKey": "cn220800",
+  "name": "白城市",
+  "province": "吉林省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-10-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4488.9,
+          "max": 22444.5
+        },
+        "unemployment": {
+          "min": 4488.9,
+          "max": 22444.5
+        },
+        "injury": {
+          "min": 4488.9,
+          "max": null
+        },
+        "maternity": {
+          "min": 4488.9,
+          "max": 22444.5
+        },
+        "medical": {
+          "min": 4488.9,
+          "max": 22444.5
+        },
+        "housingFund": {
+          "min": 2020,
+          "max": 20676
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2020,
+      "avgWage": 7482,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "吉林省人力资源和社会保障厅",
+          "url": "https://m.cc.bendibao.com/mip/39970.shtm",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "白城市医保局",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "白城市公积金中心",
+          "url": "http://222.160.227.85/pad/paper/content/202609/09/content_43649.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "housingFundMin": "通告未给下限，取 2020 元（派生）",
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

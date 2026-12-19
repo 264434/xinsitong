@@ -1,0 +1,78 @@
+{
+  "cityKey": "shenzhen",
+  "name": "深圳",
+  "province": "广东",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-10-08",
+      "bases": {
+        "pension": {
+          "min": 5521,
+          "max": 27603
+        },
+        "medical": {
+          "min": 6727,
+          "max": 33633
+        },
+        "unemployment": {
+          "min": 2700,
+          "max": 48471
+        },
+        "injury": {
+          "min": 5521,
+          "max": null
+        },
+        "maternity": {
+          "min": 6727,
+          "max": 33633
+        },
+        "housingFund": {
+          "min": 2520,
+          "max": 48471
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.06
+        },
+        "unemployment": {
+          "personal": 0.002,
+          "employer": 0.008
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.05,
+      "minWage": 2700,
+      "avgWage": 16157,
+      "sources": [
+        {
+          "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+          "retrievedAt": "2026-12-13",
+          "note": "企业职工养老 2026-07-01 起 5521-27603；医保基数 6727/33633 自 2026-01-01 起（见深圳市府互动答复），此处取养老执行日"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

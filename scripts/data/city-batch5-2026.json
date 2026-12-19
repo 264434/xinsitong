@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-13",
+  "note": "第六批扩城（R3）：吉林9、青海8、西藏7、阿坝1，补完 337 城。吉林/青海/西藏医保为省级统一口径；阿坝仅取到医保上限，下限与公积金派生。西藏公积金上限高于社保上限（拉萨42214、昌都43049、山南44202）属真实情况，保留。",
+  "cities": [
+    { "c": "长春", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [2230, 28949], "e": "2026-10-01", "mu": "https://ccylbx.org.cn/ccylbx/node/15300", "hu": "http://zfgjj.changchun.gov.cn/xxfb/zcfg/zcwj/202601/t20260104_3457851.html" },
+    { "c": "吉林市", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 22734.75], "e": "2026-10-01", "mu": null, "hu": "https://gjj.jlcity.gov.cn/zcfg/zcjd/202608/t20260814_1332242.html" },
+    { "c": "四平", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 20724], "e": "2026-10-01", "mu": null, "hu": "http://gjj.siping.gov.cn/tzgg/202607/t20260717_771109.html" },
+    { "c": "辽源", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 22444], "e": "2026-10-01", "mu": null, "hu": "https://www.lygjj.cn/tzgg2/2018.jhtml" },
+    { "c": "通化", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 19816], "e": "2026-10-01", "mu": null, "hu": "https://gjj.tonghua.gov.cn/views/CNewsDetail?id=a591a100773b44b1bac5e3305e7f26f4" },
+    { "c": "白山", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 20284.75], "e": "2026-10-01", "mu": null, "hu": "http://bsgjj.cbs.gov.cn/sy/tzgg/202611/t20261102_889918.html" },
+    { "c": "松原", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, null], "e": "2026-10-01", "mu": null, "hu": null },
+    { "c": "白城", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [null, 20676], "e": "2026-10-01", "mu": null, "hu": "http://222.160.227.85/pad/paper/content/202609/09/content_43649.html" },
+    { "c": "延边朝鲜族自治州", "prov": "吉林省", "m": [4488.9, 22444.5], "h": [2020, 21900], "e": "2026-10-01", "mu": null, "hu": null },
+
+    { "c": "西宁", "prov": "青海省", "m": [5333, 26664], "h": [2080, 31995], "e": "2026-07-01", "mu": "https://xncb.gov.cn/html/zdmsxx/37834.html", "hu": null },
+    { "c": "海东", "prov": "青海省", "m": [5333, 26664], "h": [2080, 28392], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": null },
+    { "c": "海北", "prov": "青海省", "m": [5333, 26664], "h": [null, null], "e": null, "mu": "https://rsj.haibei.gov.cn/xwzx/gzdt/9394221.html", "hu": null },
+    { "c": "黄南", "prov": "青海省", "m": [5333, 26664], "h": [2080, 29421], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": null },
+    { "c": "海南藏族", "prov": "青海省", "m": [5333, 26664], "h": [2080, 28976], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": null },
+    { "c": "果洛", "prov": "青海省", "m": [5333, 26664], "h": [null, null], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": null },
+    { "c": "玉树", "prov": "青海省", "m": [5333, 26664], "h": [null, null], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": null },
+    { "c": "海西", "prov": "青海省", "m": [5333, 26664], "h": [null, 37166], "e": null, "mu": "http://qinghai.chinatax.gov.cn/hbzz/sjtzgg/202609/0e5f6476430d425084b07c444ea2b9e2.shtml", "hu": "https://www.hxzfgjj.com.cn/info/1017/4853.htm" },
+
+    { "c": "拉萨", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [2360, 42214], "e": "2026-01-01", "mu": "https://hrss.lasa.gov.cn/rsj/xxyw/202609/f4ff9e663eea434393afd44f3d85c9c8.shtml", "hu": "https://www.xizang.gov.cn/xwzx_406/dsdt/202607/t20260701_547790.html" },
+    { "c": "日喀则", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [null, null], "e": "2026-01-01", "mu": "https://rikaze.xzdw.gov.cn/fbt/gsgg_367/202609/t20260917_696845.html", "hu": null },
+    { "c": "昌都", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [2360, 43049], "e": "2026-01-01", "mu": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html", "hu": "https://zjj.changdu.gov.cn/cdszfycxjsj/c102727/202606/75be93ee83de4998b6f7885c88610c5d.shtml" },
+    { "c": "林芝", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [2360, 42581], "e": "2026-01-01", "mu": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html", "hu": null },
+    { "c": "山南", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [2360, 44202], "e": "2026-01-01", "mu": "https://rsj.shannan.gov.cn/xwzx/rsyw/202609/t20260930_177489.html", "hu": "https://toutiao.xzdw.gov.cn/yw/202603/t20260315_654470.html" },
+    { "c": "那曲", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [null, null], "e": "2026-01-01", "mu": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html", "hu": null },
+    { "c": "阿里", "prov": "西藏自治区", "m": [7172.4, 35862], "h": [null, null], "e": "2026-01-01", "mu": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html", "hu": null },
+
+    { "c": "阿坝", "prov": "四川省", "m": [null, 23493], "h": [null, null], "e": null, "mu": "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml", "hu": null }
+  ]
+}

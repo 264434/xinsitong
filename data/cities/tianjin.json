@@ -1,0 +1,130 @@
+{
+  "cityKey": "tianjin",
+  "name": "天津",
+  "province": "直辖市",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-09-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-21",
+      "bases": {
+        "pension": {
+          "min": 5180,
+          "max": 25902
+        },
+        "medical": {
+          "min": 5180,
+          "max": 25902
+        },
+        "unemployment": {
+          "min": 5180,
+          "max": 25902
+        },
+        "injury": {
+          "min": 5180,
+          "max": null
+        },
+        "maternity": {
+          "min": 5180,
+          "max": 25902
+        },
+        "housingFund": {
+          "min": 2510,
+          "max": 28917
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.1
+        },
+        "unemployment": {
+          "personal": 0.005,
+          "employer": 0.005
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.11,
+      "minWage": 2680,
+      "avgWage": 7870,
+      "sources": [
+        {
+          "publisher": "天津市人力资源和社会保障局、市医保局、市税务局",
+          "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202608/t20260821_7356685.html",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "官方 2026 为 5180-25902，自 2026-09-01；本地仍是旧口径"
+        },
+        {
+          "publisher": "天津市住房公积金管理委员会",
+          "url": "https://gk.tj.gov.cn/zcwjk/zfgjj/zcwj/202607/t20260717_7337480.html",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": ""
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 4722,
+            "max": 23610
+          },
+          "medical": {
+            "min": 4722,
+            "max": 23610
+          },
+          "unemployment": {
+            "min": 4722,
+            "max": 23610
+          },
+          "injury": {
+            "min": 4722,
+            "max": 23610
+          },
+          "maternity": {
+            "min": 4722,
+            "max": 23610
+          },
+          "housingFund": {
+            "min": 2680,
+            "max": 23610
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 5180,
+          "max": 25902,
+          "effectiveFrom": "2026-09-01",
+          "publishedAt": "2026-08-21",
+          "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202608/t20260821_7356685.html",
+          "publisher": "天津市人力资源和社会保障局、市医保局、市税务局",
+          "checkedAt": "2026-12-13",
+          "note": "官方 2026 为 5180-25902，自 2026-09-01；本地仍是旧口径"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "fieldNotes": {}
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn430500",
+  "name": "邵阳市",
+  "province": "湖南省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-10-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4106,
+          "max": 20529
+        },
+        "unemployment": {
+          "min": 4106,
+          "max": 20529
+        },
+        "injury": {
+          "min": 4106,
+          "max": null
+        },
+        "maternity": {
+          "min": 4106,
+          "max": 20529
+        },
+        "medical": {
+          "min": 4106,
+          "max": 20529
+        },
+        "housingFund": {
+          "min": 2200,
+          "max": 22333
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.085
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1930,
+      "avgWage": 6375,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "湖南省人力资源和社会保障厅",
+          "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202608/t20260822_34049202.html",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "邵阳市医保局",
+          "url": "https://ylbzj.shaoyang.gov.cn/syybj/dtxx/202608/ecc737394d964340b08c5ea973568da0.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "邵阳市公积金中心",
+          "url": "https://www.shaoyang.gov.cn/shaoyang/syyw/202607/d74297cc88ea4f088296c8c92cc2c6d6.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "长沙",
+      "fieldNotes": {
+        "housingFundMin": "通告未给下限，取本省已收录城市最低档 2200 元（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

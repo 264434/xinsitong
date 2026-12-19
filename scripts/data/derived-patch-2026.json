@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-13",
+  "note": "新疆 13 城医保下限改为自治区官方口径 5069 元/月（自治区医保局以 2024 年全口径 8448 元/月为基准，个人缴费基数下限 5069 元，不设上限）。上限仍未公布，保留派生标记。其余省份（四川/河北/黑龙江/江西/贵州/陕西/辽宁）经检索确认医保为市级统筹、省级无统一口径，派生属客观限制，不强行编造。",
+  "patches": [
+    { "name": "克拉玛依", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "吐鲁番", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "哈密", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "昌吉", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "博尔塔拉", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "巴音郭楞", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "阿克苏", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "克孜勒苏", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "喀什", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "和田", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "伊犁", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "塔城", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" },
+    { "name": "阿勒泰", "field": "medical", "min": 5069, "max": null, "effectiveFrom": "2026-01-01", "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm", "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）", "note": "自治区医保统一下限 5069 元/月，个人基数不设上限" }
+  ]
+}

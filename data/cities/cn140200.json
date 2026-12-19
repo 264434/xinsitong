@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn140200",
+  "name": "大同市",
+  "province": "山西省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-09-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4244,
+          "max": 21219
+        },
+        "unemployment": {
+          "min": 4244,
+          "max": 21219
+        },
+        "injury": {
+          "min": 4244,
+          "max": null
+        },
+        "maternity": {
+          "min": 4244,
+          "max": 21219
+        },
+        "medical": {
+          "min": 4244,
+          "max": 21219
+        },
+        "housingFund": {
+          "min": 2150,
+          "max": 23543
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2150,
+      "avgWage": 7073,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "山西省人社厅、财政厅、税务局、医保局",
+          "url": "https://rst.shanxi.gov.cn/zwyw/tzgg/202608/t20260826_10207826.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "大同市医保局",
+          "url": "https://www.dt.gov.cn/dt12345/rxdt1/202609/c0e19c9a58ab4297b87880d0e52358a4.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "大同市公积金中心",
+          "url": "https://dt.gov.cn/dtszf/gbtokzzstpgjjjczc/202607/06ed2b8ade7c45eb8ed503cac174d97f.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

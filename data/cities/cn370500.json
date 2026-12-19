@@ -1,0 +1,99 @@
+{
+  "cityKey": "cn370500",
+  "name": "东营市",
+  "province": "山东省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4573,
+          "max": 22863
+        },
+        "unemployment": {
+          "min": 4573,
+          "max": 22863
+        },
+        "injury": {
+          "min": 4573,
+          "max": null
+        },
+        "maternity": {
+          "min": 4573,
+          "max": 22863
+        },
+        "medical": {
+          "min": 4573,
+          "max": 22863
+        },
+        "housingFund": {
+          "min": 2400,
+          "max": 34431
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2290,
+      "avgWage": 6593,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "山东省人力资源和社会保障厅",
+          "url": "https://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "东营市医保局",
+          "url": "http://shenpi.dongying.gov.cn/art/2026/8/27/art_39150_10312121.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "东营市公积金中心",
+          "url": "http://www.dongying.gov.cn/art/2026/7/10/art_160677_10470448.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "青岛",
+      "fieldNotes": {},
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

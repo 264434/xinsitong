@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-13",
+  "note": "19 个口径过期城市的 2026 年度住房公积金官方数据。min 为 null 表示通告只写「按最低工资标准」未给数字，升级时会用该城 minWage 填充并标记 minDerived。",
+  "cities": [
+    { "cityKey": "tianjin", "min": 2510, "max": 28917, "effectiveFrom": "2026-07-01", "url": "https://gk.tj.gov.cn/zcwjk/zfgjj/zcwj/202607/t20260717_7337480.html", "publisher": "天津市住房公积金管理委员会" },
+    { "cityKey": "chongqing", "min": null, "max": 31393, "effectiveFrom": "2026-01-01", "url": "https://gjj.cq.gov.cn/", "publisher": "重庆市住房公积金管理中心", "confidence": "unverified" },
+    { "cityKey": "dalian", "min": null, "max": 31929, "effectiveFrom": "2026-07-01", "url": "https://gjj.dl.gov.cn/art/2026/7/10/art_5549_2522926.html", "publisher": "大连市住房公积金管理中心" },
+    { "cityKey": "wuhan", "min": 2400, "max": 36072.25, "effectiveFrom": "2026-07-01", "url": "https://gjj.wuhan.gov.cn/hdjl/zcwd/zwzx_content_2024.html?metadataid=69253", "publisher": "武汉住房公积金管理中心" },
+    { "cityKey": "chengdu", "min": 2330, "max": 32969, "effectiveFrom": "2026-01-01", "url": "https://www.scsjgjj.cn/zcfg/dfzc/1133.htm", "publisher": "成都住房公积金管理委员会" },
+    { "cityKey": "xian", "min": 2376, "max": 32726, "effectiveFrom": "2026-07-01", "url": "https://zfgjj.xa.gov.cn/gzdt/tzgg/2070405479618592769.html", "publisher": "西安住房公积金管理委员会" },
+    { "cityKey": "zhengzhou", "min": 2350, "max": 28849, "effectiveFrom": "2026-07-01", "url": "https://zzgjj.zhengzhou.gov.cn/zxindt/10197372.jhtml", "publisher": "郑州住房公积金管理中心" },
+    { "cityKey": "hangzhou", "min": 2660, "max": 42151, "effectiveFrom": "2026-07-01", "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html", "publisher": "杭州住房公积金管理中心" },
+    { "cityKey": "ningbo", "min": 2660, "max": 38907, "effectiveFrom": "2026-07-01", "url": "https://zjw.ningbo.gov.cn/col/col1229540564/art/2026/art_95c82de19223480899d97d50cc653f7f.html", "publisher": "宁波市住房公积金管理委员会办公室" },
+    { "cityKey": "wenzhou", "min": 2660, "max": 32964, "effectiveFrom": "2026-07-18", "url": "https://zfgjj.wenzhou.gov.cn/col/col1229322000/art/2026/art_fd85adf3b33f40d1b71719996c87c4d0.html", "publisher": "温州市住房公积金管理中心" },
+    { "cityKey": "hefei", "min": null, "max": 31564, "effectiveFrom": "2026-01-01", "url": "https://gjjzx.hefei.gov.cn/gzdt/zxgg/18957239.html", "publisher": "合肥市住房公积金管理中心" },
+    { "cityKey": "qingdao", "min": 2400, "max": 34342.75, "effectiveFrom": "2026-07-01", "url": "http://www.qingdao.gov.cn/zwgk/xxgk/gjjgl/gkml/gwfg/202607/t20260706_10652620.shtml", "publisher": "青岛市住房公积金管理中心" },
+    { "cityKey": "changsha", "min": 2200, "max": 32744, "effectiveFrom": "2026-07-01", "url": "http://gjjzx.changsha.gov.cn/xxgk/tzgg/202607/t20260708_12456063.html", "publisher": "长沙住房公积金管理中心" },
+    { "cityKey": "nanjing", "min": 2660, "max": 42400, "effectiveFrom": "2026-07-01", "url": "https://gjj.nanjing.gov.cn/zwgk/tzgg/202607/t20260717_5878580.html", "publisher": "南京住房公积金管理中心" },
+    { "cityKey": "suzhou", "min": null, "max": 40600, "effectiveFrom": "2026-07-01", "url": "https://www.suzhou.gov.cn/szsrmzf/zwgg/202607/501539493f89439aa33768e34a069914.shtml", "publisher": "苏州市人民政府（市公积金中心）" },
+    { "cityKey": "wuxi", "min": null, "max": 36800, "effectiveFrom": "2026-07-01", "url": "https://www.wuxi.gov.cn/doc/2026/08/05/4814560.shtml", "publisher": "无锡市住房公积金管理中心" },
+    { "cityKey": "changzhou", "min": 2660, "max": 34080, "effectiveFrom": "2026-07-01", "url": "https://www.changzhou.gov.cn/gi_news/787178269536789", "publisher": "常州市住房公积金管理中心" },
+    { "cityKey": "fuzhou", "min": 2195, "max": 32430, "effectiveFrom": "2026-07-01", "url": "https://zfgjj.fuzhou.gov.cn/zwgk/gzdt/tzgg/202606/t20260630_5341026.htm", "publisher": "福州住房公积金中心" },
+    { "cityKey": "xiamen", "min": 2265, "max": 32937, "effectiveFrom": "2026-07-01", "url": "https://gjj.xm.gov.cn/zcfg/zfgjjgwhwj/2026n/202606/t20260629_3003625.htm", "publisher": "厦门市住房公积金中心" }
+  ]
+}

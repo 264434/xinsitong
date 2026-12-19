@@ -1,0 +1,104 @@
+{
+  "cityKey": "cn130700",
+  "name": "张家口市",
+  "province": "河北省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": true,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4076,
+          "max": 20382
+        },
+        "unemployment": {
+          "min": 4076,
+          "max": 20382
+        },
+        "injury": {
+          "min": 4076,
+          "max": null
+        },
+        "maternity": {
+          "min": 4076,
+          "max": 20382
+        },
+        "medical": {
+          "min": 4076,
+          "max": 20382
+        },
+        "housingFund": {
+          "min": 1834,
+          "max": 20382
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1834,
+      "avgWage": 6794,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "河北省人社厅、财政厅（冀人社字〔2026〕57号）",
+          "url": "https://rst.hebei.gov.cn/",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "张家口市医保局",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "张家口市公积金中心",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "medical": "医保通告未取到或数值异常，暂按省级社保基数（派生）",
+        "housingFundMin": "通告未给下限，取 1834 元（派生）",
+        "housingFundMax": "通告未给上限，暂取医保上限 20382 元（派生，公积金上限通常与社保接近）",
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

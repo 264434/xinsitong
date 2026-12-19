@@ -1,0 +1,29 @@
+node_modules/
+.env
+# 本机密钥（GitHub token 等），绝不进版本库
+data/secret/
+.screenshots/
+.trae-html-share-packages/
+data/exports/
+# 业务结果清单（用户问答与测算结论）只留本机，不进版本库
+data/results/
+# 会话 checkpoint（含对话正文）只留本机
+data/threads/
+# 用户偏好（本机个人设置）
+data/prefs.json
+# 大输出卸载与压缩前存档只留本机
+data/offload/
+data/archives/
+# 异步任务记录（运行期产物）
+data/tasks/
+# 用量记录（按天追加，运行期产物）
+data/usage/
+data/raw/
+# 数据快照（本机备份，体积大且可再生成）
+data/backups/
+data/pending-review.json
+data/sync-state.json
+*.log
+test-results/
+playwright-report/
+blob-report/

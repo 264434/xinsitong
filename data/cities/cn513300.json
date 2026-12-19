@@ -1,0 +1,102 @@
+{
+  "cityKey": "cn513300",
+  "name": "甘孜藏族自治州",
+  "province": "四川省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": true,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4699,
+          "max": 23493
+        },
+        "unemployment": {
+          "min": 4699,
+          "max": 23493
+        },
+        "injury": {
+          "min": 4699,
+          "max": null
+        },
+        "maternity": {
+          "min": 4699,
+          "max": 23493
+        },
+        "medical": {
+          "min": 4699,
+          "max": 23493
+        },
+        "housingFund": {
+          "min": 2330,
+          "max": 31827
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.075
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.1,
+      "minWage": 1890,
+      "avgWage": 6868,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "四川省人力资源和社会保障厅",
+          "url": "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "甘孜市医保局",
+          "url": "http://rsj.gzz.gov.cn/ggtz/article/737187",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "甘孜市公积金中心",
+          "url": "http://paper.kbcmw.com/pad/202607/14/content_99621.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "成都",
+      "fieldNotes": {
+        "medical": "医保通告未取到或数值异常，暂按省级社保基数（派生）",
+        "housingFundMin": "通告未给下限，取本省已收录城市最低档 2330 元（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

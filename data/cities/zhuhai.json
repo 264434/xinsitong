@@ -1,0 +1,78 @@
+{
+  "cityKey": "zhuhai",
+  "name": "珠海",
+  "province": "广东",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-11-27",
+      "bases": {
+        "pension": {
+          "min": 5521,
+          "max": 27603
+        },
+        "medical": {
+          "min": 4669,
+          "max": 9660
+        },
+        "unemployment": {
+          "min": 2100,
+          "max": 31395
+        },
+        "injury": {
+          "min": 5521,
+          "max": null
+        },
+        "maternity": {
+          "min": 5521,
+          "max": 27603
+        },
+        "housingFund": {
+          "min": 2100,
+          "max": 31395
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.002,
+          "employer": 0.008
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.05,
+      "minWage": 2100,
+      "avgWage": 10465,
+      "sources": [
+        {
+          "publisher": "珠海市人力资源和社会保障局（转载粤人社发〔2026〕24 号）",
+          "url": "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3947509.html",
+          "retrievedAt": "2026-12-13",
+          "note": "执行省统一 5521-27603 自 2026-07-01"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "cityKey": "chongqing",
+  "name": "重庆",
+  "province": "直辖市",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-10-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-09-14",
+      "bases": {
+        "pension": {
+          "min": 4553,
+          "max": 22765
+        },
+        "medical": {
+          "min": 4553,
+          "max": 22765
+        },
+        "unemployment": {
+          "min": 4553,
+          "max": 22765
+        },
+        "injury": {
+          "min": 4553,
+          "max": null
+        },
+        "maternity": {
+          "min": 4553,
+          "max": 22765
+        },
+        "housingFund": {
+          "min": 2100,
+          "max": 31393
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.005,
+          "employer": 0.005
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2100,
+      "avgWage": 6375,
+      "sources": [
+        {
+          "publisher": "重庆市人力资源和社会保障局、市财政局、市医保局、国家税务总局重庆市税务局",
+          "url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202609/t20260917_16091209.html",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "官方 2026 为 4553-22765，税务口径 2026-10 起核定并补收 1-9 月差额"
+        },
+        {
+          "publisher": "重庆市住房公积金管理中心",
+          "url": "https://gjj.cq.gov.cn/",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-01-01",
+          "note": "下限按最低工资标准，通告未给数字"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 3825,
+            "max": 19125
+          },
+          "medical": {
+            "min": 3825,
+            "max": 19125
+          },
+          "unemployment": {
+            "min": 3825,
+            "max": 19125
+          },
+          "injury": {
+            "min": 3825,
+            "max": 19125
+          },
+          "maternity": {
+            "min": 3825,
+            "max": 19125
+          },
+          "housingFund": {
+            "min": 2100,
+            "max": 19125
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 4553,
+          "max": 22765,
+          "effectiveFrom": "2026-10-01",
+          "publishedAt": "2026-09-14",
+          "url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202609/t20260917_16091209.html",
+          "publisher": "重庆市人力资源和社会保障局、市财政局、市医保局、国家税务总局重庆市税务局",
+          "checkedAt": "2026-12-13",
+          "note": "官方 2026 为 4553-22765，税务口径 2026-10 起核定并补收 1-9 月差额"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "hfMinDerived": true,
+      "fieldNotes": {
+        "housingFund": "公积金下限按「最低工资标准」执行，通告未给数字，此处用本地最低工资 2100 元"
+      }
+    }
+  ]
+}

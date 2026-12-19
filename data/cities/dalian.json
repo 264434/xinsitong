@@ -1,0 +1,133 @@
+{
+  "cityKey": "dalian",
+  "name": "大连",
+  "province": "辽宁",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-09-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-31",
+      "bases": {
+        "pension": {
+          "min": 4533,
+          "max": 22665
+        },
+        "medical": {
+          "min": 4533,
+          "max": 22665
+        },
+        "unemployment": {
+          "min": 4533,
+          "max": 22665
+        },
+        "injury": {
+          "min": 4533,
+          "max": null
+        },
+        "maternity": {
+          "min": 4533,
+          "max": 22665
+        },
+        "housingFund": {
+          "min": 1910,
+          "max": 31929
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.085
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1910,
+      "avgWage": 7160,
+      "sources": [
+        {
+          "publisher": "国家税务总局大连市税务局、大连市社会保险事业服务中心",
+          "url": "https://dalian.chinatax.gov.cn/art/2026/8/31/art_1715_708776.html",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "依据辽人社〔2026〕19 号，官方 4533-22665，自 2026-09-01"
+        },
+        {
+          "publisher": "大连市住房公积金管理中心",
+          "url": "https://gjj.dl.gov.cn/art/2026/7/10/art_5549_2522926.html",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": "下限按最低工资标准，通告未给数字"
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 4296,
+            "max": 21480
+          },
+          "medical": {
+            "min": 4296,
+            "max": 21480
+          },
+          "unemployment": {
+            "min": 4296,
+            "max": 21480
+          },
+          "injury": {
+            "min": 4296,
+            "max": 21480
+          },
+          "maternity": {
+            "min": 4296,
+            "max": 21480
+          },
+          "housingFund": {
+            "min": 1910,
+            "max": 21480
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 4533,
+          "max": 22665,
+          "effectiveFrom": "2026-09-01",
+          "publishedAt": "2026-08-31",
+          "url": "https://dalian.chinatax.gov.cn/art/2026/8/31/art_1715_708776.html",
+          "publisher": "国家税务总局大连市税务局、大连市社会保险事业服务中心",
+          "checkedAt": "2026-12-13",
+          "note": "依据辽人社〔2026〕19 号，官方 4533-22665，自 2026-09-01"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "hfMinDerived": true,
+      "fieldNotes": {
+        "housingFund": "公积金下限按「最低工资标准」执行，通告未给数字，此处用本地最低工资 1910 元"
+      }
+    }
+  ]
+}

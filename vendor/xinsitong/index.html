@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>薪事通 · 算清你真正能拿到多少钱</title>
+<meta name="description" content="把 offer 上的数字，翻译成到手工资、扣除明细和风险提示。">
+<meta name="theme-color" content="#0F766E">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('xsT-theme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+<script>
+  /* ---------- 每次进入都先看 34 省星图开场（可点跳过） ---------- */
+  (function () {
+    var s = location.search;
+    if (s.indexOf('seen=1') >= 0) {
+      /* 从开场页进入：只去掉 seen，保留 province / city 交给计算器 */
+      try {
+        var usp = new URLSearchParams(location.search);
+        usp.delete('seen');
+        var rest = usp.toString();
+        history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+      } catch (e) {}
+      return;
+    }
+    location.replace('intro.html');
+  })();
+</script>
+<link rel="stylesheet" href="styles.css?v=244">
+</head>
+<body>
+<div class="blob-bg" aria-hidden="true"><span class="b3"></span></div>
+<div class="wrap">
+
+  <header class="no-print">
+    <div class="header-top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 512 512" width="33" height="33" fill="none" stroke="currentColor"
+               stroke-width="48" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M256 100V414"/>
+            <path d="M118 274H394"/>
+            <path d="M256 186L182 128"/>
+            <path d="M256 186L330 128"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="eyebrow">Payroll Check</span>
+          <h1>薪事通</h1>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色主题" aria-pressed="false"></button>
+    </div>
+    <p class="tagline">把 offer 上的数字，翻译成你真正能拿到手的钱。</p>
+    <div class="trial-strip">
+      <span class="trial-badge">🎓 班级 / 学院试用版</span>
+      <span class="trial-text">欢迎把你的真实 offer 发给我替换案例，或在页脚留下你的反馈 💬</span>
+    </div>
+    <span class="version" id="versionChip">参数版本载入中</span>
+  </header>
+
+  <!-- ============ 教育引导 Banner + 概念面板 ============ -->
+  <section class="edu-banner no-print" id="eduBanner">
+    <div class="edu-banner-inner">
+      <p class="edu-title">你知道你的工资，在拿到之前要先扣掉些什么吗？</p>
+      <button class="btn edu-cta" id="eduToggle" aria-expanded="false">我要了解 →</button>
+    </div>
+  </section>
+  <section class="edu-cards no-print" id="eduCards" hidden>
+
+      <div class="card edu-card">
+        <h3>社保缴费基数</h3>
+        <p class="hint">HR 给你报的工资数，公司按这个数乘比例交社保。<b>基数越低，公司交得越少</b>，你的医保/退休金也越少。offer 上没写基数的，默认按最低基数交——这就是第一个坑。</p>
+        <button class="btn ghost edu-go" data-city="shenzhen" data-baseOverride="2700" data-gross="22000">看低基数怎么算 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>五险一金分别是什么</h3>
+        <p class="hint">养老（你交 <b>8%</b>，60 岁领退休金）/ 医疗（<b>2%</b>，看病报销）/ 失业（0.2–0.5%，被裁领失业金）/ 工伤（公司交，你不用）/ 生育（已并入医疗）。</p>
+        <button class="btn ghost edu-go" data-city="shanghai" data-gross="10000" data-hfRate="7">看上海 1 万扣多少 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>社保 vs 公积金</h3>
+        <p class="hint">社保是<b>国家强制</b>，必须交；公积金是你和公司各存 5–12%，买房时可以取出来还贷款，利率特别低。<b>比例越高，公司帮你存的越多</b>。</p>
+        <button class="btn ghost edu-go" data-city="shenzhen" data-hfRate="12" data-gross="15000">看深圳 12% 公积金能多拿多少 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>累计预扣个税</h3>
+        <p class="hint">每个月扣的税不是固定数——前几个月税少，越到年底扣得越多。<b>年薪 12 万以内的应届生，大概率全年税为 0</b>。别被 offer 上的"扣税 X%"吓着。</p>
+        <button class="btn ghost edu-go" data-city="beijing" data-gross="12000">看北京 1.2 万全年要不要交税 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>专项附加扣除</h3>
+        <p class="hint">租房（每月 800–1500）/ 赡养父母（2000）/ 继续深造（400）——这些都能让你<b>少交税</b>，但需要在个税 App 里自己填，默认不填。应届生基本都漏了。</p>
+        <button class="btn ghost edu-go" data-city="guangzhou" data-gross="15000" data-special="1500">租房扣 1500，看税差多少 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>试用期打折的合法红线</h3>
+        <p class="hint">3 年以上合同试用期最多 <b>6 个月</b>，试用期工资最低不能低于正式工资的 <b>80%</b>。合同 1 年但试用期 3 个月？直接问 HR。</p>
+        <button class="btn ghost edu-go" data-city="guangzhou" data-gross="13000" data-probation="6" data-pRate="0.8">看广州 13K 试用期怎么扣 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>年终奖"单独计税"临界点</h3>
+        <p class="hint">36000 / 144000 / 300000 这些是跳变点。<b>年终奖 36001 比 36000 到手反而少 2000+</b>——offer 谈薪时可以提这个。</p>
+        <button class="btn ghost edu-go" data-city="shenzhen" data-gross="20000" data-bonus="36000">看年终奖 36000 vs 36001 差多少 →</button>
+      </div>
+
+      <div class="card edu-card">
+        <h3>离职补偿 N / N+1 / 2N</h3>
+        <p class="hint">N = 工作年限 × 离职前 12 个月平均工资。公司辞退你给 N，没提前 30 天通知加 +1，<b>违法解除给 2N</b>。试用期也有补偿。</p>
+        <button class="btn ghost edu-go" data-sevCity="shenzhen" data-sevWage="22000" data-sevYears="3">算深圳 22K 工龄 3 年 N+1 →</button>
+      </div>
+
+  </section>
+
+  <nav class="tabs no-print" role="tablist">
+    <button class="tab" role="tab" data-view="calc" aria-selected="true">算一算</button>
+    <button class="tab" role="tab" data-view="compare" aria-selected="false">比一比</button>
+    <button class="tab" role="tab" data-view="risk" aria-selected="false">查风险</button>
+    <button class="tab" role="tab" data-view="report" aria-selected="false">报告</button>
+  </nav>
+
+  <!-- ========== 算一算 ========== -->
+  <section class="view active" id="view-calc">
+    <div class="card">
+      <h2>算一算</h2>
+      <p class="hint">填写 offer 上的月薪，其余可以慢慢改。</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="city">城市</label>
+          <select id="city"></select>
+        </div>
+        <div class="field">
+          <label for="gross">月薪（元）</label>
+          <input id="gross" type="number" inputmode="decimal" min="0" step="100" value="10000">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label class="switch">
+          <input id="autoBase" type="checkbox" checked>
+          社保基数按实际工资计算
+        </label>
+        <input id="socialBase" type="number" inputmode="decimal" min="0" step="100" placeholder="填写公司申报的社保基数" disabled>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label for="hfRate">公积金比例</label>
+          <select id="hfRate">
+            <option value="0.05">5%</option>
+            <option value="0.06">6%</option>
+            <option value="0.07">7%</option>
+            <option value="0.08">8%</option>
+            <option value="0.10">10%</option>
+            <option value="0.12">12%</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="special">每月专项附加扣除（元）</label>
+          <input id="special" type="number" inputmode="decimal" min="0" step="100" value="0">
+        </div>
+      </div>
+
+      <div class="chips" style="margin-top:10px" id="specialChips">
+        <button class="chip" data-v="0" aria-pressed="true">无</button>
+        <button class="chip" data-v="1000" aria-pressed="false">1000</button>
+        <button class="chip" data-v="1500" aria-pressed="false">1500</button>
+        <button class="chip" data-v="2000" aria-pressed="false">2000</button>
+        <button class="chip" data-v="3000" aria-pressed="false">3000</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="label">首月实发</div>
+      <div class="amount"><small>¥</small><span id="netFirst" class="count-up">0</span></div>
+      <div class="meta">
+        <div><span>全年平均每月</span><b id="netAvg">—</b></div>
+        <div><span>全年个税</span><b id="taxYear">—</b></div>
+        <div><span>单位年成本</span><b id="costYear">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>钱去哪了</h2>
+      <p class="hint">应发 <b id="grossEcho" class="num">—</b> 元，扣掉这些才是你的。</p>
+
+      <div class="struct">
+        <div class="struct-bar">
+          <i class="s1" id="barNet" style="width:0"></i>
+          <i class="s2" id="barPersonal" style="width:0"></i>
+          <i class="s3" id="barTax" style="width:0"></i>
+        </div>
+        <div class="struct-legend">
+          <span class="l1">实发 <b id="pctNet">—</b></span>
+          <span class="l2">社保公积金 <b id="pctPersonal">—</b></span>
+          <span class="l3">个税 <b id="pctTax">—</b></span>
+        </div>
+      </div>
+
+      <div class="metrics" style="margin-top:16px">
+        <div class="metric"><div class="k">实际税负率</div><div class="v" id="mBurden">—</div></div>
+        <div class="metric"><div class="k">个人账户年累计</div><div class="v" id="mAccount">—</div></div>
+        <div class="metric"><div class="k">全年应发</div><div class="v" id="mGross">—</div></div>
+      </div>
+
+      <table style="margin-top:16px">
+        <thead>
+          <tr><th>项目</th><th>个人</th><th>单位</th></tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+        <tfoot>
+          <tr><td>合计</td><td id="personalTotal">—</td><td id="employerTotal">—</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>个税为什么每月变多</h2>
+      <p class="hint">累计预扣法：全年税额固定，但前几个月扣得少、后几个月扣得多。</p>
+      <div id="chartBox"></div>
+      <table style="margin-top:8px">
+        <thead>
+          <tr><th>月份</th><th>个税</th><th>实发</th></tr>
+        </thead>
+        <tbody id="monthBody"></tbody>
+      </table>
+      <p class="hint" style="margin-top:10px">首月与末月差异属正常现象，不是公司算错。</p>
+    </div>
+
+    <div class="card">
+      <h2>风险概览</h2>
+      <p class="hint" id="calcRiskHint">—</p>
+      <button class="btn ghost" type="button" id="goRisk">查看全部风险</button>
+    </div>
+
+    <div class="card">
+      <h2>看看别人的 offer</h2>
+      <p class="hint">班级 / 学院试用专属。下方均为脱敏真实 offer，点击即可载入相同条件测算。</p>
+      <div class="case-list" id="caseList"></div>
+    </div>
+  </section>
+
+  <!-- ========== 比一比 ========== -->
+  <section class="view" id="view-compare">
+    <div class="card">
+      <h2>试用期 vs 转正</h2>
+      <p class="hint">城市跟随「算一算」。试用期工资不得低于约定工资的 80%，也不得低于当地最低工资。</p>
+      <div class="row">
+        <div class="field">
+          <label for="pWage">转正月薪（元）</label>
+          <input id="pWage" type="number" inputmode="decimal" min="0" step="100" value="9000">
+        </div>
+        <div class="field">
+          <label for="pMonths">试用期（月）</label>
+          <select id="pMonths">
+            <option value="1">1 个月</option>
+            <option value="2">2 个月</option>
+            <option value="3" selected>3 个月</option>
+            <option value="6">6 个月</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label for="pRate">试用期工资比例</label>
+          <select id="pRate">
+            <option value="0.7">70%</option>
+            <option value="0.8" selected>80%</option>
+            <option value="0.9">90%</option>
+            <option value="1">100%</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pContract">合同期限</label>
+          <select id="pContract">
+            <option value="1">1 年</option>
+            <option value="2">2 年</option>
+            <option value="3" selected>3 年</option>
+            <option value="5">5 年及以上</option>
+          </select>
+        </div>
+      </div>
+      <div id="probationResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>年终奖：单独计税还是并入</h2>
+      <p class="hint">单独计税政策执行至 2027-12-31，两种算法税额可能差出几千。</p>
+      <div class="row">
+        <div class="field">
+          <label for="bWage">月薪（元）</label>
+          <input id="bWage" type="number" inputmode="decimal" min="0" step="100" value="10000">
+        </div>
+        <div class="field">
+          <label for="bBonus">年终奖（元）</label>
+          <input id="bBonus" type="number" inputmode="decimal" min="0" step="100" value="36000">
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label for="bSpecial">每月专项附加扣除（元）</label>
+          <input id="bSpecial" type="number" inputmode="decimal" min="0" step="100" value="0">
+        </div>
+      </div>
+      <div id="bonusResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>加班费</h2>
+      <p class="hint">小时工资 = 月薪 ÷ 21.75 ÷ 8。工作日 1.5 倍、休息日 2 倍、法定节假日 3 倍。</p>
+      <div class="row">
+        <div class="field">
+          <label for="oWage">月薪（元）</label>
+          <input id="oWage" type="number" inputmode="decimal" min="0" step="100" value="10000">
+        </div>
+        <div class="field">
+          <label for="oWeekday">工作日加班（小时/月）</label>
+          <input id="oWeekday" type="number" inputmode="decimal" min="0" step="1" value="10">
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label for="oRest">休息日加班（小时/月）</label>
+          <input id="oRest" type="number" inputmode="decimal" min="0" step="1" value="8">
+        </div>
+        <div class="field">
+          <label for="oHoliday">法定节假日加班（小时/月）</label>
+          <input id="oHoliday" type="number" inputmode="decimal" min="0" step="1" value="0">
+        </div>
+      </div>
+      <div id="overtimeResult"></div>
+    </div>
+  </section>
+
+  <!-- ========== 查风险 ========== -->
+  <section class="view" id="view-risk">
+    <div class="card">
+      <h2>全部风险</h2>
+      <p class="hint" id="riskSummary">—</p>
+      <div id="riskListAll"></div>
+    </div>
+
+    <div class="card">
+      <h2>离职补偿</h2>
+      <p class="hint">每满一年一个月工资；六个月以上不满一年按一年，不满六个月按半个月。</p>
+      <div class="row">
+        <div class="field">
+          <label for="sWage">离职前 12 个月平均月薪（元）</label>
+          <input id="sWage" type="number" inputmode="decimal" min="0" step="100" value="10000">
+        </div>
+        <div class="field">
+          <label for="sYears">工作年限（年）</label>
+          <input id="sYears" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="sType">解除方式</label>
+        <select id="sType">
+          <option value="N">协商解除 / 经济补偿 N</option>
+          <option value="N+1">无过失性辞退 N+1</option>
+          <option value="2N">违法解除赔偿金 2N</option>
+        </select>
+      </div>
+      <div id="severanceResult"></div>
+    </div>
+  </section>
+
+  <!-- ========== 报告 ========== -->
+  <section class="view" id="view-report">
+    <div class="report-toolbar no-print">
+      <button class="btn" type="button" id="printBtn">打印 / 另存为 PDF</button>
+      <button class="btn" type="button" id="feishuBtn">导出为飞书文档</button>
+      <button class="btn ghost" type="button" id="backCalc">回去改参数</button>
+    </div>
+    <div id="reportBody"></div>
+  </section>
+
+  <footer class="no-print">
+    计算结果基于公开口径整理的参考参数，仅供个人测算，不构成法律或税务意见。<br>
+    所有计算在本地完成，不收集任何个人信息。
+  </footer>
+
+</div>
+
+<script src="engine.js?v=243"></script>
+<script src="rules.js?v=243"></script>
+<script src="cases.js?v=243"></script>
+<script src="app.js?v=243"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+
+    var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+    var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? SUN : MOON;
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#070A0F' : '#0F766E');
+    }
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('xsT-theme', next); } catch (e) {}
+      sync();
+    });
+
+    sync();
+  })();
+</script>
+</body>
+</html>

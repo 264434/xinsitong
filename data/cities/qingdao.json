@@ -1,0 +1,130 @@
+{
+  "cityKey": "qingdao",
+  "name": "青岛",
+  "province": "山东",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-21",
+      "bases": {
+        "pension": {
+          "min": 4573,
+          "max": 22863
+        },
+        "medical": {
+          "min": 4573,
+          "max": 22863
+        },
+        "unemployment": {
+          "min": 4573,
+          "max": 22863
+        },
+        "injury": {
+          "min": 4573,
+          "max": null
+        },
+        "maternity": {
+          "min": 4573,
+          "max": 22863
+        },
+        "housingFund": {
+          "min": 2400,
+          "max": 34342.75
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2290,
+      "avgWage": 6593,
+      "sources": [
+        {
+          "publisher": "山东省人力资源和社会保障厅、省医保局、国家税务总局山东省税务局、国家税务总局青岛市税务局",
+          "url": "https://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "鲁人社字〔2026〕75 号，4573-22863，自 2026-01-01"
+        },
+        {
+          "publisher": "青岛市住房公积金管理中心",
+          "url": "http://www.qingdao.gov.cn/zwgk/xxgk/gjjgl/gkml/gwfg/202607/t20260706_10652620.shtml",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": ""
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 3956,
+            "max": 19780
+          },
+          "medical": {
+            "min": 3956,
+            "max": 19780
+          },
+          "unemployment": {
+            "min": 3956,
+            "max": 19780
+          },
+          "injury": {
+            "min": 3956,
+            "max": 19780
+          },
+          "maternity": {
+            "min": 3956,
+            "max": 19780
+          },
+          "housingFund": {
+            "min": 2290,
+            "max": 19780
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 4573,
+          "max": 22863,
+          "effectiveFrom": "2026-01-01",
+          "publishedAt": "2026-08-21",
+          "url": "https://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml",
+          "publisher": "山东省人力资源和社会保障厅、省医保局、国家税务总局山东省税务局、国家税务总局青岛市税务局",
+          "checkedAt": "2026-12-13",
+          "note": "鲁人社字〔2026〕75 号，4573-22863，自 2026-01-01"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "fieldNotes": {}
+    }
+  ]
+}

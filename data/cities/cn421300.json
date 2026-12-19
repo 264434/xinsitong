@@ -1,0 +1,102 @@
+{
+  "cityKey": "cn421300",
+  "name": "随州市",
+  "province": "湖北省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-10-08",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4552,
+          "max": 22761
+        },
+        "unemployment": {
+          "min": 4552,
+          "max": 22761
+        },
+        "injury": {
+          "min": 4552,
+          "max": null
+        },
+        "maternity": {
+          "min": 4552,
+          "max": 22761
+        },
+        "medical": {
+          "min": 4552,
+          "max": 22761
+        },
+        "housingFund": {
+          "min": 2400,
+          "max": 22761
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.1
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.08,
+      "minWage": 2200,
+      "avgWage": 7333,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "湖北省人力资源和社会保障厅",
+          "url": "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "随州市医保局",
+          "url": "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "随州市公积金中心",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "武汉",
+      "fieldNotes": {
+        "housingFundMin": "通告未给下限，取本省已收录城市最低档 2400 元（派生）",
+        "housingFundMax": "通告未给上限，暂取医保上限 22761 元（派生，公积金上限通常与社保接近）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

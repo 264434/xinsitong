@@ -1,0 +1,103 @@
+{
+  "cityKey": "cn530600",
+  "name": "昭通市",
+  "province": "云南省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-09-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4403,
+          "max": 22017
+        },
+        "unemployment": {
+          "min": 4403,
+          "max": 22017
+        },
+        "injury": {
+          "min": 4403,
+          "max": null
+        },
+        "maternity": {
+          "min": 4403,
+          "max": 22017
+        },
+        "medical": {
+          "min": 4403,
+          "max": 22017
+        },
+        "housingFund": {
+          "min": 1981,
+          "max": 22017
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1981,
+      "avgWage": 7339,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "云南省人力资源和社会保障厅等四部门（云人社发〔2026〕8号）",
+          "url": "https://zwfw.hrss.yn.gov.cn/jyj/NewsView.aspx?ClassID=1080&NewsID=65775",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "昭通市医保局",
+          "url": "https://ylbz.yn.gov.cn/xwdt/szyw/202608/t20260829_4144619.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "昭通市公积金中心",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "housingFundMin": "通告未给下限，取 1981 元（派生）",
+        "housingFundMax": "通告未给上限，暂取医保上限 22017 元（派生，公积金上限通常与社保接近）",
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

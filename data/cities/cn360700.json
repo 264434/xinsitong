@@ -1,0 +1,102 @@
+{
+  "cityKey": "cn360700",
+  "name": "赣州市",
+  "province": "江西省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": true,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 3990,
+          "max": 19947
+        },
+        "unemployment": {
+          "min": 3990,
+          "max": 19947
+        },
+        "injury": {
+          "min": 3990,
+          "max": null
+        },
+        "maternity": {
+          "min": 3990,
+          "max": 19947
+        },
+        "medical": {
+          "min": 3990,
+          "max": 19947
+        },
+        "housingFund": {
+          "min": 1950,
+          "max": 24304
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1950,
+      "avgWage": 6649,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "江西省人社厅、财政厅、税务局",
+          "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "赣州市医保局",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "赣州市公积金中心",
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/c100442fq/202607/114bd80e0daf4adbb2f07780c32a416b.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "medical": "医保通告未取到或数值异常，暂按省级社保基数（派生）",
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

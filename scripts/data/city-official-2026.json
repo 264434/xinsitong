@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-12-13",
+  "note": "逐城检索到的 2026 年度官方社保基数通告。matches=true 表示与 data/cities 当前数值一致；false 表示官方已调整、本地仍是旧口径（officialUpdate 里是官方值）。",
+  "cities": [
+    {
+      "cityKey": "beijing", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-08-21",
+      "url": "https://rsj.beijing.gov.cn/xxgk/tzgg/202608/t20260821_4831468.html",
+      "publisher": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+      "note": "五险统一 7270-36348，自 2026 年 7 月起执行"
+    },
+    {
+      "cityKey": "shanghai", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-08-18",
+      "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+      "publisher": "上海市人力资源和社会保障局",
+      "note": "2026 年 7 月 1 日起 7546-37731，2025 年度全口径月均工资 12577 元"
+    },
+    {
+      "cityKey": "shenzhen", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-10-08",
+      "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+      "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "note": "企业职工养老 2026-07-01 起 5521-27603；医保基数 6727/33633 自 2026-01-01 起（见深圳市府互动答复），此处取养老执行日"
+    },
+    {
+      "cityKey": "guangzhou", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-10-08",
+      "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+      "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "note": "养老按省统一 5521-27603 自 2026-07-01；医保 6234-31170 自 2026-01-01；公积金下限 2680 自 2026-09-01"
+    },
+    {
+      "cityKey": "foshan", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-10-08",
+      "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+      "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "note": "执行省统一 5521-27603 自 2026-07-01；医保、公积金按佛山本地年度另定"
+    },
+    {
+      "cityKey": "dongguan", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": null,
+      "url": "https://dghrss.dg.gov.cn/attachment/0/443/443533/4596758.pdf",
+      "publisher": "东莞市人力资源和社会保障局（转发省三部门通知）",
+      "note": "转发件明确 2026-07-01 起 5521-27603；医保、公积金按东莞本地口径另定"
+    },
+    {
+      "cityKey": "zhuhai", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": null,
+      "url": "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3947509.html",
+      "publisher": "珠海市人力资源和社会保障局（转载粤人社发〔2026〕24 号）",
+      "note": "执行省统一 5521-27603 自 2026-07-01"
+    },
+    {
+      "cityKey": "zhongshan", "matches": true, "effectiveFrom": "2026-07-01", "publishedAt": "2026-10-08",
+      "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/mpost_4956863.html",
+      "publisher": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "note": "无中山市单独通告，按省统一 5521-27603 自 2026-07-01"
+    },
+
+    {
+      "cityKey": "tianjin", "matches": false, "official": { "min": 5180, "max": 25902 }, "effectiveFrom": "2026-09-01", "publishedAt": "2026-08-21",
+      "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202608/t20260821_7356685.html",
+      "publisher": "天津市人力资源和社会保障局、市医保局、市税务局",
+      "note": "官方 2026 为 5180-25902，自 2026-09-01；本地仍是旧口径"
+    },
+    {
+      "cityKey": "chongqing", "matches": false, "official": { "min": 4553, "max": 22765 }, "effectiveFrom": "2026-10-01", "publishedAt": "2026-09-14",
+      "url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202609/t20260917_16091209.html",
+      "publisher": "重庆市人力资源和社会保障局、市财政局、市医保局、国家税务总局重庆市税务局",
+      "note": "官方 2026 为 4553-22765，税务口径 2026-10 起核定并补收 1-9 月差额"
+    },
+    {
+      "cityKey": "dalian", "matches": false, "official": { "min": 4533, "max": 22665 }, "effectiveFrom": "2026-09-01", "publishedAt": "2026-08-31",
+      "url": "https://dalian.chinatax.gov.cn/art/2026/8/31/art_1715_708776.html",
+      "publisher": "国家税务总局大连市税务局、大连市社会保险事业服务中心",
+      "note": "依据辽人社〔2026〕19 号，官方 4533-22665，自 2026-09-01"
+    },
+    {
+      "cityKey": "hangzhou", "matches": false, "official": { "min": 5122, "max": 25611 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "publisher": "浙江省人力资源和社会保障厅、省财政厅、省统计局、省医保局、国家税务总局浙江省税务局",
+      "note": "浙江全省统一 5122-25611，自 2026-01-01"
+    },
+    {
+      "cityKey": "ningbo", "matches": false, "official": { "min": 5122, "max": 25611 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "publisher": "浙江省人力资源和社会保障厅、省财政厅、省统计局、省医保局、国家税务总局浙江省税务局",
+      "note": "执行省统一 5122-25611，自 2026-01-01"
+    },
+    {
+      "cityKey": "wenzhou", "matches": false, "official": { "min": 5122, "max": 25611 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "publisher": "浙江省人力资源和社会保障厅、省财政厅、省统计局、省医保局、国家税务总局浙江省税务局",
+      "note": "执行省统一 5122-25611，自 2026-01-01"
+    },
+    {
+      "cityKey": "nanjing", "matches": false, "official": { "min": 5025, "max": 25127 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_77277_11838872.html",
+      "publisher": "江苏省人力资源和社会保障厅、省财政厅、省医保局、国家税务总局江苏省税务局",
+      "note": "苏人社发〔2026〕30 号，全省 5025-25127，执行期 2026-01-01 至 12-31"
+    },
+    {
+      "cityKey": "suzhou", "matches": false, "official": { "min": 5025, "max": 25127 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202610/66f00381bed6498b9fbb9493287bd6fb.shtml",
+      "publisher": "苏州市人民政府（转发省四部门通知）",
+      "note": "执行省统一 5025-25127，执行期 2026-01-01 至 12-31"
+    },
+    {
+      "cityKey": "wuxi", "matches": false, "official": { "min": 5025, "max": 25127 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-09-29",
+      "url": "https://www.wxlx.gov.cn/doc/2026/09/29/4854395.shtml",
+      "publisher": "无锡市梁溪区人力资源和社会保障局（转发省四部门通知）",
+      "note": "执行省统一 5025-25127，执行期 2026-01-01 至 12-31"
+    },
+    {
+      "cityKey": "changzhou", "matches": false, "official": { "min": 5025, "max": 25127 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_77277_11838872.html",
+      "publisher": "江苏省人力资源和社会保障厅、省财政厅、省医保局、国家税务总局江苏省税务局",
+      "note": "无市级单独通告，执行省统一 5025-25127"
+    },
+    {
+      "cityKey": "hefei", "matches": false, "official": { "min": 4354, "max": 21772 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-09-04",
+      "url": "https://hrss.ah.gov.cn/public/6595721/80811450.html",
+      "publisher": "安徽省人力资源和社会保障厅、省财政厅、省税务局、省统计局、省医保局",
+      "note": "皖人社秘〔2026〕113 号，全省 4354-21772，执行期 2026-01-01 至 12-31"
+    },
+    {
+      "cityKey": "qingdao", "matches": false, "official": { "min": 4573, "max": 22863 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-08-21",
+      "url": "https://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml",
+      "publisher": "山东省人力资源和社会保障厅、省医保局、国家税务总局山东省税务局、国家税务总局青岛市税务局",
+      "note": "鲁人社字〔2026〕75 号，4573-22863，自 2026-01-01"
+    },
+    {
+      "cityKey": "wuhan", "matches": false, "official": { "min": 4552, "max": 22761 }, "effectiveFrom": "2026-07-01", "publishedAt": "2026-08-12",
+      "url": "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml",
+      "publisher": "湖北省人力资源和社会保障厅、省医保局、国家税务总局湖北省税务局",
+      "note": "全省 4552-22761，养老/失业/工伤自 2026-07-01；医保新标准由市医保局另行公告"
+    },
+    {
+      "cityKey": "chengdu", "matches": false, "official": { "min": 4699, "max": 23493 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-09-07",
+      "url": "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml",
+      "publisher": "四川省人力资源和社会保障厅、省财政厅、省医保局、国家税务总局四川省税务局",
+      "note": "川人社办发〔2026〕50 号，4699-23493，追溯自 2026-01-01"
+    },
+    {
+      "cityKey": "xian", "matches": false, "official": { "min": 4737, "max": 23685 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-08-31",
+      "url": "https://rst.shaanxi.gov.cn/sy/tzgg/202608/t20260831_3672572.html",
+      "publisher": "陕西省人力资源和社会保障厅、省财政厅、省统计局、国家税务总局陕西省税务局",
+      "note": "4737-23685（全口径月均 7895），按 2026 自然年追溯"
+    },
+    {
+      "cityKey": "changsha", "matches": false, "official": { "min": 4106, "max": 20529 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-08-22",
+      "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202608/t20260822_34049202.html",
+      "publisher": "湖南省人力资源和社会保障厅、国家税务总局湖南省税务局",
+      "note": "4106-20529，执行期 2026-01-01 至 12-31"
+    },
+    {
+      "cityKey": "zhengzhou", "matches": false, "official": { "min": 3912, "max": 19560 }, "effectiveFrom": "2026-07-01", "publishedAt": "2026-10-10",
+      "url": "https://shbx.hrss.henan.gov.cn/hnsi/zhengce/fagui/webinfo/1794202557855397.htm",
+      "publisher": "河南省人力资源和社会保障厅、省医保局、省财政厅、国家税务总局河南省税务局",
+      "note": "豫人社办〔2026〕62 号，3912-19560，自 2026-07-01"
+    },
+    {
+      "cityKey": "fuzhou", "matches": false, "official": { "min": 4579, "max": 22893 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-08",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sbhm/zxsl/zcfg/202610/t20261008_7221778.htm",
+      "publisher": "福建省人力资源和社会保障厅、省财政厅、国家税务总局福建省税务局",
+      "note": "闽人社文〔2026〕13 号，4579-22893，自 2026-01-01"
+    },
+    {
+      "cityKey": "xiamen", "matches": false, "official": { "min": 4579, "max": 22893 }, "effectiveFrom": "2026-01-01", "publishedAt": "2026-10-09",
+      "url": "https://hrss.xm.gov.cn/xxgk/sjwj/202610/t20261009_3020482.htm",
+      "publisher": "福建省人力资源和社会保障厅、省财政厅、国家税务总局福建省税务局",
+      "note": "执行省定 4579-22893 自 2026-01-01；厦门另有分险种缴费标准表"
+    }
+  ]
+}

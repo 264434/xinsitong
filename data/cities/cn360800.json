@@ -1,0 +1,102 @@
+{
+  "cityKey": "cn360800",
+  "name": "吉安市",
+  "province": "江西省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-08-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 3990,
+          "max": 19947
+        },
+        "unemployment": {
+          "min": 3990,
+          "max": 19947
+        },
+        "injury": {
+          "min": 3990,
+          "max": null
+        },
+        "maternity": {
+          "min": 3775,
+          "max": 18876
+        },
+        "medical": {
+          "min": 3775,
+          "max": 18876
+        },
+        "housingFund": {
+          "min": 1796,
+          "max": 24003
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1796,
+      "avgWage": 6649,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "江西省人社厅、财政厅、税务局",
+          "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "吉安市医保局",
+          "url": "http://ybj.jian.gov.cn/xxgk-show-789.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "吉安市公积金中心",
+          "url": "https://www.jian.gov.cn/news-show-108201.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "housingFundMin": "通告未给下限，取 1796 元（派生）",
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

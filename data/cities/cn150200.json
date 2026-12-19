@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn150200",
+  "name": "包头市",
+  "province": "内蒙古自治区",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 5058,
+          "max": 25290
+        },
+        "unemployment": {
+          "min": 5058,
+          "max": 25290
+        },
+        "injury": {
+          "min": 5058,
+          "max": null
+        },
+        "maternity": {
+          "min": 6744,
+          "max": 25290
+        },
+        "medical": {
+          "min": 6744,
+          "max": 25290
+        },
+        "housingFund": {
+          "min": 2380,
+          "max": 29284
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2380,
+      "avgWage": 8430,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "内蒙古自治区人社厅、财政厅、税务局（内人社办发〔2026〕85号）",
+          "url": "https://rsj.xlgl.gov.cn/rsj/xwdt9/ttxw/2026090308400372441/index.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "包头市医保局",
+          "url": "https://ybj.baotou.gov.cn/zfxxgk/fdzdgknr/zcjd/202609/t20260915_970606.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "包头市公积金中心",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 授权 · 薪事通</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1200px 600px at 20% -10%, #1b3a5c 0%, #0d1a26 45%, #080e14 100%);
+    color: #e8f0f7; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    padding: 28px 16px;
+  }
+  .card {
+    width: 100%; max-width: 620px; background: rgba(18, 30, 42, .92);
+    border: 1px solid rgba(120, 180, 255, .18); border-radius: 18px;
+    padding: 28px 30px 24px; box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: .5px; }
+  .sub { margin: 0 0 20px; font-size: 13px; color: #8fa6bb; line-height: 1.6; }
+  .state { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 18px; padding: 10px 12px;
+    border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255,255,255,.06); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7f92; flex: none; }
+  .dot.ok { background: #35d07f; box-shadow: 0 0 10px #35d07f; }
+  .dot.warn { background: #f0b429; }
+  .step { margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.07); }
+  .step h2 { margin: 0 0 8px; font-size: 14px; color: #bcd4ea; font-weight: 600; }
+  .step p { margin: 0 0 10px; font-size: 12.5px; color: #90a7bc; line-height: 1.65; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 0;
+    padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; font-family: inherit;
+    background: linear-gradient(135deg, #2f7cf6, #1a5fd0); color: #fff; text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(47, 124, 246, .35); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+  input[type="text"] {
+    width: 100%; padding: 11px 13px; border-radius: 10px; font-size: 13px; font-family: ui-monospace, Consolas, monospace;
+    background: rgba(0, 0, 0, .32); color: #d8e6f3; border: 1px solid rgba(120, 180, 255, .22); outline: none;
+  }
+  input[type="text"]:focus { border-color: #2f7cf6; box-shadow: 0 0 0 3px rgba(47, 124, 246, .16); }
+  .row { display: flex; gap: 10px; margin-top: 10px; }
+  .msg { margin-top: 12px; font-size: 13px; line-height: 1.6; min-height: 18px; }
+  .msg.ok { color: #35d07f; }
+  .msg.err { color: #ff7b72; }
+  .note { margin-top: 18px; font-size: 11.5px; color: #6f8598; line-height: 1.7; border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>GitHub 授权</h1>
+  <p class="sub">用于把「薪事通」发布到 GitHub Pages，拿到一个证书稳定、评审可打开的公网链接。</p>
+
+  <div class="state" id="state">
+    <span class="dot" id="dot"></span>
+    <span id="stateText">正在检查授权状态…</span>
+  </div>
+
+  <div class="step">
+    <h2>第 1 步 · 生成 Token</h2>
+    <p>点下面按钮打开 GitHub 页面，权限已预选好 <code>repo</code>（创建仓库并推送代码）。<br>拉到页面最底部，点绿色的 <b>Generate token</b>，复制以 <code>ghp_</code> 开头的那串字符。</p>
+    <a class="btn" id="openBtn" href="https://github.com/settings/tokens/new?scopes=repo&description=xinsitong-github-pages" target="_blank" rel="noopener">打开 GitHub 生成 Token ↗</a>
+  </div>
+
+  <div class="step">
+    <h2>第 2 步 · 粘贴并保存</h2>
+    <p>把刚才复制的 token 粘贴到这里，点「验证并保存」。验证通过后告诉我一声，我立刻建仓库、推代码、开 Pages。</p>
+    <input type="text" id="tokenInput" placeholder="ghp_..." autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button class="btn" id="saveBtn">验证并保存</button>
+      <button class="btn" id="checkBtn" style="background:rgba(255,255,255,.08);color:#bcd4ea;">重新检查状态</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <p class="note">Token 只保存在你本机的 <code>data/secret/github-token.txt</code>，已加入 .gitignore 不会进版本库，也不会回传到任何远端。用完可以随时在 GitHub 设置里撤销。</p>
+</div>
+
+<script>
+(function () {
+  var dot = document.getElementById('dot');
+  var stateText = document.getElementById('stateText');
+  var msg = document.getElementById('msg');
+  var input = document.getElementById('tokenInput');
+  var saveBtn = document.getElementById('saveBtn');
+  var checkBtn = document.getElementById('checkBtn');
+
+  function setState(cls, text) {
+    dot.className = 'dot' + (cls ? ' ' + cls : '');
+    stateText.textContent = text;
+  }
+  function setMsg(cls, text) {
+    msg.className = 'msg' + (cls ? ' ' + cls : '');
+    msg.textContent = text;
+  }
+
+  function check() {
+    setState('', '正在检查授权状态…');
+    fetch('/api/github/status').then(function (r) { return r.json(); }).then(function (d) {
+      if (d.authorized) {
+        setState('ok', '已授权：' + d.login + (d.scopes ? '（权限：' + d.scopes + '）' : ''));
+      } else {
+        setState('warn', d.reason ? ('未授权 — ' + d.reason) : '未授权，请按下面两步完成');
+      }
+    }).catch(function (e) {
+      setState('warn', '检查失败：' + e.message);
+    });
+  }
+
+  saveBtn.addEventListener('click', function () {
+    var token = input.value.trim();
+    if (!token) { setMsg('err', '请先粘贴 token'); return; }
+    saveBtn.disabled = true;
+    setMsg('', '正在向 GitHub 校验…');
+    fetch('/api/github/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      saveBtn.disabled = false;
+      if (d.ok) {
+        setMsg('ok', '✓ 授权成功，账号：' + d.login + '。现在回到对话告诉我「已授权」即可。');
+        input.value = '';
+        check();
+      } else {
+        setMsg('err', d.error || '保存失败');
+      }
+    }).catch(function (e) {
+      saveBtn.disabled = false;
+      setMsg('err', '请求失败：' + e.message);
+    });
+  });
+
+  checkBtn.addEventListener('click', check);
+  check();
+})();
+</script>
+</body>
+</html>

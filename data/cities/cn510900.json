@@ -1,0 +1,99 @@
+{
+  "cityKey": "cn510900",
+  "name": "遂宁市",
+  "province": "四川省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-09",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4699,
+          "max": 23493
+        },
+        "unemployment": {
+          "min": 4699,
+          "max": 23493
+        },
+        "injury": {
+          "min": 4699,
+          "max": null
+        },
+        "maternity": {
+          "min": 5735,
+          "max": 22938
+        },
+        "medical": {
+          "min": 5735,
+          "max": 22938
+        },
+        "housingFund": {
+          "min": 2200,
+          "max": 23714
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.075
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.1,
+      "minWage": 1890,
+      "avgWage": 6868,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "四川省人力资源和社会保障厅",
+          "url": "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "遂宁市医保局",
+          "url": "https://sylbzj.suining.gov.cn/zwgk/show/dff8be26a5e2b12de2e609646cfe9709.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "遂宁市公积金中心",
+          "url": "https://sgjj.suining.gov.cn/xinwen/show/70224b5c59e4ef96d59a19cce7c9e680.html",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "成都",
+      "fieldNotes": {},
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

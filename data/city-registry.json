@@ -1,0 +1,2369 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13",
+  "source": "https://raw.githubusercontent.com/modood/Administrative-divisions-of-China/master/dist/cities.json",
+  "total": 337,
+  "covered": 337,
+  "coverage": 1,
+  "cities": [
+    {
+      "adcode": "340800",
+      "name": "安庆市",
+      "province": "安徽省",
+      "cityKey": "cn340800",
+      "status": "official"
+    },
+    {
+      "adcode": "340300",
+      "name": "蚌埠市",
+      "province": "安徽省",
+      "cityKey": "cn340300",
+      "status": "official"
+    },
+    {
+      "adcode": "341600",
+      "name": "亳州市",
+      "province": "安徽省",
+      "cityKey": "cn341600",
+      "status": "official"
+    },
+    {
+      "adcode": "341700",
+      "name": "池州市",
+      "province": "安徽省",
+      "cityKey": "cn341700",
+      "status": "official"
+    },
+    {
+      "adcode": "341100",
+      "name": "滁州市",
+      "province": "安徽省",
+      "cityKey": "cn341100",
+      "status": "official"
+    },
+    {
+      "adcode": "341200",
+      "name": "阜阳市",
+      "province": "安徽省",
+      "cityKey": "cn341200",
+      "status": "official"
+    },
+    {
+      "adcode": "340100",
+      "name": "合肥市",
+      "province": "安徽省",
+      "cityKey": "hefei",
+      "status": "official"
+    },
+    {
+      "adcode": "340600",
+      "name": "淮北市",
+      "province": "安徽省",
+      "cityKey": "cn340600",
+      "status": "official"
+    },
+    {
+      "adcode": "340400",
+      "name": "淮南市",
+      "province": "安徽省",
+      "cityKey": "cn340400",
+      "status": "official"
+    },
+    {
+      "adcode": "341000",
+      "name": "黄山市",
+      "province": "安徽省",
+      "cityKey": "cn341000",
+      "status": "official"
+    },
+    {
+      "adcode": "341500",
+      "name": "六安市",
+      "province": "安徽省",
+      "cityKey": "cn341500",
+      "status": "official"
+    },
+    {
+      "adcode": "340500",
+      "name": "马鞍山市",
+      "province": "安徽省",
+      "cityKey": "cn340500",
+      "status": "official"
+    },
+    {
+      "adcode": "341300",
+      "name": "宿州市",
+      "province": "安徽省",
+      "cityKey": "cn341300",
+      "status": "official"
+    },
+    {
+      "adcode": "340700",
+      "name": "铜陵市",
+      "province": "安徽省",
+      "cityKey": "cn340700",
+      "status": "official"
+    },
+    {
+      "adcode": "340200",
+      "name": "芜湖市",
+      "province": "安徽省",
+      "cityKey": "cn340200",
+      "status": "official"
+    },
+    {
+      "adcode": "341800",
+      "name": "宣城市",
+      "province": "安徽省",
+      "cityKey": "cn341800",
+      "status": "official"
+    },
+    {
+      "adcode": "110000",
+      "name": "北京",
+      "province": "北京市",
+      "cityKey": "beijing",
+      "status": "official"
+    },
+    {
+      "adcode": "500000",
+      "name": "重庆",
+      "province": "重庆市",
+      "cityKey": "chongqing",
+      "status": "official"
+    },
+    {
+      "adcode": "350100",
+      "name": "福州市",
+      "province": "福建省",
+      "cityKey": "fuzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "350800",
+      "name": "龙岩市",
+      "province": "福建省",
+      "cityKey": "cn350800",
+      "status": "official"
+    },
+    {
+      "adcode": "350700",
+      "name": "南平市",
+      "province": "福建省",
+      "cityKey": "cn350700",
+      "status": "official"
+    },
+    {
+      "adcode": "350900",
+      "name": "宁德市",
+      "province": "福建省",
+      "cityKey": "cn350900",
+      "status": "official"
+    },
+    {
+      "adcode": "350300",
+      "name": "莆田市",
+      "province": "福建省",
+      "cityKey": "cn350300",
+      "status": "official"
+    },
+    {
+      "adcode": "350500",
+      "name": "泉州市",
+      "province": "福建省",
+      "cityKey": "cn350500",
+      "status": "official"
+    },
+    {
+      "adcode": "350400",
+      "name": "三明市",
+      "province": "福建省",
+      "cityKey": "cn350400",
+      "status": "official"
+    },
+    {
+      "adcode": "350200",
+      "name": "厦门市",
+      "province": "福建省",
+      "cityKey": "xiamen",
+      "status": "official"
+    },
+    {
+      "adcode": "350600",
+      "name": "漳州市",
+      "province": "福建省",
+      "cityKey": "cn350600",
+      "status": "official"
+    },
+    {
+      "adcode": "620400",
+      "name": "白银市",
+      "province": "甘肃省",
+      "cityKey": "cn620400",
+      "status": "official"
+    },
+    {
+      "adcode": "621100",
+      "name": "定西市",
+      "province": "甘肃省",
+      "cityKey": "cn621100",
+      "status": "official"
+    },
+    {
+      "adcode": "623000",
+      "name": "甘南藏族自治州",
+      "province": "甘肃省",
+      "cityKey": "cn623000",
+      "status": "official"
+    },
+    {
+      "adcode": "620200",
+      "name": "嘉峪关市",
+      "province": "甘肃省",
+      "cityKey": "cn620200",
+      "status": "official"
+    },
+    {
+      "adcode": "620300",
+      "name": "金昌市",
+      "province": "甘肃省",
+      "cityKey": "cn620300",
+      "status": "official"
+    },
+    {
+      "adcode": "620900",
+      "name": "酒泉市",
+      "province": "甘肃省",
+      "cityKey": "cn620900",
+      "status": "official"
+    },
+    {
+      "adcode": "620100",
+      "name": "兰州市",
+      "province": "甘肃省",
+      "cityKey": "cn620100",
+      "status": "official"
+    },
+    {
+      "adcode": "622900",
+      "name": "临夏回族自治州",
+      "province": "甘肃省",
+      "cityKey": "cn622900",
+      "status": "official"
+    },
+    {
+      "adcode": "621200",
+      "name": "陇南市",
+      "province": "甘肃省",
+      "cityKey": "cn621200",
+      "status": "official"
+    },
+    {
+      "adcode": "620800",
+      "name": "平凉市",
+      "province": "甘肃省",
+      "cityKey": "cn620800",
+      "status": "official"
+    },
+    {
+      "adcode": "621000",
+      "name": "庆阳市",
+      "province": "甘肃省",
+      "cityKey": "cn621000",
+      "status": "official"
+    },
+    {
+      "adcode": "620500",
+      "name": "天水市",
+      "province": "甘肃省",
+      "cityKey": "cn620500",
+      "status": "official"
+    },
+    {
+      "adcode": "620600",
+      "name": "武威市",
+      "province": "甘肃省",
+      "cityKey": "cn620600",
+      "status": "official"
+    },
+    {
+      "adcode": "620700",
+      "name": "张掖市",
+      "province": "甘肃省",
+      "cityKey": "cn620700",
+      "status": "official"
+    },
+    {
+      "adcode": "445100",
+      "name": "潮州市",
+      "province": "广东省",
+      "cityKey": "cn445100",
+      "status": "official"
+    },
+    {
+      "adcode": "441900",
+      "name": "东莞市",
+      "province": "广东省",
+      "cityKey": "dongguan",
+      "status": "official"
+    },
+    {
+      "adcode": "440600",
+      "name": "佛山市",
+      "province": "广东省",
+      "cityKey": "foshan",
+      "status": "official"
+    },
+    {
+      "adcode": "440100",
+      "name": "广州市",
+      "province": "广东省",
+      "cityKey": "guangzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "441600",
+      "name": "河源市",
+      "province": "广东省",
+      "cityKey": "cn441600",
+      "status": "official"
+    },
+    {
+      "adcode": "441300",
+      "name": "惠州市",
+      "province": "广东省",
+      "cityKey": "cn441300",
+      "status": "official"
+    },
+    {
+      "adcode": "440700",
+      "name": "江门市",
+      "province": "广东省",
+      "cityKey": "cn440700",
+      "status": "official"
+    },
+    {
+      "adcode": "445200",
+      "name": "揭阳市",
+      "province": "广东省",
+      "cityKey": "cn445200",
+      "status": "official"
+    },
+    {
+      "adcode": "440900",
+      "name": "茂名市",
+      "province": "广东省",
+      "cityKey": "cn440900",
+      "status": "official"
+    },
+    {
+      "adcode": "441400",
+      "name": "梅州市",
+      "province": "广东省",
+      "cityKey": "cn441400",
+      "status": "official"
+    },
+    {
+      "adcode": "441800",
+      "name": "清远市",
+      "province": "广东省",
+      "cityKey": "cn441800",
+      "status": "official"
+    },
+    {
+      "adcode": "440500",
+      "name": "汕头市",
+      "province": "广东省",
+      "cityKey": "cn440500",
+      "status": "official"
+    },
+    {
+      "adcode": "441500",
+      "name": "汕尾市",
+      "province": "广东省",
+      "cityKey": "cn441500",
+      "status": "official"
+    },
+    {
+      "adcode": "440200",
+      "name": "韶关市",
+      "province": "广东省",
+      "cityKey": "cn440200",
+      "status": "official"
+    },
+    {
+      "adcode": "440300",
+      "name": "深圳市",
+      "province": "广东省",
+      "cityKey": "shenzhen",
+      "status": "official"
+    },
+    {
+      "adcode": "441700",
+      "name": "阳江市",
+      "province": "广东省",
+      "cityKey": "cn441700",
+      "status": "official"
+    },
+    {
+      "adcode": "445300",
+      "name": "云浮市",
+      "province": "广东省",
+      "cityKey": "cn445300",
+      "status": "official"
+    },
+    {
+      "adcode": "440800",
+      "name": "湛江市",
+      "province": "广东省",
+      "cityKey": "cn440800",
+      "status": "official"
+    },
+    {
+      "adcode": "441200",
+      "name": "肇庆市",
+      "province": "广东省",
+      "cityKey": "cn441200",
+      "status": "official"
+    },
+    {
+      "adcode": "442000",
+      "name": "中山市",
+      "province": "广东省",
+      "cityKey": "zhongshan",
+      "status": "official"
+    },
+    {
+      "adcode": "440400",
+      "name": "珠海市",
+      "province": "广东省",
+      "cityKey": "zhuhai",
+      "status": "official"
+    },
+    {
+      "adcode": "451000",
+      "name": "百色市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn451000",
+      "status": "official"
+    },
+    {
+      "adcode": "450500",
+      "name": "北海市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450500",
+      "status": "official"
+    },
+    {
+      "adcode": "451400",
+      "name": "崇左市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn451400",
+      "status": "official"
+    },
+    {
+      "adcode": "450600",
+      "name": "防城港市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450600",
+      "status": "official"
+    },
+    {
+      "adcode": "450800",
+      "name": "贵港市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450800",
+      "status": "official"
+    },
+    {
+      "adcode": "450300",
+      "name": "桂林市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450300",
+      "status": "official"
+    },
+    {
+      "adcode": "451200",
+      "name": "河池市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn451200",
+      "status": "official"
+    },
+    {
+      "adcode": "451100",
+      "name": "贺州市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn451100",
+      "status": "official"
+    },
+    {
+      "adcode": "451300",
+      "name": "来宾市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn451300",
+      "status": "official"
+    },
+    {
+      "adcode": "450200",
+      "name": "柳州市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450200",
+      "status": "official"
+    },
+    {
+      "adcode": "450100",
+      "name": "南宁市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450100",
+      "status": "official"
+    },
+    {
+      "adcode": "450700",
+      "name": "钦州市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450700",
+      "status": "official"
+    },
+    {
+      "adcode": "450400",
+      "name": "梧州市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450400",
+      "status": "official"
+    },
+    {
+      "adcode": "450900",
+      "name": "玉林市",
+      "province": "广西壮族自治区",
+      "cityKey": "cn450900",
+      "status": "official"
+    },
+    {
+      "adcode": "520400",
+      "name": "安顺市",
+      "province": "贵州省",
+      "cityKey": "cn520400",
+      "status": "official"
+    },
+    {
+      "adcode": "520500",
+      "name": "毕节市",
+      "province": "贵州省",
+      "cityKey": "cn520500",
+      "status": "official"
+    },
+    {
+      "adcode": "520100",
+      "name": "贵阳市",
+      "province": "贵州省",
+      "cityKey": "cn520100",
+      "status": "official"
+    },
+    {
+      "adcode": "520200",
+      "name": "六盘水市",
+      "province": "贵州省",
+      "cityKey": "cn520200",
+      "status": "official"
+    },
+    {
+      "adcode": "522600",
+      "name": "黔东南苗族侗族自治州",
+      "province": "贵州省",
+      "cityKey": "cn522600",
+      "status": "official"
+    },
+    {
+      "adcode": "522700",
+      "name": "黔南布依族苗族自治州",
+      "province": "贵州省",
+      "cityKey": "cn522700",
+      "status": "official"
+    },
+    {
+      "adcode": "522300",
+      "name": "黔西南布依族苗族自治州",
+      "province": "贵州省",
+      "cityKey": "cn522300",
+      "status": "official"
+    },
+    {
+      "adcode": "520600",
+      "name": "铜仁市",
+      "province": "贵州省",
+      "cityKey": "cn520600",
+      "status": "official"
+    },
+    {
+      "adcode": "520300",
+      "name": "遵义市",
+      "province": "贵州省",
+      "cityKey": "cn520300",
+      "status": "official"
+    },
+    {
+      "adcode": "460400",
+      "name": "儋州市",
+      "province": "海南省",
+      "cityKey": "cn460400",
+      "status": "official"
+    },
+    {
+      "adcode": "460100",
+      "name": "海口市",
+      "province": "海南省",
+      "cityKey": "cn460100",
+      "status": "official"
+    },
+    {
+      "adcode": "460300",
+      "name": "三沙市",
+      "province": "海南省",
+      "cityKey": "cn460300",
+      "status": "official"
+    },
+    {
+      "adcode": "460200",
+      "name": "三亚市",
+      "province": "海南省",
+      "cityKey": "cn460200",
+      "status": "official"
+    },
+    {
+      "adcode": "130600",
+      "name": "保定市",
+      "province": "河北省",
+      "cityKey": "cn130600",
+      "status": "official"
+    },
+    {
+      "adcode": "130900",
+      "name": "沧州市",
+      "province": "河北省",
+      "cityKey": "cn130900",
+      "status": "official"
+    },
+    {
+      "adcode": "130800",
+      "name": "承德市",
+      "province": "河北省",
+      "cityKey": "cn130800",
+      "status": "official"
+    },
+    {
+      "adcode": "130400",
+      "name": "邯郸市",
+      "province": "河北省",
+      "cityKey": "cn130400",
+      "status": "official"
+    },
+    {
+      "adcode": "131100",
+      "name": "衡水市",
+      "province": "河北省",
+      "cityKey": "cn131100",
+      "status": "official"
+    },
+    {
+      "adcode": "131000",
+      "name": "廊坊市",
+      "province": "河北省",
+      "cityKey": "cn131000",
+      "status": "official"
+    },
+    {
+      "adcode": "130300",
+      "name": "秦皇岛市",
+      "province": "河北省",
+      "cityKey": "cn130300",
+      "status": "official"
+    },
+    {
+      "adcode": "130100",
+      "name": "石家庄市",
+      "province": "河北省",
+      "cityKey": "cn130100",
+      "status": "official"
+    },
+    {
+      "adcode": "130200",
+      "name": "唐山市",
+      "province": "河北省",
+      "cityKey": "cn130200",
+      "status": "official"
+    },
+    {
+      "adcode": "130500",
+      "name": "邢台市",
+      "province": "河北省",
+      "cityKey": "cn130500",
+      "status": "official"
+    },
+    {
+      "adcode": "130700",
+      "name": "张家口市",
+      "province": "河北省",
+      "cityKey": "cn130700",
+      "status": "official"
+    },
+    {
+      "adcode": "410500",
+      "name": "安阳市",
+      "province": "河南省",
+      "cityKey": "cn410500",
+      "status": "official"
+    },
+    {
+      "adcode": "410600",
+      "name": "鹤壁市",
+      "province": "河南省",
+      "cityKey": "cn410600",
+      "status": "official"
+    },
+    {
+      "adcode": "410800",
+      "name": "焦作市",
+      "province": "河南省",
+      "cityKey": "cn410800",
+      "status": "official"
+    },
+    {
+      "adcode": "410200",
+      "name": "开封市",
+      "province": "河南省",
+      "cityKey": "cn410200",
+      "status": "official"
+    },
+    {
+      "adcode": "410300",
+      "name": "洛阳市",
+      "province": "河南省",
+      "cityKey": "cn410300",
+      "status": "official"
+    },
+    {
+      "adcode": "411100",
+      "name": "漯河市",
+      "province": "河南省",
+      "cityKey": "cn411100",
+      "status": "official"
+    },
+    {
+      "adcode": "411300",
+      "name": "南阳市",
+      "province": "河南省",
+      "cityKey": "cn411300",
+      "status": "official"
+    },
+    {
+      "adcode": "410400",
+      "name": "平顶山市",
+      "province": "河南省",
+      "cityKey": "cn410400",
+      "status": "official"
+    },
+    {
+      "adcode": "410900",
+      "name": "濮阳市",
+      "province": "河南省",
+      "cityKey": "cn410900",
+      "status": "official"
+    },
+    {
+      "adcode": "411200",
+      "name": "三门峡市",
+      "province": "河南省",
+      "cityKey": "cn411200",
+      "status": "official"
+    },
+    {
+      "adcode": "411400",
+      "name": "商丘市",
+      "province": "河南省",
+      "cityKey": "cn411400",
+      "status": "official"
+    },
+    {
+      "adcode": "410700",
+      "name": "新乡市",
+      "province": "河南省",
+      "cityKey": "cn410700",
+      "status": "official"
+    },
+    {
+      "adcode": "411500",
+      "name": "信阳市",
+      "province": "河南省",
+      "cityKey": "cn411500",
+      "status": "official"
+    },
+    {
+      "adcode": "411000",
+      "name": "许昌市",
+      "province": "河南省",
+      "cityKey": "cn411000",
+      "status": "official"
+    },
+    {
+      "adcode": "410100",
+      "name": "郑州市",
+      "province": "河南省",
+      "cityKey": "zhengzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "411600",
+      "name": "周口市",
+      "province": "河南省",
+      "cityKey": "cn411600",
+      "status": "official"
+    },
+    {
+      "adcode": "411700",
+      "name": "驻马店市",
+      "province": "河南省",
+      "cityKey": "cn411700",
+      "status": "official"
+    },
+    {
+      "adcode": "230600",
+      "name": "大庆市",
+      "province": "黑龙江省",
+      "cityKey": "cn230600",
+      "status": "official"
+    },
+    {
+      "adcode": "232700",
+      "name": "大兴安岭地区",
+      "province": "黑龙江省",
+      "cityKey": "cn232700",
+      "status": "official"
+    },
+    {
+      "adcode": "230100",
+      "name": "哈尔滨市",
+      "province": "黑龙江省",
+      "cityKey": "cn230100",
+      "status": "official"
+    },
+    {
+      "adcode": "230400",
+      "name": "鹤岗市",
+      "province": "黑龙江省",
+      "cityKey": "cn230400",
+      "status": "official"
+    },
+    {
+      "adcode": "231100",
+      "name": "黑河市",
+      "province": "黑龙江省",
+      "cityKey": "cn231100",
+      "status": "official"
+    },
+    {
+      "adcode": "230300",
+      "name": "鸡西市",
+      "province": "黑龙江省",
+      "cityKey": "cn230300",
+      "status": "official"
+    },
+    {
+      "adcode": "230800",
+      "name": "佳木斯市",
+      "province": "黑龙江省",
+      "cityKey": "cn230800",
+      "status": "official"
+    },
+    {
+      "adcode": "231000",
+      "name": "牡丹江市",
+      "province": "黑龙江省",
+      "cityKey": "cn231000",
+      "status": "official"
+    },
+    {
+      "adcode": "230900",
+      "name": "七台河市",
+      "province": "黑龙江省",
+      "cityKey": "cn230900",
+      "status": "official"
+    },
+    {
+      "adcode": "230200",
+      "name": "齐齐哈尔市",
+      "province": "黑龙江省",
+      "cityKey": "cn230200",
+      "status": "official"
+    },
+    {
+      "adcode": "230500",
+      "name": "双鸭山市",
+      "province": "黑龙江省",
+      "cityKey": "cn230500",
+      "status": "official"
+    },
+    {
+      "adcode": "231200",
+      "name": "绥化市",
+      "province": "黑龙江省",
+      "cityKey": "cn231200",
+      "status": "official"
+    },
+    {
+      "adcode": "230700",
+      "name": "伊春市",
+      "province": "黑龙江省",
+      "cityKey": "cn230700",
+      "status": "official"
+    },
+    {
+      "adcode": "420700",
+      "name": "鄂州市",
+      "province": "湖北省",
+      "cityKey": "cn420700",
+      "status": "official"
+    },
+    {
+      "adcode": "422800",
+      "name": "恩施土家族苗族自治州",
+      "province": "湖北省",
+      "cityKey": "cn422800",
+      "status": "official"
+    },
+    {
+      "adcode": "421100",
+      "name": "黄冈市",
+      "province": "湖北省",
+      "cityKey": "cn421100",
+      "status": "official"
+    },
+    {
+      "adcode": "420200",
+      "name": "黄石市",
+      "province": "湖北省",
+      "cityKey": "cn420200",
+      "status": "official"
+    },
+    {
+      "adcode": "420800",
+      "name": "荆门市",
+      "province": "湖北省",
+      "cityKey": "cn420800",
+      "status": "official"
+    },
+    {
+      "adcode": "421000",
+      "name": "荆州市",
+      "province": "湖北省",
+      "cityKey": "cn421000",
+      "status": "official"
+    },
+    {
+      "adcode": "420300",
+      "name": "十堰市",
+      "province": "湖北省",
+      "cityKey": "cn420300",
+      "status": "official"
+    },
+    {
+      "adcode": "421300",
+      "name": "随州市",
+      "province": "湖北省",
+      "cityKey": "cn421300",
+      "status": "official"
+    },
+    {
+      "adcode": "420100",
+      "name": "武汉市",
+      "province": "湖北省",
+      "cityKey": "wuhan",
+      "status": "official"
+    },
+    {
+      "adcode": "421200",
+      "name": "咸宁市",
+      "province": "湖北省",
+      "cityKey": "cn421200",
+      "status": "official"
+    },
+    {
+      "adcode": "420600",
+      "name": "襄阳市",
+      "province": "湖北省",
+      "cityKey": "cn420600",
+      "status": "official"
+    },
+    {
+      "adcode": "420900",
+      "name": "孝感市",
+      "province": "湖北省",
+      "cityKey": "cn420900",
+      "status": "official"
+    },
+    {
+      "adcode": "420500",
+      "name": "宜昌市",
+      "province": "湖北省",
+      "cityKey": "cn420500",
+      "status": "official"
+    },
+    {
+      "adcode": "430700",
+      "name": "常德市",
+      "province": "湖南省",
+      "cityKey": "cn430700",
+      "status": "official"
+    },
+    {
+      "adcode": "431000",
+      "name": "郴州市",
+      "province": "湖南省",
+      "cityKey": "cn431000",
+      "status": "official"
+    },
+    {
+      "adcode": "430400",
+      "name": "衡阳市",
+      "province": "湖南省",
+      "cityKey": "cn430400",
+      "status": "official"
+    },
+    {
+      "adcode": "431200",
+      "name": "怀化市",
+      "province": "湖南省",
+      "cityKey": "cn431200",
+      "status": "official"
+    },
+    {
+      "adcode": "431300",
+      "name": "娄底市",
+      "province": "湖南省",
+      "cityKey": "cn431300",
+      "status": "official"
+    },
+    {
+      "adcode": "430500",
+      "name": "邵阳市",
+      "province": "湖南省",
+      "cityKey": "cn430500",
+      "status": "official"
+    },
+    {
+      "adcode": "430300",
+      "name": "湘潭市",
+      "province": "湖南省",
+      "cityKey": "cn430300",
+      "status": "official"
+    },
+    {
+      "adcode": "433100",
+      "name": "湘西土家族苗族自治州",
+      "province": "湖南省",
+      "cityKey": "cn433100",
+      "status": "official"
+    },
+    {
+      "adcode": "430900",
+      "name": "益阳市",
+      "province": "湖南省",
+      "cityKey": "cn430900",
+      "status": "official"
+    },
+    {
+      "adcode": "431100",
+      "name": "永州市",
+      "province": "湖南省",
+      "cityKey": "cn431100",
+      "status": "official"
+    },
+    {
+      "adcode": "430600",
+      "name": "岳阳市",
+      "province": "湖南省",
+      "cityKey": "cn430600",
+      "status": "official"
+    },
+    {
+      "adcode": "430800",
+      "name": "张家界市",
+      "province": "湖南省",
+      "cityKey": "cn430800",
+      "status": "official"
+    },
+    {
+      "adcode": "430100",
+      "name": "长沙市",
+      "province": "湖南省",
+      "cityKey": "changsha",
+      "status": "official"
+    },
+    {
+      "adcode": "430200",
+      "name": "株洲市",
+      "province": "湖南省",
+      "cityKey": "cn430200",
+      "status": "official"
+    },
+    {
+      "adcode": "220800",
+      "name": "白城市",
+      "province": "吉林省",
+      "cityKey": "cn220800",
+      "status": "official"
+    },
+    {
+      "adcode": "220600",
+      "name": "白山市",
+      "province": "吉林省",
+      "cityKey": "cn220600",
+      "status": "official"
+    },
+    {
+      "adcode": "220200",
+      "name": "吉林市",
+      "province": "吉林省",
+      "cityKey": "cn220200",
+      "status": "official"
+    },
+    {
+      "adcode": "220400",
+      "name": "辽源市",
+      "province": "吉林省",
+      "cityKey": "cn220400",
+      "status": "official"
+    },
+    {
+      "adcode": "220300",
+      "name": "四平市",
+      "province": "吉林省",
+      "cityKey": "cn220300",
+      "status": "official"
+    },
+    {
+      "adcode": "220700",
+      "name": "松原市",
+      "province": "吉林省",
+      "cityKey": "cn220700",
+      "status": "official"
+    },
+    {
+      "adcode": "220500",
+      "name": "通化市",
+      "province": "吉林省",
+      "cityKey": "cn220500",
+      "status": "official"
+    },
+    {
+      "adcode": "222400",
+      "name": "延边朝鲜族自治州",
+      "province": "吉林省",
+      "cityKey": "cn222400",
+      "status": "official"
+    },
+    {
+      "adcode": "220100",
+      "name": "长春市",
+      "province": "吉林省",
+      "cityKey": "cn220100",
+      "status": "official"
+    },
+    {
+      "adcode": "320400",
+      "name": "常州市",
+      "province": "江苏省",
+      "cityKey": "changzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "320800",
+      "name": "淮安市",
+      "province": "江苏省",
+      "cityKey": "cn320800",
+      "status": "official"
+    },
+    {
+      "adcode": "320700",
+      "name": "连云港市",
+      "province": "江苏省",
+      "cityKey": "cn320700",
+      "status": "official"
+    },
+    {
+      "adcode": "320100",
+      "name": "南京市",
+      "province": "江苏省",
+      "cityKey": "nanjing",
+      "status": "official"
+    },
+    {
+      "adcode": "320600",
+      "name": "南通市",
+      "province": "江苏省",
+      "cityKey": "cn320600",
+      "status": "official"
+    },
+    {
+      "adcode": "320500",
+      "name": "苏州市",
+      "province": "江苏省",
+      "cityKey": "suzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "321300",
+      "name": "宿迁市",
+      "province": "江苏省",
+      "cityKey": "cn321300",
+      "status": "official"
+    },
+    {
+      "adcode": "321200",
+      "name": "泰州市",
+      "province": "江苏省",
+      "cityKey": "cn321200",
+      "status": "official"
+    },
+    {
+      "adcode": "320200",
+      "name": "无锡市",
+      "province": "江苏省",
+      "cityKey": "wuxi",
+      "status": "official"
+    },
+    {
+      "adcode": "320300",
+      "name": "徐州市",
+      "province": "江苏省",
+      "cityKey": "cn320300",
+      "status": "official"
+    },
+    {
+      "adcode": "320900",
+      "name": "盐城市",
+      "province": "江苏省",
+      "cityKey": "cn320900",
+      "status": "official"
+    },
+    {
+      "adcode": "321000",
+      "name": "扬州市",
+      "province": "江苏省",
+      "cityKey": "cn321000",
+      "status": "official"
+    },
+    {
+      "adcode": "321100",
+      "name": "镇江市",
+      "province": "江苏省",
+      "cityKey": "cn321100",
+      "status": "official"
+    },
+    {
+      "adcode": "361000",
+      "name": "抚州市",
+      "province": "江西省",
+      "cityKey": "cn361000",
+      "status": "official"
+    },
+    {
+      "adcode": "360700",
+      "name": "赣州市",
+      "province": "江西省",
+      "cityKey": "cn360700",
+      "status": "official"
+    },
+    {
+      "adcode": "360800",
+      "name": "吉安市",
+      "province": "江西省",
+      "cityKey": "cn360800",
+      "status": "official"
+    },
+    {
+      "adcode": "360200",
+      "name": "景德镇市",
+      "province": "江西省",
+      "cityKey": "cn360200",
+      "status": "official"
+    },
+    {
+      "adcode": "360400",
+      "name": "九江市",
+      "province": "江西省",
+      "cityKey": "cn360400",
+      "status": "official"
+    },
+    {
+      "adcode": "360100",
+      "name": "南昌市",
+      "province": "江西省",
+      "cityKey": "cn360100",
+      "status": "official"
+    },
+    {
+      "adcode": "360300",
+      "name": "萍乡市",
+      "province": "江西省",
+      "cityKey": "cn360300",
+      "status": "official"
+    },
+    {
+      "adcode": "361100",
+      "name": "上饶市",
+      "province": "江西省",
+      "cityKey": "cn361100",
+      "status": "official"
+    },
+    {
+      "adcode": "360500",
+      "name": "新余市",
+      "province": "江西省",
+      "cityKey": "cn360500",
+      "status": "official"
+    },
+    {
+      "adcode": "360900",
+      "name": "宜春市",
+      "province": "江西省",
+      "cityKey": "cn360900",
+      "status": "official"
+    },
+    {
+      "adcode": "360600",
+      "name": "鹰潭市",
+      "province": "江西省",
+      "cityKey": "cn360600",
+      "status": "official"
+    },
+    {
+      "adcode": "210300",
+      "name": "鞍山市",
+      "province": "辽宁省",
+      "cityKey": "cn210300",
+      "status": "official"
+    },
+    {
+      "adcode": "210500",
+      "name": "本溪市",
+      "province": "辽宁省",
+      "cityKey": "cn210500",
+      "status": "official"
+    },
+    {
+      "adcode": "211300",
+      "name": "朝阳市",
+      "province": "辽宁省",
+      "cityKey": "cn211300",
+      "status": "official"
+    },
+    {
+      "adcode": "210200",
+      "name": "大连市",
+      "province": "辽宁省",
+      "cityKey": "dalian",
+      "status": "official"
+    },
+    {
+      "adcode": "210600",
+      "name": "丹东市",
+      "province": "辽宁省",
+      "cityKey": "cn210600",
+      "status": "official"
+    },
+    {
+      "adcode": "210400",
+      "name": "抚顺市",
+      "province": "辽宁省",
+      "cityKey": "cn210400",
+      "status": "official"
+    },
+    {
+      "adcode": "210900",
+      "name": "阜新市",
+      "province": "辽宁省",
+      "cityKey": "cn210900",
+      "status": "official"
+    },
+    {
+      "adcode": "211400",
+      "name": "葫芦岛市",
+      "province": "辽宁省",
+      "cityKey": "cn211400",
+      "status": "official"
+    },
+    {
+      "adcode": "210700",
+      "name": "锦州市",
+      "province": "辽宁省",
+      "cityKey": "cn210700",
+      "status": "official"
+    },
+    {
+      "adcode": "211000",
+      "name": "辽阳市",
+      "province": "辽宁省",
+      "cityKey": "cn211000",
+      "status": "official"
+    },
+    {
+      "adcode": "211100",
+      "name": "盘锦市",
+      "province": "辽宁省",
+      "cityKey": "cn211100",
+      "status": "official"
+    },
+    {
+      "adcode": "210100",
+      "name": "沈阳市",
+      "province": "辽宁省",
+      "cityKey": "cn210100",
+      "status": "official"
+    },
+    {
+      "adcode": "211200",
+      "name": "铁岭市",
+      "province": "辽宁省",
+      "cityKey": "cn211200",
+      "status": "official"
+    },
+    {
+      "adcode": "210800",
+      "name": "营口市",
+      "province": "辽宁省",
+      "cityKey": "cn210800",
+      "status": "official"
+    },
+    {
+      "adcode": "152900",
+      "name": "阿拉善盟",
+      "province": "内蒙古自治区",
+      "cityKey": "cn152900",
+      "status": "official"
+    },
+    {
+      "adcode": "150800",
+      "name": "巴彦淖尔市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150800",
+      "status": "official"
+    },
+    {
+      "adcode": "150200",
+      "name": "包头市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150200",
+      "status": "official"
+    },
+    {
+      "adcode": "150400",
+      "name": "赤峰市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150400",
+      "status": "official"
+    },
+    {
+      "adcode": "150600",
+      "name": "鄂尔多斯市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150600",
+      "status": "official"
+    },
+    {
+      "adcode": "150100",
+      "name": "呼和浩特市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150100",
+      "status": "official"
+    },
+    {
+      "adcode": "150700",
+      "name": "呼伦贝尔市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150700",
+      "status": "official"
+    },
+    {
+      "adcode": "150500",
+      "name": "通辽市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150500",
+      "status": "official"
+    },
+    {
+      "adcode": "150300",
+      "name": "乌海市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150300",
+      "status": "official"
+    },
+    {
+      "adcode": "150900",
+      "name": "乌兰察布市",
+      "province": "内蒙古自治区",
+      "cityKey": "cn150900",
+      "status": "official"
+    },
+    {
+      "adcode": "152500",
+      "name": "锡林郭勒盟",
+      "province": "内蒙古自治区",
+      "cityKey": "cn152500",
+      "status": "official"
+    },
+    {
+      "adcode": "152200",
+      "name": "兴安盟",
+      "province": "内蒙古自治区",
+      "cityKey": "cn152200",
+      "status": "official"
+    },
+    {
+      "adcode": "640400",
+      "name": "固原市",
+      "province": "宁夏回族自治区",
+      "cityKey": "cn640400",
+      "status": "official"
+    },
+    {
+      "adcode": "640200",
+      "name": "石嘴山市",
+      "province": "宁夏回族自治区",
+      "cityKey": "cn640200",
+      "status": "official"
+    },
+    {
+      "adcode": "640300",
+      "name": "吴忠市",
+      "province": "宁夏回族自治区",
+      "cityKey": "cn640300",
+      "status": "official"
+    },
+    {
+      "adcode": "640100",
+      "name": "银川市",
+      "province": "宁夏回族自治区",
+      "cityKey": "cn640100",
+      "status": "official"
+    },
+    {
+      "adcode": "640500",
+      "name": "中卫市",
+      "province": "宁夏回族自治区",
+      "cityKey": "cn640500",
+      "status": "official"
+    },
+    {
+      "adcode": "632600",
+      "name": "果洛藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632600",
+      "status": "official"
+    },
+    {
+      "adcode": "632200",
+      "name": "海北藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632200",
+      "status": "official"
+    },
+    {
+      "adcode": "630200",
+      "name": "海东市",
+      "province": "青海省",
+      "cityKey": "cn630200",
+      "status": "official"
+    },
+    {
+      "adcode": "632500",
+      "name": "海南藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632500",
+      "status": "official"
+    },
+    {
+      "adcode": "632800",
+      "name": "海西蒙古族藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632800",
+      "status": "official"
+    },
+    {
+      "adcode": "632300",
+      "name": "黄南藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632300",
+      "status": "official"
+    },
+    {
+      "adcode": "630100",
+      "name": "西宁市",
+      "province": "青海省",
+      "cityKey": "cn630100",
+      "status": "official"
+    },
+    {
+      "adcode": "632700",
+      "name": "玉树藏族自治州",
+      "province": "青海省",
+      "cityKey": "cn632700",
+      "status": "official"
+    },
+    {
+      "adcode": "371600",
+      "name": "滨州市",
+      "province": "山东省",
+      "cityKey": "cn371600",
+      "status": "official"
+    },
+    {
+      "adcode": "371400",
+      "name": "德州市",
+      "province": "山东省",
+      "cityKey": "cn371400",
+      "status": "official"
+    },
+    {
+      "adcode": "370500",
+      "name": "东营市",
+      "province": "山东省",
+      "cityKey": "cn370500",
+      "status": "official"
+    },
+    {
+      "adcode": "371700",
+      "name": "菏泽市",
+      "province": "山东省",
+      "cityKey": "cn371700",
+      "status": "official"
+    },
+    {
+      "adcode": "370100",
+      "name": "济南市",
+      "province": "山东省",
+      "cityKey": "cn370100",
+      "status": "official"
+    },
+    {
+      "adcode": "370800",
+      "name": "济宁市",
+      "province": "山东省",
+      "cityKey": "cn370800",
+      "status": "official"
+    },
+    {
+      "adcode": "371500",
+      "name": "聊城市",
+      "province": "山东省",
+      "cityKey": "cn371500",
+      "status": "official"
+    },
+    {
+      "adcode": "371300",
+      "name": "临沂市",
+      "province": "山东省",
+      "cityKey": "cn371300",
+      "status": "official"
+    },
+    {
+      "adcode": "370200",
+      "name": "青岛市",
+      "province": "山东省",
+      "cityKey": "qingdao",
+      "status": "official"
+    },
+    {
+      "adcode": "371100",
+      "name": "日照市",
+      "province": "山东省",
+      "cityKey": "cn371100",
+      "status": "official"
+    },
+    {
+      "adcode": "370900",
+      "name": "泰安市",
+      "province": "山东省",
+      "cityKey": "cn370900",
+      "status": "official"
+    },
+    {
+      "adcode": "371000",
+      "name": "威海市",
+      "province": "山东省",
+      "cityKey": "cn371000",
+      "status": "official"
+    },
+    {
+      "adcode": "370700",
+      "name": "潍坊市",
+      "province": "山东省",
+      "cityKey": "cn370700",
+      "status": "official"
+    },
+    {
+      "adcode": "370600",
+      "name": "烟台市",
+      "province": "山东省",
+      "cityKey": "cn370600",
+      "status": "official"
+    },
+    {
+      "adcode": "370400",
+      "name": "枣庄市",
+      "province": "山东省",
+      "cityKey": "cn370400",
+      "status": "official"
+    },
+    {
+      "adcode": "370300",
+      "name": "淄博市",
+      "province": "山东省",
+      "cityKey": "cn370300",
+      "status": "official"
+    },
+    {
+      "adcode": "140200",
+      "name": "大同市",
+      "province": "山西省",
+      "cityKey": "cn140200",
+      "status": "official"
+    },
+    {
+      "adcode": "140500",
+      "name": "晋城市",
+      "province": "山西省",
+      "cityKey": "cn140500",
+      "status": "official"
+    },
+    {
+      "adcode": "140700",
+      "name": "晋中市",
+      "province": "山西省",
+      "cityKey": "cn140700",
+      "status": "official"
+    },
+    {
+      "adcode": "141000",
+      "name": "临汾市",
+      "province": "山西省",
+      "cityKey": "cn141000",
+      "status": "official"
+    },
+    {
+      "adcode": "141100",
+      "name": "吕梁市",
+      "province": "山西省",
+      "cityKey": "cn141100",
+      "status": "official"
+    },
+    {
+      "adcode": "140600",
+      "name": "朔州市",
+      "province": "山西省",
+      "cityKey": "cn140600",
+      "status": "official"
+    },
+    {
+      "adcode": "140100",
+      "name": "太原市",
+      "province": "山西省",
+      "cityKey": "cn140100",
+      "status": "official"
+    },
+    {
+      "adcode": "140900",
+      "name": "忻州市",
+      "province": "山西省",
+      "cityKey": "cn140900",
+      "status": "official"
+    },
+    {
+      "adcode": "140300",
+      "name": "阳泉市",
+      "province": "山西省",
+      "cityKey": "cn140300",
+      "status": "official"
+    },
+    {
+      "adcode": "140800",
+      "name": "运城市",
+      "province": "山西省",
+      "cityKey": "cn140800",
+      "status": "official"
+    },
+    {
+      "adcode": "140400",
+      "name": "长治市",
+      "province": "山西省",
+      "cityKey": "cn140400",
+      "status": "official"
+    },
+    {
+      "adcode": "610900",
+      "name": "安康市",
+      "province": "陕西省",
+      "cityKey": "cn610900",
+      "status": "official"
+    },
+    {
+      "adcode": "610300",
+      "name": "宝鸡市",
+      "province": "陕西省",
+      "cityKey": "cn610300",
+      "status": "official"
+    },
+    {
+      "adcode": "610700",
+      "name": "汉中市",
+      "province": "陕西省",
+      "cityKey": "cn610700",
+      "status": "official"
+    },
+    {
+      "adcode": "611000",
+      "name": "商洛市",
+      "province": "陕西省",
+      "cityKey": "cn611000",
+      "status": "official"
+    },
+    {
+      "adcode": "610200",
+      "name": "铜川市",
+      "province": "陕西省",
+      "cityKey": "cn610200",
+      "status": "official"
+    },
+    {
+      "adcode": "610500",
+      "name": "渭南市",
+      "province": "陕西省",
+      "cityKey": "cn610500",
+      "status": "official"
+    },
+    {
+      "adcode": "610100",
+      "name": "西安市",
+      "province": "陕西省",
+      "cityKey": "xian",
+      "status": "official"
+    },
+    {
+      "adcode": "610400",
+      "name": "咸阳市",
+      "province": "陕西省",
+      "cityKey": "cn610400",
+      "status": "official"
+    },
+    {
+      "adcode": "610600",
+      "name": "延安市",
+      "province": "陕西省",
+      "cityKey": "cn610600",
+      "status": "official"
+    },
+    {
+      "adcode": "610800",
+      "name": "榆林市",
+      "province": "陕西省",
+      "cityKey": "cn610800",
+      "status": "official"
+    },
+    {
+      "adcode": "310000",
+      "name": "上海",
+      "province": "上海市",
+      "cityKey": "shanghai",
+      "status": "official"
+    },
+    {
+      "adcode": "513200",
+      "name": "阿坝藏族羌族自治州",
+      "province": "四川省",
+      "cityKey": "cn513200",
+      "status": "official"
+    },
+    {
+      "adcode": "511900",
+      "name": "巴中市",
+      "province": "四川省",
+      "cityKey": "cn511900",
+      "status": "official"
+    },
+    {
+      "adcode": "510100",
+      "name": "成都市",
+      "province": "四川省",
+      "cityKey": "chengdu",
+      "status": "official"
+    },
+    {
+      "adcode": "511700",
+      "name": "达州市",
+      "province": "四川省",
+      "cityKey": "cn511700",
+      "status": "official"
+    },
+    {
+      "adcode": "510600",
+      "name": "德阳市",
+      "province": "四川省",
+      "cityKey": "cn510600",
+      "status": "official"
+    },
+    {
+      "adcode": "513300",
+      "name": "甘孜藏族自治州",
+      "province": "四川省",
+      "cityKey": "cn513300",
+      "status": "official"
+    },
+    {
+      "adcode": "511600",
+      "name": "广安市",
+      "province": "四川省",
+      "cityKey": "cn511600",
+      "status": "official"
+    },
+    {
+      "adcode": "510800",
+      "name": "广元市",
+      "province": "四川省",
+      "cityKey": "cn510800",
+      "status": "official"
+    },
+    {
+      "adcode": "511100",
+      "name": "乐山市",
+      "province": "四川省",
+      "cityKey": "cn511100",
+      "status": "official"
+    },
+    {
+      "adcode": "513400",
+      "name": "凉山彝族自治州",
+      "province": "四川省",
+      "cityKey": "cn513400",
+      "status": "official"
+    },
+    {
+      "adcode": "510500",
+      "name": "泸州市",
+      "province": "四川省",
+      "cityKey": "cn510500",
+      "status": "official"
+    },
+    {
+      "adcode": "511400",
+      "name": "眉山市",
+      "province": "四川省",
+      "cityKey": "cn511400",
+      "status": "official"
+    },
+    {
+      "adcode": "510700",
+      "name": "绵阳市",
+      "province": "四川省",
+      "cityKey": "cn510700",
+      "status": "official"
+    },
+    {
+      "adcode": "511300",
+      "name": "南充市",
+      "province": "四川省",
+      "cityKey": "cn511300",
+      "status": "official"
+    },
+    {
+      "adcode": "511000",
+      "name": "内江市",
+      "province": "四川省",
+      "cityKey": "cn511000",
+      "status": "official"
+    },
+    {
+      "adcode": "510400",
+      "name": "攀枝花市",
+      "province": "四川省",
+      "cityKey": "cn510400",
+      "status": "official"
+    },
+    {
+      "adcode": "510900",
+      "name": "遂宁市",
+      "province": "四川省",
+      "cityKey": "cn510900",
+      "status": "official"
+    },
+    {
+      "adcode": "511800",
+      "name": "雅安市",
+      "province": "四川省",
+      "cityKey": "cn511800",
+      "status": "official"
+    },
+    {
+      "adcode": "511500",
+      "name": "宜宾市",
+      "province": "四川省",
+      "cityKey": "cn511500",
+      "status": "official"
+    },
+    {
+      "adcode": "512000",
+      "name": "资阳市",
+      "province": "四川省",
+      "cityKey": "cn512000",
+      "status": "official"
+    },
+    {
+      "adcode": "510300",
+      "name": "自贡市",
+      "province": "四川省",
+      "cityKey": "cn510300",
+      "status": "official"
+    },
+    {
+      "adcode": "120000",
+      "name": "天津",
+      "province": "天津市",
+      "cityKey": "tianjin",
+      "status": "official"
+    },
+    {
+      "adcode": "542500",
+      "name": "阿里地区",
+      "province": "西藏自治区",
+      "cityKey": "cn542500",
+      "status": "official"
+    },
+    {
+      "adcode": "540300",
+      "name": "昌都市",
+      "province": "西藏自治区",
+      "cityKey": "cn540300",
+      "status": "official"
+    },
+    {
+      "adcode": "540100",
+      "name": "拉萨市",
+      "province": "西藏自治区",
+      "cityKey": "cn540100",
+      "status": "official"
+    },
+    {
+      "adcode": "540400",
+      "name": "林芝市",
+      "province": "西藏自治区",
+      "cityKey": "cn540400",
+      "status": "official"
+    },
+    {
+      "adcode": "540600",
+      "name": "那曲市",
+      "province": "西藏自治区",
+      "cityKey": "cn540600",
+      "status": "official"
+    },
+    {
+      "adcode": "540200",
+      "name": "日喀则市",
+      "province": "西藏自治区",
+      "cityKey": "cn540200",
+      "status": "official"
+    },
+    {
+      "adcode": "540500",
+      "name": "山南市",
+      "province": "西藏自治区",
+      "cityKey": "cn540500",
+      "status": "official"
+    },
+    {
+      "adcode": "652900",
+      "name": "阿克苏地区",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn652900",
+      "status": "official"
+    },
+    {
+      "adcode": "654300",
+      "name": "阿勒泰地区",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn654300",
+      "status": "official"
+    },
+    {
+      "adcode": "652800",
+      "name": "巴音郭楞蒙古自治州",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn652800",
+      "status": "official"
+    },
+    {
+      "adcode": "652700",
+      "name": "博尔塔拉蒙古自治州",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn652700",
+      "status": "official"
+    },
+    {
+      "adcode": "652300",
+      "name": "昌吉回族自治州",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn652300",
+      "status": "official"
+    },
+    {
+      "adcode": "650500",
+      "name": "哈密市",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn650500",
+      "status": "official"
+    },
+    {
+      "adcode": "653200",
+      "name": "和田地区",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn653200",
+      "status": "official"
+    },
+    {
+      "adcode": "653100",
+      "name": "喀什地区",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn653100",
+      "status": "official"
+    },
+    {
+      "adcode": "650200",
+      "name": "克拉玛依市",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn650200",
+      "status": "official"
+    },
+    {
+      "adcode": "653000",
+      "name": "克孜勒苏柯尔克孜自治州",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn653000",
+      "status": "official"
+    },
+    {
+      "adcode": "654200",
+      "name": "塔城地区",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn654200",
+      "status": "official"
+    },
+    {
+      "adcode": "650400",
+      "name": "吐鲁番市",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn650400",
+      "status": "official"
+    },
+    {
+      "adcode": "650100",
+      "name": "乌鲁木齐市",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn650100",
+      "status": "official"
+    },
+    {
+      "adcode": "654000",
+      "name": "伊犁哈萨克自治州",
+      "province": "新疆维吾尔自治区",
+      "cityKey": "cn654000",
+      "status": "official"
+    },
+    {
+      "adcode": "530500",
+      "name": "保山市",
+      "province": "云南省",
+      "cityKey": "cn530500",
+      "status": "official"
+    },
+    {
+      "adcode": "532300",
+      "name": "楚雄彝族自治州",
+      "province": "云南省",
+      "cityKey": "cn532300",
+      "status": "official"
+    },
+    {
+      "adcode": "532900",
+      "name": "大理白族自治州",
+      "province": "云南省",
+      "cityKey": "cn532900",
+      "status": "official"
+    },
+    {
+      "adcode": "533100",
+      "name": "德宏傣族景颇族自治州",
+      "province": "云南省",
+      "cityKey": "cn533100",
+      "status": "official"
+    },
+    {
+      "adcode": "533400",
+      "name": "迪庆藏族自治州",
+      "province": "云南省",
+      "cityKey": "cn533400",
+      "status": "official"
+    },
+    {
+      "adcode": "532500",
+      "name": "红河哈尼族彝族自治州",
+      "province": "云南省",
+      "cityKey": "cn532500",
+      "status": "official"
+    },
+    {
+      "adcode": "530100",
+      "name": "昆明市",
+      "province": "云南省",
+      "cityKey": "cn530100",
+      "status": "official"
+    },
+    {
+      "adcode": "530700",
+      "name": "丽江市",
+      "province": "云南省",
+      "cityKey": "cn530700",
+      "status": "official"
+    },
+    {
+      "adcode": "530900",
+      "name": "临沧市",
+      "province": "云南省",
+      "cityKey": "cn530900",
+      "status": "official"
+    },
+    {
+      "adcode": "533300",
+      "name": "怒江傈僳族自治州",
+      "province": "云南省",
+      "cityKey": "cn533300",
+      "status": "official"
+    },
+    {
+      "adcode": "530800",
+      "name": "普洱市",
+      "province": "云南省",
+      "cityKey": "cn530800",
+      "status": "official"
+    },
+    {
+      "adcode": "530300",
+      "name": "曲靖市",
+      "province": "云南省",
+      "cityKey": "cn530300",
+      "status": "official"
+    },
+    {
+      "adcode": "532600",
+      "name": "文山壮族苗族自治州",
+      "province": "云南省",
+      "cityKey": "cn532600",
+      "status": "official"
+    },
+    {
+      "adcode": "532800",
+      "name": "西双版纳傣族自治州",
+      "province": "云南省",
+      "cityKey": "cn532800",
+      "status": "official"
+    },
+    {
+      "adcode": "530400",
+      "name": "玉溪市",
+      "province": "云南省",
+      "cityKey": "cn530400",
+      "status": "official"
+    },
+    {
+      "adcode": "530600",
+      "name": "昭通市",
+      "province": "云南省",
+      "cityKey": "cn530600",
+      "status": "official"
+    },
+    {
+      "adcode": "330100",
+      "name": "杭州市",
+      "province": "浙江省",
+      "cityKey": "hangzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "330500",
+      "name": "湖州市",
+      "province": "浙江省",
+      "cityKey": "cn330500",
+      "status": "official"
+    },
+    {
+      "adcode": "330400",
+      "name": "嘉兴市",
+      "province": "浙江省",
+      "cityKey": "cn330400",
+      "status": "official"
+    },
+    {
+      "adcode": "330700",
+      "name": "金华市",
+      "province": "浙江省",
+      "cityKey": "cn330700",
+      "status": "official"
+    },
+    {
+      "adcode": "331100",
+      "name": "丽水市",
+      "province": "浙江省",
+      "cityKey": "cn331100",
+      "status": "official"
+    },
+    {
+      "adcode": "330200",
+      "name": "宁波市",
+      "province": "浙江省",
+      "cityKey": "ningbo",
+      "status": "official"
+    },
+    {
+      "adcode": "330800",
+      "name": "衢州市",
+      "province": "浙江省",
+      "cityKey": "cn330800",
+      "status": "official"
+    },
+    {
+      "adcode": "330600",
+      "name": "绍兴市",
+      "province": "浙江省",
+      "cityKey": "cn330600",
+      "status": "official"
+    },
+    {
+      "adcode": "331000",
+      "name": "台州市",
+      "province": "浙江省",
+      "cityKey": "cn331000",
+      "status": "official"
+    },
+    {
+      "adcode": "330300",
+      "name": "温州市",
+      "province": "浙江省",
+      "cityKey": "wenzhou",
+      "status": "official"
+    },
+    {
+      "adcode": "330900",
+      "name": "舟山市",
+      "province": "浙江省",
+      "cityKey": "cn330900",
+      "status": "official"
+    }
+  ]
+}

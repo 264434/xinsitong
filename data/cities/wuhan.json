@@ -1,0 +1,132 @@
+{
+  "cityKey": "wuhan",
+  "name": "武汉",
+  "province": "湖北",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-07-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-08-12",
+      "bases": {
+        "pension": {
+          "min": 4552,
+          "max": 22761
+        },
+        "medical": {
+          "min": 4552,
+          "max": 22761
+        },
+        "unemployment": {
+          "min": 4552,
+          "max": 22761
+        },
+        "injury": {
+          "min": 4552,
+          "max": null
+        },
+        "maternity": {
+          "min": 4552,
+          "max": 22761
+        },
+        "housingFund": {
+          "min": 2400,
+          "max": 36072.25
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.1
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.08,
+      "minWage": 2200,
+      "avgWage": 7333,
+      "sources": [
+        {
+          "publisher": "湖北省人力资源和社会保障厅、省医保局、国家税务总局湖北省税务局",
+          "url": "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "全省 4552-22761，养老/失业/工伤自 2026-07-01；医保新标准由市医保局另行公告"
+        },
+        {
+          "publisher": "武汉住房公积金管理中心",
+          "url": "https://gjj.wuhan.gov.cn/hdjl/zcwd/zwzx_content_2024.html?metadataid=69253",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": ""
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 4400,
+            "max": 22000
+          },
+          "medical": {
+            "min": 4400,
+            "max": 22000
+          },
+          "unemployment": {
+            "min": 4400,
+            "max": 22000
+          },
+          "injury": {
+            "min": 4400,
+            "max": 22000
+          },
+          "maternity": {
+            "min": 4400,
+            "max": 22000
+          },
+          "housingFund": {
+            "min": 2200,
+            "max": 22000
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 4552,
+          "max": 22761,
+          "effectiveFrom": "2026-07-01",
+          "publishedAt": "2026-08-12",
+          "url": "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml",
+          "publisher": "湖北省人力资源和社会保障厅、省医保局、国家税务总局湖北省税务局",
+          "checkedAt": "2026-12-13",
+          "note": "全省 4552-22761，养老/失业/工伤自 2026-07-01；医保新标准由市医保局另行公告"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "fieldNotes": {
+        "medical": "通告只明确养老/失业/工伤基数，医保基数由市医保局另定，此处暂按社保区间"
+      }
+    }
+  ]
+}

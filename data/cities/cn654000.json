@@ -1,0 +1,113 @@
+{
+  "cityKey": "cn654000",
+  "name": "伊犁哈萨克自治州",
+  "province": "新疆维吾尔自治区",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 5246,
+          "max": 26231
+        },
+        "unemployment": {
+          "min": 5246,
+          "max": 26231
+        },
+        "injury": {
+          "min": 5246,
+          "max": null
+        },
+        "maternity": {
+          "min": 5246,
+          "max": 26231
+        },
+        "medical": {
+          "min": 5069,
+          "max": null
+        },
+        "housingFund": {
+          "min": 1750,
+          "max": 26184
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.065
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0.005
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1750,
+      "avgWage": 8744,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "新疆维吾尔自治区人社厅、财政厅、税务局",
+          "url": "https://rst.xinjiang.gov.cn/xjrst/c112734/202609/234e01d8b8b9404ca3c98c2cee384903.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "伊犁市医保局",
+          "url": "https://www.xjyl.gov.cn/xjylz/c112799/202409/28404b75b6594f398e85560e3706db60.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "伊犁市公积金中心",
+          "url": "https://xjgjj.xjjs.gov.cn/info/1180/26015.htm",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        },
+        {
+          "publisher": "新疆维吾尔自治区医疗保障局（经税务局转发）",
+          "url": "https://xinjiang.chinatax.gov.cn/nsfw/banshuizhinan/bsjfczzylc/202512/t20251226_154018.htm",
+          "retrievedAt": "2026-12-13"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier",
+        "medicalMax"
+      ],
+      "derivedFrom": "全国通用模板",
+      "fieldNotes": {
+        "template": "本省此前无收录城市：费率取全国通用模板，社平工资按省级上限/3 推导（派生）",
+        "medicalMax": "自治区医保统一下限 5069 元/月，个人基数不设上限（派生）",
+        "medicalSource": "自治区医保统一下限 5069 元/月，个人基数不设上限"
+      },
+      "confidence": "derived",
+      "approvedBy": null,
+      "previousValues": {
+        "medical.min": 5246,
+        "medical.max": 26231
+      }
+    }
+  ]
+}

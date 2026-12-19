@@ -1,0 +1,101 @@
+{
+  "cityKey": "cn610700",
+  "name": "汉中市",
+  "province": "陕西省",
+  "tier": "C",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-06-30",
+      "effectiveApprox": false,
+      "publishedAt": null,
+      "bases": {
+        "pension": {
+          "min": 4737,
+          "max": 23685
+        },
+        "unemployment": {
+          "min": 4737,
+          "max": 23685
+        },
+        "injury": {
+          "min": 4737,
+          "max": null
+        },
+        "maternity": {
+          "min": 4737,
+          "max": 23685
+        },
+        "medical": {
+          "min": 4737,
+          "max": 23685
+        },
+        "housingFund": {
+          "min": 2140,
+          "max": 22344
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.09
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 1950,
+      "avgWage": 6593,
+      "sources": [
+        {
+          "scope": "social",
+          "publisher": "陕西省人力资源和社会保障厅",
+          "url": "https://rst.shaanxi.gov.cn/sy/tzgg/202608/t20260831_3672572.html",
+          "retrievedAt": "2026-12-13",
+          "note": "省级养老/失业/工伤基数"
+        },
+        {
+          "scope": "medical",
+          "publisher": "汉中市医保局",
+          "url": "",
+          "retrievedAt": "2026-12-13",
+          "note": "市级医保基数"
+        },
+        {
+          "scope": "housingFund",
+          "publisher": "汉中市公积金中心",
+          "url": "http://zfgjj.hanzhong.gov.cn/hzgjj/tzgg/202606/33a8fdbeefba436bb4a797499d9ab8ee.shtml",
+          "retrievedAt": "2026-12-13",
+          "note": "市级公积金基数与比例"
+        }
+      ],
+      "derivedFields": [
+        "rates",
+        "minWage",
+        "avgWage",
+        "tier"
+      ],
+      "derivedFrom": "西安",
+      "fieldNotes": {
+        "medical": "医保通告未取到或数值异常，暂按省级社保基数（派生）"
+      },
+      "confidence": "derived",
+      "approvedBy": null
+    }
+  ]
+}

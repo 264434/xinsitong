@@ -1,0 +1,132 @@
+{
+  "cityKey": "xiamen",
+  "name": "厦门",
+  "province": "福建",
+  "tier": "A",
+  "schemaVersion": 1,
+  "history": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "effectiveApprox": false,
+      "publishedAt": "2026-10-09",
+      "bases": {
+        "pension": {
+          "min": 4579,
+          "max": 22893
+        },
+        "medical": {
+          "min": 4579,
+          "max": 22893
+        },
+        "unemployment": {
+          "min": 4579,
+          "max": 22893
+        },
+        "injury": {
+          "min": 4579,
+          "max": null
+        },
+        "maternity": {
+          "min": 4579,
+          "max": 22893
+        },
+        "housingFund": {
+          "min": 2265,
+          "max": 32937
+        }
+      },
+      "rates": {
+        "pension": {
+          "personal": 0.08,
+          "employer": 0.16
+        },
+        "medical": {
+          "personal": 0.02,
+          "employer": 0.085
+        },
+        "unemployment": {
+          "personal": 0.003,
+          "employer": 0.007
+        },
+        "injury": {
+          "personal": 0,
+          "employer": 0.002
+        },
+        "maternity": {
+          "personal": 0,
+          "employer": 0
+        }
+      },
+      "hfDefault": 0.12,
+      "minWage": 2100,
+      "avgWage": 7333,
+      "sources": [
+        {
+          "publisher": "福建省人力资源和社会保障厅、省财政厅、国家税务总局福建省税务局",
+          "url": "https://hrss.xm.gov.cn/xxgk/sjwj/202610/t20261009_3020482.htm",
+          "retrievedAt": "2026-12-13",
+          "scope": "social",
+          "note": "执行省定 4579-22893 自 2026-01-01；厦门另有分险种缴费标准表"
+        },
+        {
+          "publisher": "厦门市住房公积金中心",
+          "url": "https://gjj.xm.gov.cn/zcfg/zfgjjgwhwj/2026n/202606/t20260629_3003625.htm",
+          "retrievedAt": "2026-12-13",
+          "scope": "housingFund",
+          "effectiveFrom": "2026-07-01",
+          "note": ""
+        }
+      ],
+      "confidence": "official",
+      "approvedBy": null,
+      "approvedAt": null,
+      "verifiedAt": "2026-12-13",
+      "previousValues": {
+        "bases": {
+          "pension": {
+            "min": 4400,
+            "max": 22000
+          },
+          "medical": {
+            "min": 4400,
+            "max": 22000
+          },
+          "unemployment": {
+            "min": 4400,
+            "max": 22000
+          },
+          "injury": {
+            "min": 4400,
+            "max": 22000
+          },
+          "maternity": {
+            "min": 4400,
+            "max": 22000
+          },
+          "housingFund": {
+            "min": 2100,
+            "max": 25000
+          }
+        },
+        "effectiveFrom": "2026-01-01",
+        "confidence": "stale",
+        "officialUpdate": {
+          "min": 4579,
+          "max": 22893,
+          "effectiveFrom": "2026-01-01",
+          "publishedAt": "2026-10-09",
+          "url": "https://hrss.xm.gov.cn/xxgk/sjwj/202610/t20261009_3020482.htm",
+          "publisher": "福建省人力资源和社会保障厅、省财政厅、国家税务总局福建省税务局",
+          "checkedAt": "2026-12-13",
+          "note": "执行省定 4579-22893 自 2026-01-01；厦门另有分险种缴费标准表"
+        },
+        "replacedAt": "2026-12-13",
+        "reason": "迁移时误用上一年度数值，按官方 2026 通告修正"
+      },
+      "fieldNotes": {
+        "medical": "通告只明确养老/失业/工伤基数，医保基数由市医保局另定，此处暂按社保区间"
+      }
+    }
+  ]
+}
