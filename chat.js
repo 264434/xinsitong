@@ -16,8 +16,10 @@ if (!chatEl || !formEl) return;
 
 const history = [];
 
-// 允许被其它页面（如直接双击打开的薪事通）通过 agent-embed.js 引用
-const API_BASE = window.__AGENT_API_BASE || '';
+// 允许被其它页面（如直接双击打开的薪事通）通过 agent-embed.js 引用；
+// GitHub Pages 静态站没有后端，AI 接口指向完整版后端（服务端已放行该跨域来源）
+const API_BASE = window.__AGENT_API_BASE ||
+  (location.hostname === '264434.github.io' ? 'https://37pvplihtf62eukggrf.traesite.cn' : '');
 const api = (p) => API_BASE + p;
 
 const TOOL_LABEL = {
